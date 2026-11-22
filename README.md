@@ -1,2 +1,2 @@
 # D3-IceCubeNeutrino
-Repositori riset kolaboratif untuk pemrosesan, analisis, dan dokumentasi data Observatorium Neutrino IceCube sebagai proyek akhir Mata Kuliah Fisika Partikel.
+Analisis Alert Real-Time ICECAT-1 & Variabilitas Temporal Blazar TXS 0506+056
