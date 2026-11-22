@@ -1,0 +1,230 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,longtable}
+\usepackage{newtxtext,newtxmath} % Times New Roman (TNR) 12pt (teks & math)
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\onehalfspacing % Spasi 1.5 standar laporan akademik UNAIR
+
+\begin{document}
+
+% ========================================================
+% HALAMAN SAMPUL / COVER (FORMAT RESMI DEPARTEMEN FISIKA UNAIR)
+% ========================================================
+\begin{titlepage}
+\begin{center}
+    {\large \textbf{LAPORAN PROYEK KELOMPOK}}\\[0.15cm]
+    {\large \textbf{FISIKA PARTIKEL}}\\[0.15cm]
+    {\large \textbf{ANALISIS DATA NEUTRINO ICECUBE}}\\[0.15cm]
+    {\large \textbf{(TEMA HADIAH NOBEL FISIKA 2026)}}\\[0.2cm]
+    \rule{\textwidth}{1.5pt}\\[0.4cm]
+
+    {\large \textbf{Jalur D: Alert Real-Time dan Analisis Domain Waktu}}\\[0.15cm]
+    {\normalsize (Studi Katalog ICECAT-1 dan Semburan Neutrino Blazar TXS 0506+056)}\\[0.35cm]
+    {\large Kelompok: D}\\[0.6cm]
+
+    % Logo Universitas Airlangga
+    \includegraphics[width=5.0cm,height=5.0cm,keepaspectratio]{logo-unair.png}\\[0.7cm]
+
+    {\normalsize \textbf{Disusun Oleh:}}\\[0.3cm]
+    {\normalsize
+    \begin{tabular}{l l l}
+        182221011 & Muhammad Izzuddin Fahmi & (Koordinator) \\[0.15cm]
+        182221041 & Muhammad Azzam Rahmadani & (Analis Data) \\[0.15cm]
+        182231047 & Mochammad Adriansyah Al Rizki & (Analis Statistik) \\[0.15cm]
+        182231057 & Muhammad Salman Salim Barabud & (Penjamin Mutu) \\
+    \end{tabular}
+    }\\[0.7cm]
+
+    {\normalsize \textbf{Dosen Pengampu:}}\\[0.2cm]
+    {\normalsize
+    Andi Hamim Zaidan, S.Si., M.Sc., Ph.D.\\[0.7cm]
+    }
+
+    \vfill
+
+    {\normalsize \textbf{PROGRAM STUDI S-1 FISIKA}}\\[0.1cm]
+    {\normalsize \textbf{DEPARTEMEN FISIKA}}\\[0.1cm]
+    {\normalsize \textbf{FAKULTAS SAINS DAN TEKNOLOGI}}\\[0.1cm]
+    {\normalsize \textbf{UNIVERSITAS AIRLANGGA}}\\[0.1cm]
+    {\normalsize \textbf{SURABAYA}}\\[0.1cm]
+    {\normalsize \textbf{2026}}
+\end{center}
+\end{titlepage}
+
+% ========================================================
+% JUDUL & ABSTRAK ARTIKEL UTAMA
+% ========================================================
+\begin{center}
+    {\Large \textbf{Analisis Alert Real-Time dan Variabilitas Temporal Neutrino IceCube: Penyelidikan Multi-Messenger ICECAT-1 dan Semburan Neutrino TXS 0506+056}}\\[0.35cm]
+    {\large \textbf{Kelompok D (Jalur D: Alert dan Domain Waktu)}}\\[0.2cm]
+    \normalsize Muhammad Izzuddin Fahmi (182221011), Muhammad Azzam Rahmadani (182221041),\\
+    Mochammad Adriansyah Al Rizki (182231047), Muhammad Salman Salim Barabud (182231057)\\[0.2cm]
+    \small Departemen Fisika, Fakultas Sains dan Teknologi, Universitas Airlangga, Surabaya 60115, Indonesia
+\end{center}
+\vspace{0.3cm}
+
+\begin{abstract}
+\noindent
+\textbf{Ringkasan}---Maksimal 150 kata: memuat pertanyaan penelitian, data yang digunakan (katalog ICECAT-1 dan data arsip IceCube 2008--2017 pada TXS 0506+056), metode inferensi statistik (scanning jendela Poisson dan \textit{in-season time scrambling}), hasil utama berupa waktu puncak emisi $t_0$, durasi jendela $\Delta t$, $p$-value lokal dan pasca-trial beserta signifikansi dalam satuan standar deviasi ($\sigma$), serta keterbatasan utama analisis.
+\end{abstract}
+\vspace{0.4cm}
+
+% ========================================================
+% ISI LAPORAN UTAMA (6 SAMPAI 8 HALAMAN, BAB 10 PANDUAN)
+% ========================================================
+
+\section{Pendahuluan}
+% Alokasi: ~0.5 halaman
+% 1. Konteks penetapan Hadiah Nobel Fisika 2026 (Francis Halzen & IceCube Neutrino Observatory).
+% 2. Urgensi fisika neutrino energi tinggi sebagai pembawa informasi astrofisika yang tidak terdefleksi medan magnetik.
+% 3. Pertanyaan penelitian Jalur D:
+%    - D1: Bagaimana karakteristik sebaran energi dan signalness dari katalog alert real-time ICECAT-1, dan bagaimana peran peristiwa penting IC170922A?
+%    - D2: Apakah terdapat bukti ekses fluks neutrino temporal independen (flare) dari arah blazar TXS 0506+056 pada data arsip 2008-2017 sebelum peristiwa alert tersebut?
+% 4. Mengapa domain waktu sangat penting dibandingkan analisis time-integrated dalam mendeteksi sumber transient kosmik.
+
+\section{Data}
+% Alokasi: ~1.0 halaman
+% 1. Sumber dataset publik IceCube:
+%    - Katalog ICECAT-1 (348 event track alert emas dan perunggu periode 2011-2021).
+%    - Data arsip titik sumber di sekitar koordinat TXS 0506+056 periode 2008-2017 (musim IC40, IC59, IC79, IC86a, IC86b, IC86c).
+% 2. Variabel-variabel data: MJD, Ra, Dec, angular uncertainty (Unc_deg), log10(Ereco), signalness.
+% 3. Hasil audit kualitas data Gate G0 & G1 (merujuk ke Lampiran A).
+% 4. Batasan penggunaan data publik (ketiadaan data waktu mikro-detik mentah, respons terbinning).
+
+\section{Metode}
+% Alokasi: ~1.5 halaman
+% 1. Pra-registrasi: Posisi sumber TXS 0506+056 (RA = 77.36°, Dec = +5.69°), radius kerucut seleksi spasial event.
+% 2. Normalisasi laju latar belakang atmosfer terhadap variasi konfigurasi detektor dan livetime antar-musim.
+% 3. Formulasi inferensi statistik time-dependent:
+%    - Pemindaian jendela waktu Poisson [t_0, t_0 + \Delta t].
+%    - Perhitungan p-value lokal (pra-trial).
+% 4. Koreksi trial factor:
+%    - Metode pengacakan waktu di dalam musim (in-season time scrambling) sebanyak M >= 1000 iterasi.
+%    - Distribusi p-value minimum null dan konversi ke signifikansi sigma pasca-trial.
+% 5. Analisis komparatif dengan katalog alert ICECAT-1 (uji kebetulan spasial).
+
+\section{Hasil}
+% Alokasi: ~2.0 halaman
+% 1. Karakteristik katalog alert ICECAT-1 (distribusi energi, signalness, dan posisi langit).
+% 2. Profil peristiwa pemicu IC170922A.
+% 3. Kurva jumlah kumulatif event terhadap MJD di sekitar TXS 0506+056 vs ekspektasi laju latar belakang konstan.
+% 4. Lanskap pemindaian jendela waktu: identifikasi semburan neutrino akhir 2014 - awal 2015.
+% 5. Nilai p-value pra-trial, histogram simulasi scrambling, p-value pasca-trial, dan signifikansi akhir (Z sigma).
+% 6. Grafik-grafik utama berlabel jelas dan bersatuan lengkap.
+
+\section{Validasi}
+% Alokasi: ~1.0 halaman
+% Tabel validasi standar 6 kolom (Bab 10.2 Panduan)
+\noindent
+Berikut adalah perbandingan kuantitatif hasil estimasi kelompok kami terhadap publikasi resmi kolaborasi IceCube di jurnal \textit{Science} (2018):
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Tabel validasi kuantitatif hasil estimasi parameter flare TXS 0506+056 terhadap publikasi resmi kolaborasi IceCube (Science 2018).}
+\label{tab:validasi}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{2.6cm} c c c c p{4.2cm} @{}}
+\toprule
+\textbf{Kuantitas} & \textbf{Nilai Kami} & \textbf{Nilai Acuan} & \textbf{Sumber} & \textbf{Selisih} & \textbf{Penjelasan Fisis} \\
+\midrule
+Pusat flare ($T_0$, MJD) & [Isi] & $57004 \pm 21$ & Science 2018 & [Isi] & Konsisten dalam rentang durasi flare \\
+Durasi ($\Delta T$, hari) & [Isi] & $158^{+131}_{-66}$ & Science 2018 & [Isi] & Perbedaan bentuk jendela (kotak vs Gaussian) \\
+Ekses sinyal ($\hat{n}_s$) & [Isi] & $13.0^{+5.0}_{-4.2}$ & Science 2018 & [Isi] & Keterbatasan radius seleksi terpotong \\
+Signifikansi pra-trial & [Isi] & $4.1\sigma$ & Science 2018 & [Isi] & Berbasis Poisson hitungan murni \\
+Signifikansi pasca-trial & [Isi] & $3.5\sigma$ & Science 2018 & [Isi] & Koreksi pengacakan waktu dalam musim \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent
+\textbf{Jawaban Pertanyaan Wajib Bab 9.1:}\\
+\textit{"Informasi apa yang hilang karena respons detektor dirilis dalam bentuk terbinning, dan bagaimana kehilangan itu tampak pada hasil kelompok kami?"}\\
+% [Tuliskan analisis konkret di mana penyederhanaan binning memengaruhi hasil numerik kelompok]
+
+\section{Diskusi dan Keterbatasan}
+% Alokasi: ~1.0 halaman
+% 1. Interpretasi fisis mekanisme akselerasi partikel pada blazar:
+%    - Interaksi proton-foton (p-gamma) vs proton-proton (pp).
+%    - Mengapa korelasi neutrino dengan fluks sinar-gamma tidak selalu serempak (obscuration oleh kerapatan foton tebal).
+% 2. Jawaban pertanyaan wajib Jalur D1 & D2:
+%    - Mengapa daerah kesalahan yang luas membuat cross-match mudah "berhasil" secara kebetulan?
+%    - Apa arti fisis signalness dan mengapa bukan probabilitas sumber spesifik?
+%    - Mengapa pemilihan jendela waktu setelah melihat data merupakan bentuk trial factor?
+%    - Mengapa pengacakan waktu harus dilakukan di dalam musim?
+% 3. Keterbatasan metodologis dan analisis sensitivitas.
+
+\section{Kesimpulan}
+% Alokasi: ~0.3 halaman
+% 1. Ringkasan temuan utama yang didukung secara ketat oleh data.
+% 2. Batas kesimpulan ilmiah: Apa yang tidak dapat diklaim dari dataset publik ini.
+
+% ========================================================
+% DAFTAR REFERENSI
+% ========================================================
+\begin{thebibliography}{99}
+\bibitem{halzen2026}
+The Royal Swedish Academy of Sciences, \textit{The Nobel Prize in Physics 2026: Francis Halzen for the IceCube Neutrino Observatory and the Discovery of Cosmic High-Energy Neutrinos}, NobelPrize.org (2026).
+
+\bibitem{icecube_txs_flare}
+IceCube Collaboration, \textit{Neutrino emission from the direction of the blazar TXS 0506+056 prior to the IceCube-170922A alert}, Science \textbf{361}, 147--151 (2018).
+
+\bibitem{icecube_multimessenger}
+IceCube, Fermi-LAT, MAGIC, AGILE, ASAS-SN, HAWC, H.E.S.S., INTEGRAL, Kanata, Kiso, Kapteyn, Liverpool Spectra, Subaru, Swift, VERITAS, VLA Collaborations, \textit{Multimessenger observations of a flaring blazar coincident with high-energy neutrino IceCube-170922A}, Science \textbf{361}, eaat1378 (2018).
+
+\bibitem{icecat1}
+IceCube Collaboration, \textit{IceCat-1: The IceCube Event Catalog of Alert Tracks}, Astrophys. J. Suppl. Ser. \textbf{269}, 25 (2023).
+
+\bibitem{txs_dataset}
+IceCube Collaboration, \textit{IceCube data from 2008 to 2017 related to analysis of TXS 0506+056}, Data Release, \url{https://icecube.wisc.edu/science/data/TXS0506_point_source} (2018).
+
+\bibitem{griffiths_particles}
+D. J. Griffiths, \textit{Introduction to Elementary Particles}, 2nd ed. (Wiley-VCH, Weinheim, 2008).
+
+\bibitem{griffiths_qm}
+D. J. Griffiths, \textit{Introduction to Quantum Mechanics}, 2nd ed. (Pearson Prentice Hall, Upper Saddle River, 2005).
+
+\bibitem{pdg}
+R. L. Workman \textit{et al.} (Particle Data Group), \textit{Review of Particle Physics}, Prog. Theor. Exp. Phys. \textbf{2022}, 083C01 (2022).
+\end{thebibliography}
+
+% ========================================================
+% LAMPIRAN (DI LUAR BATAS HALAMAN 6 SAMPAI 8, BAB 10.1)
+% ========================================================
+\newpage
+\appendix
+
+\section{Ringkasan Audit Kualitas Data (\textit{Data-Quality Log})}
+Bagian ini memuat verifikasi integritas data mentah sesuai protokol Gerbang G0 dan G1 panduan proyek:
+\begin{enumerate}
+    \item \textbf{Verifikasi Hash Kriptografis (SHA-256)}: Seluruh arsip mentah yang diunduh diverifikasi terhadap nilai hash resmi.
+    \item \textbf{Pemeriksaan Rentang Fisis Variabel}:
+    \begin{itemize}
+        \item Asensio Rekta: $\alpha \in [0^\circ, 360^\circ)$.
+        \item Deklinasi: $\delta \in [-90^\circ, +90^\circ]$.
+        \item Galat sudut rekontruksi: $\sigma > 0^\circ$.
+        \item Waktu deteksi: $\text{MJD} > 54000$ (konsisten dengan era operasi 2008--2017).
+        \item Ketiadaan nilai hilang (\textit{NaN / null values}) pada kolom-kolom kritis analisis.
+    \end{itemize}
+\end{enumerate}
+
+\section{Deklarasi Penggunaan Alat Bantu}
+Sesuai dengan ketentuan etika akademik Bab 10.5 Panduan Proyek:
+\begin{itemize}
+    \item \textbf{Bahasa \& Lingkungan Komputasi}: Python 3.12, Jupyter Notebook.
+    \item \textbf{Pustaka Analisis}: NumPy (aljabar linear \& operasi array), SciPy (optimasi dan fungsi distribusi kumulatif), Astropy (transformasi koordinat langit bola), Pandas (manajemen data tabular), Matplotlib (visualisasi grafis).
+    \item \textbf{Asisten Kecerdasan Artifisial}: Digunakan untuk membantu penyusunan draf kerangka kode dan verifikasi sintaksis \LaTeX. Seluruh perhitungan numerik, simulasi Monte Carlo, dan kesimpulan interpretasi fisis diverifikasi secara mandiri oleh tim.
+\end{itemize}
+
+\section{Ringkasan Log Kerja dan Pembagian Peran Anggota}
+Dokumentasi pembagian tanggung jawab tim selama 4 minggu pelaksanaan proyek:
+\begin{itemize}
+    \item \textbf{Muhammad Izzuddin Fahmi (182221011) — Koordinator}: Manajemen repositori, integrasi sistem, pemantauan tenggat waktu, dan sinkronisasi berkas laporan.
+    \item \textbf{Muhammad Azzam Rahmadani (182221041) — Analis Data}: Ekstraksi data, pra-pemrosesan, normalisasi laju livetime musiman, dan pembuatan grafik visualisasi langit.
+    \item \textbf{Mochammad Adriansyah Al Rizki (182231047) — Analis Statistik}: Perancangan algoritma pemindaian jendela Poisson, simulasi \textit{in-season time scrambling}, dan koreksi \textit{trial factor}.
+    \item \textbf{Muhammad Salman Salim Barabud (182231057) — Analis Fisika / Penjamin Mutu}: Verifikasi audit integritas data, validasi kuantitatif terhadap data acuan \textit{Science 2018}, dan penelaahan interpretasi fisis.
+\end{itemize}
+
+\end{document}

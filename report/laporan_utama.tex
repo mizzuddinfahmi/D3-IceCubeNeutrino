@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{newtxtext,newtxmath} % Times New Roman (TNR) 12pt (teks & matematika)
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\onehalfspacing % Spasi 1.5 standar laporan
+
+\title{\textbf{Judul Laporan: Pertanyaan atau Temuan Kelompok}}
+\author{
+    \textbf{Kelompok D (Jalur D: Alert dan Domain Waktu)}\\[0.25cm]
+    Muhammad Izzuddin Fahmi (182221011)\\
+    Muhammad Azzam Rahmadani (182221041)\\
+    Mochammad Adriansyah Al Rizki (182231047)\\
+    Muhammad Salman Salim Barabud (182231057)\\[0.25cm]
+    Dosen Pengampu: Andi Hamim Zaidan, S.Si., M.Sc., Ph.D.\\[0.15cm]
+    \small Departemen Fisika, Fakultas Sains dan Teknologi, Universitas Airlangga
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Maksimal 150 kata: pertanyaan penelitian, data yang digunakan, metode inferensi statistik, hasil utama beserta angka estimasi dan ketidakpastiannya, serta keterbatasan utama analisis.
+\end{abstract}
+
+\section{Pendahuluan}
+% Alokasi ~0.5 halaman:
+% Konteks Hadiah Nobel Fisika 2026 (Francis Halzen) dan detektor IceCube Neutrino Observatory di Kutub Selatan.
+% Pertanyaan spesifik dari jalur analisis kelompok Anda, dan mengapa pertanyaan itu penting secara ilmiah.
+
+\section{Data}
+% Alokasi ~1.0 halaman:
+% Sumber dataset publik IceCube, versi rilis, jumlah event yang terdeteksi, kolom-kolom yang digunakan.
+% Hasil audit kualitas data (merujuk ke Data-Quality Log di Lampiran), serta batasan-batasan penggunaan data publik.
+
+\section{Metode}
+% Alokasi ~1.5 halaman:
+% Kriteria seleksi event, estimasi latar belakang (metode scrambling Right Ascension).
+% Formulasi likelihood (posisi dan/atau energi), definisi Test Statistic (TS).
+% Uji statistik Monte Carlo (pseudo-experiment), koreksi trial factor, dan kuantifikasi ketidakpastian.
+% Keputusan-keputusan analisis yang diambil beserta alasannya.
+
+\section{Hasil}
+% Alokasi ~2.0 halaman:
+% Angka-angka utama (TS_obs, estimasi sinyal n_s, p-value, signifikansi sigma satu sisi).
+% Gambar-gambar utama (histogram energi, distribusi spasial/deklinasi, peta langit, sebaran TS null).
+% Tabel data/statistik tanpa interpretasi berlebihan.
+
+\section{Validasi}
+% Alokasi ~1.0 halaman:
+% Tabel perbandingan kuantitatif: kuantitas, nilai kelompok kami, nilai acuan/publikasi resmi kolaborasi IceCube, sumber acuan, selisih numerik, dan penjelasan fisis mengapa terdapat perbedaan (misal binning data publik vs data internal).
+% Jawaban atas pertanyaan wajib Bab 9.1 panduan.
+
+\section{Diskusi dan Keterbatasan}
+% Alokasi ~1.0 halaman:
+% Interpretasi fisis dari hasil yang diperoleh (asal-usul neutrino kosmik, mekanisme interaksi pp vs p-gamma, osilasi).
+% Keterbatasan metodologis, analisis kepekaan terhadap pemilihan bin/radius.
+% Jawaban atas pertanyaan wajib jalur spesifik Anda.
+% Deklarasi penggunaan alat bantu (termasuk asisten AI bila diizinkan).
+
+\section{Kesimpulan}
+% Alokasi ~0.3 halaman:
+% Ringkasan padat apa yang ditemukan dan didukung oleh data, serta apa yang tidak dapat disimpulkan.
+
+\begin{thebibliography}{9}
+\bibitem{halzen2026}
+Nobel Prize in Physics 2026, \textit{NobelPrize.org}, Royal Swedish Academy of Sciences, 6 Oktober 2026.
+
+\bibitem{icecube_ps}
+IceCube Collaboration, \textit{IceCube Data for Neutrino Point-Source Searches Years 2008-2018}, arXiv:2101.09836 (2021). Dataset: \url{https://icecube.wisc.edu/science/data/PS-IC40-IC86_VII}.
+
+\bibitem{icecube_science}
+IceCube Collaboration, \textit{Evidence for neutrino emission from the nearby active galaxy NGC 1068}, Science (2022), arXiv:2211.09972.
+
+\bibitem{data}
+Sitasi dataset spesifik sesuai ketentuan pada halaman rilis resmi data IceCube.
+\end{thebibliography}
+
+\end{document}
