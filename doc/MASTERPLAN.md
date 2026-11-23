@@ -47,27 +47,88 @@ graph TD
 
 ---
 
-## 📅 Roadmap Pelaksanaan Mingguan (Gerbang Mutu G0 s.d. G4)
+## 📅 Roadmap Pelaksanaan Mingguan: Pasangan Tonggak (Milestones) & Gerbang Mutu (Gates)
 
-### 🔹 MINGGU 1: Gerbang G0 & G1 (Audit Data & Pra-Registrasi)
-- [x] G0: Checksum SHA-256 data mentah terverifikasi (`logs/checksum_data_mentah.txt`).
-- [x] G1: Pembekuan dokumen pra-registrasi sebelum *unblinding* (`logs/rencana_analisis.md`).
-- [ ] Eksekusi Notebook 01: pembersihan data dan ekspor `data/processed/icecat_clean.parquet`.
-- [ ] Eksekusi Notebook 02: menghasilkan 4 gambar distribusi wajib dan peta Mollweide di `results/figures/`.
+Dalam metodologi resmi panduan (Bab 4), setiap pekan memiliki **Tonggak (M)** berupa produk nyata yang harus diserahkan (*deliverables*), dan **Gerbang (G)** berupa kriteria pengujian mutu (*quality criteria* Go / No-Go).
 
-### 🔹 MINGGU 2: Gerbang G2 (Kurasi Katalog & Cross-Match Spasial)
-- [ ] Eksekusi Notebook 03: kurasi katalog Fermi-LAT 4FGL-DR4 blazar sample via VizieR.
-- [ ] Eksekusi Notebook 04: pencocokan spasial alert vs blazar dan penentuan $N_{\text{cocok}}^{\text{obs}}$.
-- [ ] G2: Verifikasi algoritma pencocokan pada data sintetik untuk membuktikan ketiadaan bias tepi.
+```mermaid
+flowchart LR
+    classDef stage fill:#0d47a1,stroke:#42a5f5,stroke-width:1.5px,color:#ffffff;
+    classDef mg fill:#1b5e20,stroke:#81c784,stroke-width:2px,color:#ffffff;
 
-### 🔹 MINGGU 3: Gerbang G3 (Simulasi Monte Carlo & Pembekuan Kode)
-- [ ] Eksekusi Notebook 05: simulasi RA Scrambling $M \ge 1.000$ iterasi, histogram null vs teramati, dan $p$-value empiris.
-- [ ] Eksekusi Notebook 06: analisis lanjutan berbobot *signalness* [L] dan tabel validasi.
-- [ ] Eksekusi Notebook 07: sintesis astrofisika multi-messenger dan jawaban pertanyaan wajib.
-- [ ] G3: *Code Freeze* v1.0 — seluruh 7 notebook dapat dijalankan ulang dari sel awal sampai akhir secara otomatis.
+    W1["Minggu 1: Fondasi & Audit"]:::stage --> MG1["Tonggak M1 & Gerbang G0/G1"]:::mg
+    MG1 --> W2["Minggu 2: Model & Pipeline"]:::stage
+    W2 --> MG2["Tonggak M2 & Gerbang G2"]:::mg
+    MG2 --> W3["Minggu 3: Analisis & Validasi"]:::stage
+    W3 --> MG3["Tonggak M3 & Gerbang G3"]:::mg
+    MG3 --> W4["Minggu 4: Replikasi & Simposium"]:::stage
+    W4 --> MG4["Tonggak M4 & Gerbang G4"]:::mg
+```
 
-### 🔹 MINGGU 4: Gerbang G4 (Replikasi Silang & Simposium)
-- [ ] G4: Pertukaran repositori dengan **Kelompok D1** untuk uji replikasi silang independen.
-- [ ] Pengisian Formulir Laporan Replikasi resmi (Lampiran E).
-- [ ] Kompilasi final `doc/report/laporan.pdf` (6–8 halaman isi).
-- [ ] Pembuatan Poster Ilmiah A1 potret untuk mini-simposium kelas.
+---
+
+### 🔹 MINGGU 1: Fondasi Data, Audit, dan Pra-Registrasi
+#### 🎯 Tonggak M1 (Deliverables Akhir Minggu 1):
+- [x] **M1.1:** Rencana analisis pra-registrasi resmi terkunci di [`logs/rencana_analisis.md`](../logs/rencana_analisis.md).
+- [x] **M1.2:** Data-quality log versi 1 didokumentasikan di [`logs/data_quality_log.md`](../logs/data_quality_log.md).
+- [ ] **M1.3:** Empat grafik distribusi wajib dan peta langit awal di `results/figures/`:
+  - `fig01_distribusi_energi.pdf`
+  - `fig02_distribusi_signalness.pdf`
+  - `fig03_luas_daerah_kesalahan.pdf`
+  - `fig04_distribusi_lintang_galaktik.pdf`
+  - `fig00_peta_langit_mollweide.pdf`
+- [x] **M1.4:** Catatan verifikasi Gerbang G0 selesai diisi.
+
+#### 🛡️ Gerbang Mutu G0 & G1:
+- [x] **Gerbang G0 (Data Cukup):**
+  - [x] Berkas data `IceCube_Gold_Bronze_Tracks.csv` dapat dibuka dan dibaca.
+  - [x] Variabel posisi ($\alpha, \delta$), energi ($\log_{10}E$), galat sudut ($r_{90}$), dan signalness tersedia lengkap.
+  - [x] Checksum SHA-256 terverifikasi di [`logs/checksum_data_mentah.txt`](../logs/checksum_data_mentah.txt).
+  - [x] Batasan penggunaan data publik (ketiadaan waktu mikrodetik dan respons diskret) dipahami.
+- [x] **Gerbang G1 (Siap Masuk ke Model):**
+  - [x] Data quality log mencatat 348 baris, ketiadaan NaN/duplikat, dan rentang fisis valid.
+  - [x] Nilai fisis masuk akal ($\alpha \in [0^\circ, 360^\circ)$, $\delta \in [-90^\circ, +90^\circ]$).
+  - [x] Tingkat analisis minimum (cross-match haversine & RA scrambling $M \ge 1.000$) disebut dengan jelas.
+
+---
+
+### 🔹 MINGGU 2: Kurasi Katalog, Cross-Match, & Pipeline End-to-End
+#### 🎯 Tonggak M2 (Deliverables Akhir Minggu 2):
+- [ ] **M2.1:** Pipeline tingkat minimum berjalan end-to-end dari data mentah sampai menghasilkan angka kecocokan pertama $N_{\text{cocok}}^{\text{obs}}$ di `data/processed/matches_observed.json`.
+- [ ] **M2.2:** Draf naskah laporan bagian **Data** (Bab 2) dan **Metode** (Bab 3) selesai minimal 2 halaman di `doc/report/sections/`.
+
+#### 🛡️ Gerbang Mutu G2 (Model Dapat Dipercaya):
+- [ ] Uji *Null Test*: Pada data acak tanpa sinyal, statistik uji atau jumlah kecocokan bersifat stabil (bukan selalu nol, bukan selalu meledak).
+- [ ] Seluruh notebook dari 00 sampai 04 dapat dijalankan berurutan tanpa intervensi manual.
+- [ ] Seed acak generator (`random_state=42`) dan versi dependensi tercatat konsisten.
+- [ ] Satu angka kunci ($N_{\text{cocok}}$ teramati) dihitung dengan dua cara independen (vektorisasi kode vs kalkulasi iteratif manual) dan hasilnya cocok persis.
+
+---
+
+### 🔹 MINGGU 3: Simulasi Monte Carlo Penuh, Validasi, & Pembekuan Kode
+#### 🎯 Tonggak M3 (Deliverables Akhir Minggu 3):
+- [ ] **M3.1:** Seluruh notebook analisis (NB 00 s.d. NB 07) dibekukan dengan label **Code Freeze v1.0**.
+- [ ] **M3.2:** Draf laporan lengkap mencakup seluruh bagian (Bab 1 s.d. Bab 7 serta Lampiran) terkompilasi di `doc/report/laporan.pdf`.
+- [ ] **M3.3:** Draf awal Poster Ilmiah ukuran A1 Potret untuk mini-simposium selesai dirancang.
+- [ ] **M3.4:** Paket replikasi diserahkan kepada **Kelompok D1**: notebook, instruksi virtualenv, daftar angka kunci, dan data olahan.
+
+#### 🛡️ Gerbang Mutu G3 (Siap Direplikasi):
+- [ ] Notebook berjalan sukses dari awal sampai akhir di laptop anggota lain (*cross-machine test*).
+- [ ] Setiap angka di draf laporan dapat ditelusuri ke tepat satu sel notebook (*traceability audit*).
+- [ ] Validasi terhadap benchmark publikasi resmi (ICECAT-1 ApJS 2023) selesai dilakukan, dan selisihnya dijelaskan secara fisis.
+- [ ] Seluruh pertanyaan wajib panduan (Bab 9.1 dan 3 pertanyaan wajib Jalur D1) terjawab lengkap di dalam draf.
+
+---
+
+### 🔹 MINGGU 4: Replikasi Silang Kelompok D1, Laporan Akhir, & Mini-Simposium
+#### 🎯 Tonggak M4 (Deliverables Akhir Minggu 4 / H+1 Simposium):
+- [ ] **M4.1:** Seluruh masukan dan temuan dari kelompok replikator (Kelompok D1) ditanggapi dan diperbaiki.
+- [ ] **M4.2:** Naskah Laporan Akhir resmi memenuhi 100% daftar periksa Lampiran G (ketat 6–8 halaman isi).
+- [ ] **M4.3:** Notebook akhir dibekukan ulang dengan label versi **v1.1 / final**.
+- [ ] **M4.4:** Seluruh 4 anggota tim mengisi formulir refleksi individu dan lembar penilaian sejawat (*peer review*).
+- [ ] **M4.5:** Pengumpulan paket lengkap proyek (repositori, laporan PDF, log kerja akumulasi, dan poster) paling lambat H+1 simposium.
+
+#### 🛡️ Gerbang Mutu G4 (Pengumpulan Akhir & Replikasi Terverifikasi):
+- [ ] Uji replikasi silang atas repositori Kelompok D1 selesai dijalankan, dan **Formulir Laporan Replikasi resmi (Lampiran E Panduan)** ditandatangani kedua koordinator.
+- [ ] Nilai signifikansi $p$-value empiris akhir terbukti tahan uji (*robust*) terhadap variasi teknis.
+- [ ] Berkas cetak laporan PDF siap dikumpulkan ke Departemen Fisika UNAIR.
