@@ -22,12 +22,15 @@
 
 ```mermaid
 graph TD
-    classDef d1Node fill:#e1f5fe,stroke:#0288d1,stroke-width:2px;
-    classDef d2Node fill:#e8f5e9,stroke:#388e3c,stroke-width:2px;
-    classDef finalNode fill:#fff3e0,stroke:#f57c00,stroke-width:2px;
+    classDef rootNode fill:#1a237e,stroke:#3f51b5,stroke-width:2px,color:#ffffff;
+    classDef branchD1 fill:#006064,stroke:#00acc1,stroke-width:2px,color:#ffffff;
+    classDef branchD2 fill:#1b5e20,stroke:#43a047,stroke-width:2px,color:#ffffff;
+    classDef d1Node fill:#e0f7fa,stroke:#00838f,stroke-width:2px,color:#004d40;
+    classDef d2Node fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20;
+    classDef finalNode fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#b71c1c;
 
-    Root["JALUR D (D1 + D2): Alert & Domain Waktu"] --> D1_Branch["SUB-JALUR D1: Katalog Alert ICECAT-1"]
-    Root --> D2_Branch["SUB-JALUR D2: Variabilitas Temporal TXS 0506+056"]
+    Root["JALUR D (D1 + D2): Alert & Domain Waktu"]:::rootNode --> D1_Branch["SUB-JALUR D1: Katalog Alert ICECAT-1"]:::branchD1
+    Root --> D2_Branch["SUB-JALUR D2: Variabilitas Temporal TXS 0506+056"]:::branchD2
 
     %% Alur D1
     D1_Branch --> D1_01["D1_01: Audit 348 Alert Track & 4 Grafik Distribusi"]:::d1Node
