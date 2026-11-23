@@ -73,93 +73,15 @@
 \vspace{0.4cm}
 
 % ========================================================
-% ISI LAPORAN UTAMA (6 SAMPAI 8 HALAMAN, BAB 10 PANDUAN)
+% ISI LAPORAN UTAMA (MODULAR SECTIONS)
 % ========================================================
-
-\section{Pendahuluan}
-% Alokasi: ~0.5 halaman
-% 1. Konteks penetapan Hadiah Nobel Fisika 2026 (Francis Halzen & IceCube Neutrino Observatory).
-% 2. Urgensi fisika neutrino energi tinggi sebagai pembawa informasi astrofisika yang tidak terdefleksi medan magnetik.
-% 3. Pertanyaan penelitian Jalur D:
-%    - D1: Bagaimana karakteristik sebaran energi dan signalness dari katalog alert real-time ICECAT-1, dan bagaimana peran peristiwa penting IC170922A?
-%    - D2: Apakah terdapat bukti ekses fluks neutrino temporal independen (flare) dari arah blazar TXS 0506+056 pada data arsip 2008-2017 sebelum peristiwa alert tersebut?
-% 4. Mengapa domain waktu sangat penting dibandingkan analisis time-integrated dalam mendeteksi sumber transient kosmik.
-
-\section{Data}
-% Alokasi: ~1.0 halaman
-% 1. Sumber dataset publik IceCube:
-%    - Katalog ICECAT-1 (348 event track alert emas dan perunggu periode 2011-2021).
-%    - Data arsip titik sumber di sekitar koordinat TXS 0506+056 periode 2008-2017 (musim IC40, IC59, IC79, IC86a, IC86b, IC86c).
-% 2. Variabel-variabel data: MJD, Ra, Dec, angular uncertainty (Unc_deg), log10(Ereco), signalness.
-% 3. Hasil audit kualitas data Gate G0 & G1 (merujuk ke Lampiran A).
-% 4. Batasan penggunaan data publik (ketiadaan data waktu mikro-detik mentah, respons terbinning).
-
-\section{Metode}
-% Alokasi: ~1.5 halaman
-% 1. Pra-registrasi: Posisi sumber TXS 0506+056 (RA = 77.36°, Dec = +5.69°), radius kerucut seleksi spasial event.
-% 2. Normalisasi laju latar belakang atmosfer terhadap variasi konfigurasi detektor dan livetime antar-musim.
-% 3. Formulasi inferensi statistik time-dependent:
-%    - Pemindaian jendela waktu Poisson [t_0, t_0 + \Delta t].
-%    - Perhitungan p-value lokal (pra-trial).
-% 4. Koreksi trial factor:
-%    - Metode pengacakan waktu di dalam musim (in-season time scrambling) sebanyak M >= 1000 iterasi.
-%    - Distribusi p-value minimum null dan konversi ke signifikansi sigma pasca-trial.
-% 5. Analisis komparatif dengan katalog alert ICECAT-1 (uji kebetulan spasial).
-
-\section{Hasil}
-% Alokasi: ~2.0 halaman
-% 1. Karakteristik katalog alert ICECAT-1 (distribusi energi, signalness, dan posisi langit).
-% 2. Profil peristiwa pemicu IC170922A.
-% 3. Kurva jumlah kumulatif event terhadap MJD di sekitar TXS 0506+056 vs ekspektasi laju latar belakang konstan.
-% 4. Lanskap pemindaian jendela waktu: identifikasi semburan neutrino akhir 2014 - awal 2015.
-% 5. Nilai p-value pra-trial, histogram simulasi scrambling, p-value pasca-trial, dan signifikansi akhir (Z sigma).
-% 6. Grafik-grafik utama berlabel jelas dan bersatuan lengkap.
-
-\section{Validasi}
-% Alokasi: ~1.0 halaman
-% Tabel validasi standar 6 kolom (Bab 10.2 Panduan)
-\noindent
-Berikut adalah perbandingan kuantitatif hasil estimasi kelompok kami terhadap publikasi resmi kolaborasi IceCube di jurnal \textit{Science} (2018):
-
-\begin{table}[htbp]
-\centering
-\footnotesize
-\caption{Tabel validasi kuantitatif hasil estimasi parameter flare TXS 0506+056 terhadap publikasi resmi kolaborasi IceCube (Science 2018).}
-\label{tab:validasi}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{2.6cm} c c c c p{4.2cm} @{}}
-\toprule
-\textbf{Kuantitas} & \textbf{Nilai Kami} & \textbf{Nilai Acuan} & \textbf{Sumber} & \textbf{Selisih} & \textbf{Penjelasan Fisis} \\
-\midrule
-Pusat flare ($T_0$, MJD) & [Isi] & $57004 \pm 21$ & Science 2018 & [Isi] & Konsisten dalam rentang durasi flare \\
-Durasi ($\Delta T$, hari) & [Isi] & $158^{+131}_{-66}$ & Science 2018 & [Isi] & Perbedaan bentuk jendela (kotak vs Gaussian) \\
-Ekses sinyal ($\hat{n}_s$) & [Isi] & $13.0^{+5.0}_{-4.2}$ & Science 2018 & [Isi] & Keterbatasan radius seleksi terpotong \\
-Signifikansi pra-trial & [Isi] & $4.1\sigma$ & Science 2018 & [Isi] & Berbasis Poisson hitungan murni \\
-Signifikansi pasca-trial & [Isi] & $3.5\sigma$ & Science 2018 & [Isi] & Koreksi pengacakan waktu dalam musim \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-\noindent
-\textbf{Jawaban Pertanyaan Wajib Bab 9.1:}\\
-\textit{"Informasi apa yang hilang karena respons detektor dirilis dalam bentuk terbinning, dan bagaimana kehilangan itu tampak pada hasil kelompok kami?"}\\
-% [Tuliskan analisis konkret di mana penyederhanaan binning memengaruhi hasil numerik kelompok]
-
-\section{Diskusi dan Keterbatasan}
-% Alokasi: ~1.0 halaman
-% 1. Interpretasi fisis mekanisme akselerasi partikel pada blazar:
-%    - Interaksi proton-foton (p-gamma) vs proton-proton (pp).
-%    - Mengapa korelasi neutrino dengan fluks sinar-gamma tidak selalu serempak (obscuration oleh kerapatan foton tebal).
-% 2. Jawaban pertanyaan wajib Jalur D1 & D2:
-%    - Mengapa daerah kesalahan yang luas membuat cross-match mudah "berhasil" secara kebetulan?
-%    - Apa arti fisis signalness dan mengapa bukan probabilitas sumber spesifik?
-%    - Mengapa pemilihan jendela waktu setelah melihat data merupakan bentuk trial factor?
-%    - Mengapa pengacakan waktu harus dilakukan di dalam musim?
-% 3. Keterbatasan metodologis dan analisis sensitivitas.
-
-\section{Kesimpulan}
-% Alokasi: ~0.3 halaman
-% 1. Ringkasan temuan utama yang didukung secara ketat oleh data.
-% 2. Batas kesimpulan ilmiah: Apa yang tidak dapat diklaim dari dataset publik ini.
+\input{sections/01_pendahuluan}
+\input{sections/02_data}
+\input{sections/03_metode}
+\input{sections/04_hasil}
+\input{sections/05_validasi}
+\input{sections/06_diskusi}
+\input{sections/07_kesimpulan}
 
 % ========================================================
 % DAFTAR REFERENSI
@@ -191,40 +113,9 @@ R. L. Workman \textit{et al.} (Particle Data Group), \textit{Review of Particle 
 \end{thebibliography}
 
 % ========================================================
-% LAMPIRAN (DI LUAR BATAS HALAMAN 6 SAMPAI 8, BAB 10.1)
+% LAMPIRAN
 % ========================================================
 \newpage
-\appendix
-
-\section{Ringkasan Audit Kualitas Data (\textit{Data-Quality Log})}
-Bagian ini memuat verifikasi integritas data mentah sesuai protokol Gerbang G0 dan G1 panduan proyek:
-\begin{enumerate}
-    \item \textbf{Verifikasi Hash Kriptografis (SHA-256)}: Seluruh arsip mentah yang diunduh diverifikasi terhadap nilai hash resmi.
-    \item \textbf{Pemeriksaan Rentang Fisis Variabel}:
-    \begin{itemize}
-        \item Asensio Rekta: $\alpha \in [0^\circ, 360^\circ)$.
-        \item Deklinasi: $\delta \in [-90^\circ, +90^\circ]$.
-        \item Galat sudut rekontruksi: $\sigma > 0^\circ$.
-        \item Waktu deteksi: $\text{MJD} > 54000$ (konsisten dengan era operasi 2008--2017).
-        \item Ketiadaan nilai hilang (\textit{NaN / null values}) pada kolom-kolom kritis analisis.
-    \end{itemize}
-\end{enumerate}
-
-\section{Deklarasi Penggunaan Alat Bantu}
-Sesuai dengan ketentuan etika akademik Bab 10.5 Panduan Proyek:
-\begin{itemize}
-    \item \textbf{Bahasa \& Lingkungan Komputasi}: Python 3.12, Jupyter Notebook.
-    \item \textbf{Pustaka Analisis}: NumPy (aljabar linear \& operasi array), SciPy (optimasi dan fungsi distribusi kumulatif), Astropy (transformasi koordinat langit bola), Pandas (manajemen data tabular), Matplotlib (visualisasi grafis).
-    \item \textbf{Asisten Kecerdasan Artifisial}: Digunakan untuk membantu penyusunan draf kerangka kode dan verifikasi sintaksis \LaTeX. Seluruh perhitungan numerik, simulasi Monte Carlo, dan kesimpulan interpretasi fisis diverifikasi secara mandiri oleh tim.
-\end{itemize}
-
-\section{Ringkasan Log Kerja dan Pembagian Peran Anggota}
-Dokumentasi pembagian tanggung jawab tim selama 4 minggu pelaksanaan proyek:
-\begin{itemize}
-    \item \textbf{Muhammad Izzuddin Fahmi (182221011) — Koordinator}: Manajemen repositori, integrasi sistem, pemantauan tenggat waktu, dan sinkronisasi berkas laporan.
-    \item \textbf{Muhammad Azzam Rahmadani (182221041) — Analis Data}: Ekstraksi data, pra-pemrosesan, normalisasi laju livetime musiman, dan pembuatan grafik visualisasi langit.
-    \item \textbf{Mochammad Adriansyah Al Rizki (182231047) — Analis Statistik}: Perancangan algoritma pemindaian jendela Poisson, simulasi \textit{in-season time scrambling}, dan koreksi \textit{trial factor}.
-    \item \textbf{Muhammad Salman Salim Barabud (182231057) — Analis Fisika / Penjamin Mutu}: Verifikasi audit integritas data, validasi kuantitatif terhadap data acuan \textit{Science 2018}, dan penelaahan interpretasi fisis.
-\end{itemize}
+\input{sections/08_lampiran}
 
 \end{document}
