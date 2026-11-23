@@ -1,178 +1,137 @@
-# 🌌 MASTERPLAN PROYEK FISIKA PARTIKEL ICECUBE (JALUR D)
-### Analisis Alert Real-Time ICECAT-1 & Variabilitas Temporal Blazar TXS 0506+056
-**Tema Hadiah Nobel Fisika 2026 — Francis Halzen & IceCube Neutrino Observatory**  
-**Program Studi S-1 Fisika, Departemen Fisika, FST, Universitas Airlangga (2026)**  
-**Dosen Pengampu:** Andi Hamim Zaidan, S.Si., M.Sc., Ph.D.  
+# 🛠️ MASTERPLAN EKSEKUSI & TRACKER OPERASIONAL JALUR D
+### Proyek Analisis Data Neutrino IceCube (UAS Fisika Partikel)
+**Kelompok:** D3 | **Jalur:** D (D1: ICECAT-1 + D2: TXS 0506+056)  
+**Format Laporan Akhir:** LaTeX Tunggal ([`report/laporan.tex`](report/laporan.tex) $\to$ [`report/laporan.pdf`](report/laporan.pdf)) | A4 | TNR 12 | Spasi 1.5  
 
 ---
 
-## 👥 Roster Tim & Matriks Tanggung Jawab
-
-| No | Nama Mahasiswa | NIM | Peran Utama | Tanggung Jawab Kunci |
-|:---:|---|:---:|---|---|
-| 1 | **Muhammad Izzuddin Fahmi** | 182221011 | **Koordinator Tim** | Manajemen git/repositori, koordinasi jadwal, integrasi naskah laporan LaTeX, mitigasi risiko replikasi. |
-| 2 | **Muhammad Azzam Rahmadani** | 182221041 | **Analis Data** | Ekstraksi dataset, audit integritas (G0/G1), kurasi data, normalisasi laju livetime, pembuatan gambar/peta langit. |
-| 3 | **Mochammad Adriansyah Al Rizki** | 182231047 | **Analis Statistik** | Formulasi likelihood & pemindaian Poisson, algoritma *in-season scrambling*, perhitungan $p$-value & signifikansi $\sigma$. |
-| 4 | **Muhammad Salman Salim Barabud** | 182231057 | **Analis Fisika / QA** | Penjamin mutu (*code review*), penegakan *blind analysis*, validasi angka vs makalah *Science 2018* (G3), interpretasi fisis. |
-
----
-
-## 🎯 MILESTONE INDIVIDUAL BERDASARKAN PERAN & TANGGUNG JAWAB
-
-Agar setiap anggota tim memiliki target terukur yang jelas setiap minggunya, berikut adalah matriks milestone spesifik untuk masing-masing personil:
-
----
-
-### 1. 👑 Muhammad Izzuddin Fahmi (Koordinator Tim)
-*Fokus Utama: Arsitektur Repositori, Manajemen Jadwal, Integrasi Naskah LaTeX, & Pengendalian Replikasi.*
-
-* **Milestone Minggu 1 (Infrastruktur & Koordinasi Awal)**:
-  * [ ] Menyiapkan repositori Git, *branching strategy*, dan pendaftaran kernel `icecube-uas`.
-  * [ ] Memastikan seluruh anggota tim berhasil menjalankan `setup.sh` tanpa galat dependensi.
-  * [ ] Menyelenggarakan rapat perdana tim, menetapkan target pra-registrasi, dan mencatat presensi di `logs/log_kerja.md`.
-  * [ ] Memverifikasi kelayakan struktur berkas `report/laporan.tex`.
-* **Milestone Minggu 2 (Manajemen Integrasi Tahap 1)**:
-  * [ ] Mengintegrasikan draf **Bab 1 (Pendahuluan)** dan **Bab 2 (Data)** ke dalam `report/laporan.tex`.
-  * [ ] Memantau pemenuhan Gerbang G2 (uji ketahanan pipeline sintetis) dan memastikan kepatuhan jadwal.
-  * [ ] Mendokumentasikan log kerja kelompok minggu ke-2 di `logs/log_kerja.md`.
-* **Milestone Minggu 3 (Pembekuan Repositori & Integrasi Tahap 2)**:
-  * [ ] Mengintegrasikan draf **Bab 3 (Metode)** dan **Bab 4 (Hasil)** ke dalam `report/laporan.tex`.
-  * [ ] Memimpin sesi *Code Freeze* di akhir Minggu 3: memastikan seluruh notebook berjalan dari awal hingga akhir (*clean run*) dan memberi tag rilis `v1.0`.
-  * [ ] Memverifikasi ketersediaan berkas kunci `results/tables/hasil_utama.json`.
-* **Milestone Minggu 4 (Replikasi Silang, Finalisasi Laporan, & Simposium)**:
-  * [ ] Menyerahkan paket replikasi resmi ke kelompok penilai dan menerima paket replikasi milik kelompok mitra (Gerbang G4).
-  * [ ] Mengoordinasikan kompilasi final naskah laporan ke `report/laporan.pdf` (ketat 6–8 halaman isi + lampiran).
-  * [ ] Mengoordinasikan desain dan pencetakan poster ilmiah A1 potret (594 × 841 mm).
-  * [ ] Mengumpulkan berkas penilaian sejawat (*peer rating*) dan refleksi individu seluruh anggota.
-
----
-
-### 2. 📊 Muhammad Azzam Rahmadani (Analis Data)
-*Fokus Utama: Pemuatan Data Mentah, Audit Integritas (G0/G1), Normalisasi Livetime, & Visualisasi Astrometri.*
-
-* **Milestone Minggu 1 (Audit Data & Visualisasi Bola Langit — G0 & G1)**:
-  * [ ] Mengekstrak arsip `txs_0506` dan `icecat_1` ke direktori `data/raw/`.
-  * [ ] Menghitung hash SHA-256 berkas mentah dan mencatat hasilnya di `logs/data_quality_log.md` (Gate G0).
-  * [ ] Menjalankan audit nilai fisis pada `notebooks/01_akuisisi_audit_data.ipynb`: memastikan rentang $\alpha \in [0, 360^\circ)$, $\delta \in [-90^\circ, 90^\circ]$, $\sigma > 0^\circ$, dan ketiadaan nilai `NaN` (Gate G1).
-  * [ ] Menyimpan data bersih hasil kurasi ke `data/processed/`.
-  * [ ] Menghasilkan **3 Gambar Utama M1** di `notebooks/02_transformasi_visualisasi.ipynb` dan menyimpannya ke `results/figures/`:
-    * *Gambar 1*: Distribusi energi dan *signalness* 348 alert katalog ICECAT-1.
-    * *Gambar 2*: Peta bola langit proyeksi Mollweide (koordinat galaktik & ekuatorial) seluruh alert + posisi IC170922A.
-    * *Gambar 3*: Sebaran spasial event 9.5 tahun di sekitar radius $5^\circ$ TXS 0506+056.
-* **Milestone Minggu 2 (Karakterisasi Latar & Kurva Kumulatif)**:
-  * [ ] Mengekstrak data livetime dan densitas event per $\text{deg}^2$ dari `list_of_samples.txt` untuk 6 musim (IC40 s.d. IC86c).
-  * [ ] Menghasilkan kurva jumlah kumulatif event terhadap waktu (MJD) vs ekspektasi laju latar belakang konstan ternormalisasi livetime di `notebooks/03_estimasi_latar.ipynb`.
-  * [ ] Mengonstruksi histogram kerapatan latar belakang fungsi deklinasi $B(\delta)$.
-* **Milestone Minggu 3 (Produksi Gambar Resolusi Tinggi & Formatting Data)**:
-  * [ ] Menghasilkan grafik lanskap pemindaian jendela waktu $[t_0, t_0+\Delta t]$ 2D (*heatmap $p$-value*) di `results/figures/`.
-  * [ ] Mengompilasi seluruh grafik hasil dengan standar publikasi (resolusi 300 dpi, sumbu berlabel lengkap dengan satuan, teks terbaca jelas).
-  * [ ] Memverifikasi bahwa setiap gambar memiliki *caption* mandiri yang berdiri sendiri sesuai Bab 10.2 panduan.
-* **Milestone Minggu 4 (Verifikasi Ketertelusuran Data & Lampiran A)**:
-  * [ ] Menjalankan uji ketertelusuran (*traceability audit*): memastikan setiap angka di naskah laporan dapat dilacak ke sel notebook atau berkas tabel.
-  * [ ] Memfinalisasi naskah **Lampiran A: Ringkasan Audit Kualitas Data (*Data-Quality Log*)** di `report/laporan.tex`.
-  * [ ] Menguji replikasi data mentah dan *checksum* pada paket milik kelompok mitra.
-
----
-
-### 3. 📈 Mochammad Adriansyah Al Rizki (Analis Statistik)
-*Fokus Utama: Formulasi Likelihood Poisson, Pemindaian Jendela Waktu, Uji Ketahanan G2, & Koreksi Trial Factor.*
-
-* **Milestone Minggu 1 (Formulasi Matematis & Uji Modul)**:
-  * [ ] Mempelajari dan menguji fungsi-fungsi inti di `src/utils.py` melalui `notebooks/00_test_environment.ipynb`.
-  * [ ] Memformulasikan fungsi probabilitas Poisson untuk pemindaian jendela waktu:
-    $$\mu_b = R_{\text{bkg}} \times \Delta t_{\text{eff}}, \quad P(\ge k \mid \mu_b) = 1 - \sum_{n=0}^{k-1} \frac{\mu_b^n e^{-\mu_b}}{n!}$$
-  * [ ] Mengimplementasikan algoritma konversi $p$-value ke signifikansi standar deviasi satu sisi ($\sigma$) menggunakan `scipy.stats.norm.isf`.
-* **Milestone Minggu 2 (Pipeline Pemindaian & Uji Ketahanan — Gate G2)**:
-  * [ ] Mengembangkan skrip pemindaian grid jendela waktu $[t_0, t_0+\Delta t]$ pada rentang MJD 54500–58000 dan $\Delta t \in [10, 300]\text{ hari}$ di `notebooks/04_inferensi_statistik.ipynb`.
-  * [ ] Menjalankan **Uji Ketahanan Pipeline (Gate G2)**:
-    * *Null Test*: Menjalankan pemindaian pada data teracak murni, memastikan tidak ada sinyal semu ($\hat{n}_s \approx 0$).
-    * *Signal Injection*: Menyuntikkan sinyal sintetis terkluster pada jendela tertentu dan memverifikasi kemampuan kode merekonstruksi parameter input.
-* **Milestone Minggu 3 (Analisis Penuh & Simulasi Monte Carlo Koreksi Trial)**:
-  * [ ] Mengeksekusi pemindaian pada data riil TXS 0506+056 untuk mengidentifikasi jendela flare terkuat pada akhir 2014 – awal 2015, mencatat parameter optimal: $t_0^{\text{obs}}$, $\Delta t^{\text{obs}}$, $k^{\text{obs}}$, $\mu_b$, $\hat{n}_s$, dan $p_{\text{lokal}}$.
-  * [ ] Membangun dan menjalankan simulasi **In-Season Time Scrambling** sebanyak $M \ge 1000$ iterasi di `notebooks/05_ketidakpastian.ipynb`.
-  * [ ] Mengonstruksi distribusi empiris $p_{\min}^{\text{null}}$ dan menghitung *post-trial p-value* serta signifikansi akhir ($\sigma_{\text{post}}$).
-  * [ ] Mengekspor seluruh parameter statistik final ke `results/tables/hasil_utama.json`.
-* **Milestone Minggu 4 (Uji Kepekaan Analisis & Replikasi Statistik)**:
-  * [ ] Melakukan analisis sensitivitas terhadap variasi radius seleksi ($r = 4.0^\circ, 5.0^\circ, 6.0^\circ$) dan variasi resolusi grid binning waktu.
-  * [ ] Menjalankan pengujian ulang independen (Tahap 4 Replikasi) terhadap angka kunci milik kelompok mitra.
-  * [ ] Menulis draf metode inferensi statistik di **Bab 3 (Metode)** dan **Bab 4 (Hasil)**.
-
----
-
-### 4. 🔬 Muhammad Salman Salim Barabud (Analis Fisika & Penjamin Mutu)
-*Fokus Utama: Penegakan Blind Analysis, Validasi Kuantitatif (G3), Interpretasi Fisika Partikel, & Penelaahan Laporan.*
-
-* **Milestone Minggu 1 (Pra-Registrasi & Landasan Teoretis)**:
-  * [ ] Memfinalisasi dokumen pra-registrasi di `logs/rencana_analisis.md` sebelum inspeksi data riil: menetapkan koordinat target TXS 0506+056, radius $5.0^\circ$, dan rentang jendela waktu.
-  * [ ] Menelaah landasan teori pada buku teks Griffiths (*Elementary Particles* Bab 9 & 10, *Quantum Mechanics* Bab 1 & 2): mekanisme interaksi lemah, produksi radiasi Cherenkov, dan osilasi neutrino.
-  * [ ] Membedah makalah acuan *Science (2018)* untuk memetakan parameter kunci yang akan divalidasi.
-* **Milestone Minggu 2 (Review Mutu Pipeline & Studi Model Emisi)**:
-  * [ ] Melakukan *code review* independen terhadap fungsi pemindaian di `src/utils.py` untuk memastikan tidak ada kebocoran informasi masa depan (*data leakage / look-ahead bias*).
-  * [ ] Mempelajari model emisi fisis blazar: interaksi fotohadronik ($p\gamma$) vs hadronik ($pp$), serta konsekuensi rasio fluks neutrino terhadap sinar-gamma.
-  * [ ] Memastikan penegakan prinsip analisis buta (*blinded analysis protocol*).
-* **Milestone Minggu 3 (Validasi Kuantitatif Gate G3 & Pembekuan)**:
-  * [ ] Mengekstrak data resmi kolaborasi IceCube dari `Fig_S4_tabulated.txt` dan `Fig_S5_tabulated.txt` di `notebooks/06_validasi.ipynb`.
-  * [ ] Menyusun **Tabel Validasi 6 Kolom** (Gate G3): membandingkan $T_0$, $\Delta T$, $\hat{n}_s$, signifikansi pra-trial ($4.1\sigma$), dan pasca-trial ($3.5\sigma$).
-  * [ ] Memformulasikan penjelasan fisis mengenai selisih numerik antara estimasi kelompok dan publikasi resmi (perbedaan jendela kotak vs Gaussian berbobot energi).
-  * [ ] Memverifikasi kepatuhan seluruh angka di `results/tables/hasil_utama.json` terhadap batas fisis.
-* **Milestone Minggu 4 (Interpretasi Fisika, Jawaban Pertanyaan Wajib, & Simposium)**:
-  * [ ] Menyusun draf **Bab 5 (Validasi)**, **Bab 6 (Diskusi dan Keterbatasan)**, dan **Bab 7 (Kesimpulan)** di `report/laporan.tex`.
-  * [ ] Menulis jawaban tuntas atas **Pertanyaan Wajib Bab 9.1**, **Sub-Jalur D1 (D1-Q1..Q3)**, dan **Sub-Jalur D2 (D2-Q1..Q3)**.
-  * [ ] Melakukan telaah kritis independen terhadap klaim ilmiah laporan (memastikan hierarki klaim proporsional sesuai Bab 10.3).
-  * [ ] Menyiapkan naskah dan melatih tim untuk **penjelasan lisan 3 menit (*3-minute oral pitch*)** pada Mini-Simposium Nobel Fisika 2026.
-
----
-
-## 📅 Roadmap 4 Minggu & Gerbang Mutu (Gates)
+## 📌 Peta Keterhubungan Arsitektur: Pipeline $\to$ Output $\to$ Bab Laporan
 
 ```text
-MINGGU 1: Fondasi Data & Visualisasi (Gate G0 & G1)
-  │── Setup Venv & Cek Modul (Fahmi)
-  │── Verifikasi Checksum SHA-256 & Audit Nilai Fisis (Azzam)
-  │── Formulasi Matematis Poisson & Verifikasi Modul (Adriansyah)
-  └── Pra-Registrasi & Landasan Teori Griffiths (Salman)
-  │
-MINGGU 2: Model & Pipeline End-to-End (Gate G2)
-  │── Integrasi Draf Bab 1 & 2 Laporan (Fahmi)
-  │── Normalisasi Livetime & Kurva Kumulatif (Azzam)
-  │── Scanning Jendela Poisson & Uji Ketahanan G2 (Adriansyah)
-  └── Review Mutu Pipeline & Kajian Model Emisi (Salman)
-  │
-MINGGU 3: Analisis Penuh, Ketidakpastian, & Validasi (Gate G3)
-  │── Integrasi Draf Bab 3 & 4 & Code Freeze v1.0 (Fahmi)
-  │── Produksi Gambar 300 dpi & Heatmap 2D (Azzam)
-  │── Monte Carlo In-Season Scrambling & hasil_utama.json (Adriansyah)
-  └── Validasi Kuantitatif vs Tabel Science 2018 (Salman)
-  │
-MINGGU 4: Replikasi Silang, Naskah Akhir, & Simposium (Gate G4)
-  │── Penyerahan Paket Replikasi G4 & Cetak Poster A1 (Fahmi)
-  │── Audit Ketertelusuran Angka & Lampiran A Data Log (Azzam)
-  │── Analisis Sensitivitas & Replikasi Kelompok Mitra (Adriansyah)
-  └── Penulisan Bab 5-7, Jawaban Pertanyaan Wajib, & Pitch 3 Menit (Salman)
+                 JALUR D (D1 + D2)
+                         │
+        ┌────────────────┴────────────────┐
+        │                                 │
+   [SUB-JALUR D1]                    [SUB-JALUR D2]
+Katalog Alert ICECAT-1            Analisis Flare TXS 0506+056
+        │                                 │
+  D1_01: Audit Alert                00: Test Environment
+        │                                 │
+  D1_02: Cross-match                01: Audit Data 6 Musim
+        │                                 │
+  D1_03: RA Scrambling              02: Visualisasi (3 Gambar M1)
+        │                                 │
+        │                           03: Background & Livetime
+        │                                 │
+        │                           04: Window Scan & Poisson
+        │                                 │
+        │                           05: Time Scrambling In-Season
+        │                                 │
+        │                           06: Benchmark Science 2018
+        │                                 │
+        │                           07: Interpretasi Fisika
+        └────────────────┬────────────────┘
+                         ↓
+               Replikasi Silang (G4)
+                         ↓
+              Laporan Tunggal A4 TNR 12
+                         ↓
+               Poster A1 Simposium
 ```
 
 ---
 
-## 📋 Matriks Pertanyaan Wajib & Penanggung Jawab Jawaban
+## 👥 Roster Tim & Alokasi Spesialisasi (Integrasi D1 + D2)
 
-| Kode | Pertanyaan Wajib Panduan | Intisari Jawaban Ilmiah | PIC Jawaban |
-|---|---|---|:---:|
-| **D1-Q1** | Mengapa daerah kesalahan posisi yang luas membuat *cross-matching* mudah "berhasil" secara kebetulan? | Luas sudut $\Omega \approx \pi \sigma_{\text{ang}}^2$. Jika kerapatan sumber di langit adalah $\rho$, peluang menemukan sumber kebetulan berskala $\propto \rho \Omega$. Semakin besar $\sigma_{\text{ang}}$, semakin tinggi probabilitas tumpang-tindih acak tanpa korelasi fisis. | **Azzam & Salman** |
-| **D1-Q2** | Berapa banyak katalog dan seleksi yang dicoba, dan bagaimana itu memengaruhi interpretasi *p-value*? | Mencoba banyak katalog secara bertahap tanpa pra-registrasi menimbulkan bias *multiple testing*. Setiap kombinasi menambah *trial factor* yang memperbesar peluang mendapatkan kebetulan semu (*inflated significance*). | **Adriansyah & Salman** |
-| **D1-Q3** | Apa arti fisis *signalness*, dan mengapa ia bukan probabilitas bahwa sebuah alert berasal dari sumber tertentu? | *Signalness* $=\frac{S}{S+B}$ pada tingkat energi dan deklinasi tertentu, mengukur probabilitas bahwa event bersangkutan berasal dari fluks astrofisika difus versus latar atmosfer. Ini bukan probabilitas asosiasi dengan suatu koordinat sumber spesifik. | **Azzam & Salman** |
-| **D2-Q1** | Mengapa pemilihan jendela waktu setelah melihat data merupakan bentuk *trial factor*? | Memilih rentang $[t_0, t_0+\Delta t]$ setelah melihat konsentrasi data adalah bentuk *look-elsewhere effect* temporal. Di antara ribuan kemungkinan jendela acak, salah satu pasti memiliki fluktuasi statistik ke atas secara murni. | **Adriansyah & Salman** |
-| **D2-Q2** | Mengapa analisis *time-dependent* jauh lebih peka untuk sumber flaring, dan mengapa scrambling harus *in-season*? | Latar belakang atmosfer terakumulasi linier terhadap waktu ($B \propto \Delta t$). Dengan membatasi jendela pada saat flare ($\Delta t \ll T_{\text{total}}$), rasio sinyal terhadap latar melonjak drastis. Pengacakan harus *in-season* karena efisiensi detektor (IC40 s.d. IC86c) dan livetime sangat bervariasi antar musim. | **Adriansyah & Azzam** |
-| **D2-Q3** | Apa yang dapat dan tidak dapat dikatakan tentang korelasi neutrino dengan kilatan sinar-gamma dari satu sumber? | Deteksi neutrino membuktikan keberadaan proton ultra-relativistik (akselerator hadronik). Namun, fluks gamma dan neutrino tidak selalu serempak karena foton gamma berenergi tinggi dapat teredam (*absorbed*) oleh radiasi medan sekitar melalui produksi pasangan ($e^+e^-$). | **Salman & Fahmi** |
-| **Umum** | Informasi apa yang hilang akibat respons detektor dirilis terbinning, dan dampaknya pada hasil? | Informasi bentuk sebaran sudut per-event (*point spread function individual*) dan energi kontinu terdegradasi menjadi bin diskrit. Hal ini menyebabkan estimasi parameter spektral fluks memiliki ketidakpastian sistematik tambahan $\sim 10\%$. | **Salman & Adriansyah** |
+| Anggota & NIM | Peran Resmi Panduan | Spesialisasi Teknis D1/D2 | Fokus Tanggung Jawab Utama |
+|---|---|---|---|
+| **Muhammad Izzuddin Fahmi**<br>(182221011) | **Koordinator** | **Integrator D1 + D2** | Menyatukan konsistensi logika D1 dan D2, pra-registrasi radius & parameter waktu, integrasi berkas `report/laporan.tex`, kepatuhan tenggat & manajemen replikasi. |
+| **Muhammad Azzam Rahmadani**<br>(182221041) | **Analis Data (D2)** | **Spesialis TXS & Livetime** | Pemuatan data 6 musim, audit rentang MJD (2008–2017), ekstraksi livetime & laju musim, plotting kurva kumulatif waktu ternormalisasi. |
+| **Mochammad Adriansyah Al Rizki**<br>(182231047) | **Analis Statistik** | **Spesialis Algoritma Poisson & Scrambling** | Formulasi Poisson jendela waktu, pemindaian grid $[t_0, \Delta t]$, algoritma *in-season time scrambling* (D2) & *RA scrambling* (D1), perhitungan signifikansi post-trial ($\sigma$). |
+| **Muhammad Salman Salim Barabud**<br>(182231057) | **Analis Fisika & QA** | **Spesialis Benchmark & Verifikasi Ilmiah** | Interpretasi fotohadronik ($p\gamma$), validasi hasil vs tabel *Science 2018* (`Fig_S4/S5`), penegakan hierarki klaim ilmiah, dan audit ketertelusuran angka (*traceability*). |
+| *(D1 Paralel Specialist)* | **Analis Data (D1)** | **Spesialis ICECAT-1 & Cross-match** | Audit 348 alert, 4 grafik distribusi ICECAT-1, pemilihan satu katalog sumber pra-registrasi, perhitungan $N_{\text{cocok}}$, dan evaluasi efek tepi (*boundary effect*). |
 
 ---
 
-## 🛡️ Daftar Periksa Kepatuhan Integritas & Etika Riset
-- [ ] **Tanpa P-Hacking**: Seluruh batas radius ($5^\circ$), rentang jendela, dan jumlah simulasi didokumentasikan di pra-registrasi sebelum menginspeksi signifikansi.
-- [ ] **Determinisme Penuh**: Semua sel acak menggunakan `numpy.random.default_rng(seed=42)`.
-- [ ] **Ketertelusuran (*Traceability*)**: Tidak ada angka di laporan yang diketik manual tanpa rujukan langsung ke berkas `hasil_utama.json`.
-- [ ] **Deklarasi Transparan**: Seluruh alat bantu komputasi dan asisten AI dideklarasikan secara eksplisit di Lampiran B.
-- [ ] **Hierarki Klaim yang Proporsional**: Menggunakan terminologi ilmiah baku: *"Data menunjukkan bukti ekses temporal dengan signifikansi pasca-trial sebesar 3.41σ"*, bukan *"Kami membuktikan secara mutlak bahwa TXS 0506+056 adalah satu-satunya sumber"*.
+## 1. Tracker Eksekusi Pipeline Notebook Lengkap
+
+### Pipeline Utama D2 (TXS 0506+056)
+
+| No | Berkas Notebook | Data Masukan | Logika & Metode Komputasi | Berkas Keluaran Kunci | Ditulis ke Bab Laporan | Status |
+|:--:|---|---|---|---|---|:---:|
+| **00** | [`notebooks/00_test_environment.ipynb`](notebooks/00_test_environment.ipynb) | - | Uji kernel `icecube-uas`, import fungsi `src/utils.py`, unit test formula jarak sudut & probabilitas Poisson | `results/figures/test_env.png` | Prasyarat Teknis | [x] Selesai |
+| **01** | [`notebooks/01_akuisisi_audit_data.ipynb`](notebooks/01_akuisisi_audit_data.ipynb) | `data/raw/txs_0506/events_IC*.txt` (6 musim) | Pemuatan 1.257 event mentah, verifikasi SHA-256, audit nilai fisis fasa ($E>0, \sigma>0, \delta\in[-90,90]$), verifikasi MJD (2008–2017), cek missing/NaN | • `data/processed/events_clean.parquet`<br>• `data/processed/season_summary.csv`<br>• `logs/data_quality_log.md` | **Bab 2 (Data):** Deskripsi dataset & tabel audit fasa | [ ] Siap Jalan |
+| **02** | [`notebooks/02_transformasi_visualisasi.ipynb`](notebooks/02_transformasi_visualisasi.ipynb) | `events_clean.parquet` | Transformasi koordinat bola langit J2000, filtering event sekitar TXS 0506+056 ($r \le 5^\circ$), pembuatan **3 Gambar Wajib M1**: (1) Histogram $\log_{10}E$, (2) Peta langit sebaran posisi, (3) Sebaran waktu MJD vs energi | • `results/figures/fig01_distribusi_energi.pdf`<br>• `results/figures/fig02_peta_langit_txs.pdf`<br>• `results/figures/fig03_mjd_vs_energi.pdf` | **Bab 2 (Data):** Gambar 1 & Gambar 2 | [ ] Belum |
+| **03** | [`notebooks/03_estimasi_latar.ipynb`](notebooks/03_estimasi_latar.ipynb) | `events_clean.parquet` & `list_of_samples.txt` | Ekstraksi *livetime* efektif dan densitas event per $\text{deg}^2$ untuk 6 musim (IC40–IC86c), rekonstruksi kurva kumulatif event terhadap MJD vs laju latar belakang stabil ternormalisasi livetime | • `results/figures/fig04_kurva_kumulatif_mjd.pdf`<br>• `data/processed/bkg_rates.json` | **Bab 3 (Metode: Latar Belakang)** & **Bab 4 (Hasil: Kurva Kumulatif)** | [ ] Belum |
+| **04** | [`notebooks/04_inferensi_statistik.ipynb`](notebooks/04_inferensi_statistik.ipynb) | `events_clean.parquet` & `bkg_rates.json` | Pemindaian grid 2D jendela waktu $[t_0, t_0+\Delta t]$ ($\Delta t \in [10, 300]\text{ hari}$), perhitungan probabilitas Poisson $P(\ge k \mid \mu_b)$, penentuan parameter flare lokal terbaik ($t_0^{\text{best}}, \Delta t^{\text{best}}, k, \mu_b, p_{\text{lokal, min}}$) | • `results/figures/fig05_scan_jendela_waktu.pdf`<br>• `data/processed/flare_best_window.json` | **Bab 3 (Metode: Poisson Scan)** & **Bab 4 (Hasil: Parameter Flare)** | [ ] Belum |
+| **05** | [`notebooks/05_ketidakpastian.ipynb`](notebooks/05_ketidakpastian.ipynb) | `events_clean.parquet` & `flare_best_window.json` | Simulasi Monte Carlo *in-season time scrambling* ($M \ge 1.000\times$), pembentukan distribusi $H_0$, koreksi *trial factor*, perhitungan $p_{\text{post-trial}}$ dan signifikansi $\sigma$, uji kepekaan variasi radius ($4^\circ, 5^\circ, 6^\circ$) | • `results/figures/fig06_distribusi_trial_null.pdf`<br>• `results/tables/hasil_utama.json` | **Bab 3 (Metode: Scrambling)** & **Bab 4 (Hasil: Signifikansi $\sigma$)** | [ ] Belum |
+| **06** | [`notebooks/06_validasi.ipynb`](notebooks/06_validasi.ipynb) | `hasil_utama.json`, `Fig_S4_tabulated.txt`, & `Fig_S5_tabulated.txt` | Perbandingan kuantitatif hasil kelompok vs data resmi paper *Science 361, 147 (2018)*: periode flare (MJD 56937–57096 / ~158 hari), jumlah event berlebih ($13 \pm 5$), dan signifikansi ~3.5$\sigma$ | • `results/figures/fig07_validasi_science2018.pdf`<br>• `results/tables/tabel_validasi.tex` | **Bab 5 (Validasi):** Tabel komparasi & evaluasi selisih | [ ] Belum |
+| **07** | [`notebooks/07_interpretasi_fisika.ipynb`](notebooks/07_interpretasi_fisika.ipynb) | Seluruh berkas hasil & tabel | Sintesis fisis mekanisme fotohadronik ($p\gamma$), korelasi multi-messenger sinar gamma Fermi-LAT vs neutrino IceCube, perumusan jawaban 3 pertanyaan wajib Jalur D & pertanyaan wajib Bab 9.1 | • `results/tables/ringkasan_fisis.json` | **Bab 1 (Pendahuluan)**, **Bab 6 (Diskusi & Keterbatasan)**, & **Bab 7 (Kesimpulan)** | [ ] Belum |
+
+### Pipeline Pendamping D1 (ICECAT-1 Alert & Cross-match)
+
+| No | Berkas Notebook | Data Masukan | Logika & Metode Komputasi | Berkas Keluaran Kunci | Ditulis ke Bab Laporan | Status |
+|:--:|---|---|---|---|---|:---:|
+| **D1_01** | `notebooks/D1/01_icecat_audit.ipynb` | `data/raw/icecat_1/IceCube_Gold_Bronze_Tracks.csv` | Audit 348 alert track, rentang MJD, distribusi energi, signalness, dan luas daerah kesalahan, evaluasi format radius vs kontur | • `data/processed/icecat_clean.parquet`<br>• `results/figures/d1_distribusi_alert.pdf` | **Bab 2 (Data):** Bagian Alert ICECAT-1 | [ ] Siap Jalan |
+| **D1_02** | `notebooks/D1/02_crossmatch.ipynb` | `icecat_clean.parquet` & Katalog Blazar/AGN | Pra-registrasi satu katalog sumber (misal Fermi 4FGL), algoritma cross-match spasial daerah kesalahan alert, perhitungan $N_{\text{cocok}}^{\text{obs}}$, analisis *boundary effect* | • `data/processed/matches_observed.json`<br>• `results/figures/d1_peta_crossmatch.pdf` | **Bab 3 (Metode: Cross-match D1)** & **Bab 4 (Hasil)** | [ ] Belum |
+| **D1_03** | `notebooks/D1/03_ra_scrambling.ipynb` | `icecat_clean.parquet` & `matches_observed.json` | Randomisasi RA alert ($M \ge 1.000\times$) mempertahankan deklinasi & error region, pembentukan distribusi $N_{\text{cocok}}^{\text{scrambled}}$, penentuan $p$-value spasial D1 | • `results/figures/d1_ra_scrambling_null.pdf`<br>• `results/tables/hasil_d1_crossmatch.json` | **Bab 4 (Hasil D1)** & **Bab 6 (Diskusi)** | [ ] Belum |
 
 ---
-*Masterplan individual ini menjadi acuan evaluasi kontribusi mandiri dan penilaian sejawat (peer rating) selama 4 minggu pelaksanaan proyek.*
+
+## 2. Struktur Penulisan Naskah Laporan Akhir Tunggal ([`report/laporan.tex`](report/laporan.tex))
+
+Semua penulisan laporan difokuskan pada **satu berkas tunggal** [`report/laporan.tex`](report/laporan.tex) (menghasilkan [`report/laporan.pdf`](report/laporan.pdf)). Berkas ini sudah memuat sampul resmi UNAIR dan format artikel 6–8 halaman isi (A4, Times New Roman 12, spasi 1.5).
+
+Berikut pembagian konten per bab sesuai panduan resmi:
+
+| Bagian / Bab Laporan | Target Halaman | Konten yang Ditulis | Sumber Angka / Gambar dari Notebook | Status Tulis |
+|---|:---:|---|---|:---:|
+| **Halaman Sampul** | 1 halaman | Judul resmi, logo UNAIR, nama 4 anggota + NIM, Dosen Pengampu | Template resmi | [x] Selesai |
+| **Judul & Abstrak** | 0.3 halaman | $\le 150$ kata: motivasi alert & flare TXS 0506+056, data 9.5 tahun, metode Poisson & scrambling, hasil jendela flare, $\hat{n}_s$, signifikansi $\sigma$, kesimpulan | Ringkasan dari `hasil_utama.json` & `hasil_d1_crossmatch.json` | [ ] Draf siap |
+| **Bab 1: Pendahuluan** | 0.5 halaman | Latar belakang Hadiah Nobel Fisika 2026 (Francis Halzen), observatorium IceCube, keunikan blazar TXS 0506+056, pentingnya analisis domain waktu & alert multi-messenger | `notebooks/07_interpretasi_fisika.ipynb` & Panduan Bab 1 | [ ] Draf siap |
+| **Bab 2: Data** | 1.0 halaman | Deskripsi 6 musim TXS (IC40 s.d. IC86c), katalog ICECAT-1 (348 alert), rentang MJD (54567–58057), variabel fisis, audit data mentah & checksum (G0/G1), batas penggunaan data rilis publik | `notebooks/01` (audit), `notebooks/02` (Gambar 1 & 2), & `notebooks/D1/01` | [ ] Menunggu NB01 |
+| **Bab 3: Metode** | 1.5 halaman | (1) Kriteria seleksi sudut di sekitar TXS 0506+056, (2) Karakterisasi latar belakang ternormalisasi livetime musim, (3) Formulasi probabilitas Poisson jendela waktu geser, (4) Prosedur *in-season time scrambling* (D2), (5) Prosedur cross-match & *RA scrambling* (D1) | `notebooks/03`, `notebooks/04`, `notebooks/05`, & `notebooks/D1/02-03` | [ ] Menunggu NB03-05 |
+| **Bab 4: Hasil** | 2.0 halaman | (1) Kurva kumulatif event terhadap waktu (terlihat tanjakan curam akhir 2014), (2) Hasil pemindaian jendela: parameter flare optimal ($t_0, \Delta t, k, \mu_b, \hat{n}_s$), (3) Distribusi $H_0$ hasil scrambling, $p_{\text{post-trial}}$, dan signifikansi akhir $\sigma$, (4) Hasil cross-match $N_{\text{cocok}}$ alert D1 | `notebooks/03` (Fig 4), `notebooks/04` (Fig 5), `notebooks/05` (Fig 6 & `hasil_utama.json`), `notebooks/D1/03` | [ ] Menunggu NB04-05 |
+| **Bab 5: Validasi** | 1.0 halaman | Tabel perbandingan kuantitatif hasil kelompok kami vs publikasi resmi *Science 361, 147 (2018)* (periode MJD 56937–57096, $\sim 158$ hari, $13 \pm 5$ event, $\sim 3.5\sigma$). Penjelasan fisis selisih numerik & evaluasi Gate G3 | `notebooks/06` (Fig 7 & `tabel_validasi.tex`) | [ ] Menunggu NB06 |
+| **Bab 6: Diskusi & Keterbatasan** | 1.0 halaman | (1) Interpretasi fisis mekanisme $p\gamma$ multi-messenger, (2) Analisis kepekaan terhadap variasi radius, (3) **Jawaban 4 Pertanyaan Wajib Jalur D** (trial window, in-season scrambling, klaim gamma-neutrino, boundary effect D1), (4) **Jawaban Pertanyaan Wajib Bab 9.1** (keterbatasan binning data publik), (5) Deklarasi alat bantu/AI | `notebooks/07_interpretasi_fisika.ipynb` & `ROADMAP_JALUR_D.md` Bab 5 | [ ] Menunggu NB07 |
+| **Bab 7: Kesimpulan** | 0.3 halaman | Rangkuman temuan: bukti letupan neutrino historis TXS 0506+056 pada akhir 2014–awal 2015, korelasi alert ICECAT-1, signifikansi yang diperoleh, serta apa yang tidak dapat disimpulkan | Sintesis seluruh hasil | [ ] Belum |
+| **Daftar Pustaka** | - | Sitasi resmi data publik IceCube, paper Science 2018 (flare & alert), paper katalog ICECAT-1, Fermi-LAT 4FGL, paper Nobel 2026 | Format IEEE/penomoran standar panduan | [x] Siap di LaTeX |
+| **Lampiran (Di luar batas hal)** | 1–2 halaman | **Lampiran A:** Data-Quality Log lengkap (G0 & G1)<br>**Lampiran B:** Log presensi pertemuan kelompok | `logs/data_quality_log.md` & `logs/log_kerja.md` | [ ] Terintegrasi |
+
+---
+
+## 3. Checklist Gerbang Mutu Resmi Panduan (Gates G0 s.d. G4)
+
+### 🚪 Gerbang G0 & G1: Fondasi & Kualitas Data (Target Minggu 1)
+- [x] **G0:** Seluruh berkas data `data/raw/txs_0506` dan `icecat_1` dapat dibuka tanpa galat format.
+- [x] **G0:** Satuan dan definisi kolom dipahami ($\text{MJD}, \text{Ra\_deg}, \text{Dec\_deg}, \text{Unc\_deg}, \log_{10}(E_{\text{reco}})$).
+- [x] **G0:** Checksum SHA-256 tercatat lengkap di `logs/checksum_data_mentah.txt`.
+- [ ] **G1:** Audit data mencatat jumlah baris total (1.257 event TXS + 348 alert ICECAT-1), rentang nilai fisis, verifikasi ketiadaan nilai korup/NaN/duplikat via Notebook 01 & D1_01.
+- [ ] **G1:** 3 Gambar awal M1 tersimpan di `results/figures/` dan log kualitas data final diperbarui di `logs/data_quality_log.md`.
+- [ ] **G1:** Rencana pra-registrasi radius pencarian TXS 0506+056 dan katalog sumber D1 terdokumentasi di `logs/rencana_analisis.md`.
+
+### 🚪 Gerbang G2: Keandalan Model & Pipeline (Target Minggu 2)
+- [ ] Pipeline pemindaian jendela waktu Poisson berjalan *end-to-end* tanpa intervensi manual via Notebook 04.
+- [ ] Pipeline cross-match spasial ICECAT-1 berjalan *end-to-end* via Notebook D1_02.
+- [ ] **Null Test:** Pada data waktu yang diacak murni (*in-season scrambled*), tidak ditemukan lonjakan sinyal palsu yang signifikan.
+- [ ] **Signal Injection:** Pipeline mampu mendeteksi letupan sinyal buatan yang disuntikkan secara sengaja.
+- [ ] Seed acak (`SEED = 42`) ditetapkan dan konsisten di seluruh kode.
+
+### 🚪 Gerbang G3: Analisis Penuh & Code Freeze (Target Minggu 3)
+- [ ] Simulasi *time-scrambling* minimal 1.000 iterasi selesai dijalankan via Notebook 05.
+- [ ] Simulasi *RA scrambling* D1 minimal 1.000 iterasi selesai dijalankan via Notebook D1_03.
+- [ ] Nilai signifikansi post-trial ($\sigma$) terhitung dan tersimpan di `results/tables/hasil_utama.json`.
+- [ ] Kurva kumulatif dan kurva flare divalidasi terhadap data resmi `Fig_S4_tabulated.txt` dan `Fig_S5_tabulated.txt` via Notebook 06.
+- [ ] **Code Freeze:** Seluruh sel notebook dijalankan berurutan (*Restart & Run All*) tanpa error dan diberi tag versi `v1.0`.
+
+### 🚪 Gerbang G4: Replikasi & Finalisasi Laporan (Target Minggu 4)
+- [ ] Notebook berhasil dijalankan oleh kelompok mitra dalam uji replikasi silang (D1 $\leftrightarrow$ D2).
+- [ ] Laporan akhir di [`report/laporan.tex`](report/laporan.tex) terisi lengkap (6–8 halaman isi A4, TNR 12 spasi 1.5) dan dikompilasi ke [`report/laporan.pdf`](report/laporan.pdf).
+- [ ] Seluruh angka di naskah laporan terlacak ke sel notebook aktif atau tabel JSON (*traceability audit*).
+- [ ] Poster ilmiah ukuran A1 potret siap untuk mini-simposium.
+
+---
+
+## 🚀 Status Pengerjaan Terkini:
+- **Gerbang G0:** **LULUS (100%)**
+- **Langkah Tindakan Saat Ini:** Mengeksekusi **Notebook 01** (`notebooks/01_akuisisi_audit_data.ipynb`) untuk membersihkan data 6 musim, menghasilkan `season_summary.csv`, dan menyelesaikan **Gerbang G1**.
