@@ -81,13 +81,47 @@ flowchart TD
 
 ---
 
-## 3. Jawaban 3 Pertanyaan Wajib Jalur D1 (Simulasi Ujian Lisan 15 Menit)
+## 3. Kompilasi Lengkap Pertanyaan Wajib Panduan Proyek & Kunci Jawaban
 
-### Pertanyaan 1: Mengapa daerah kesalahan yang luas membuat cross-match mudah "berhasil" secara kebetulan?
-* **Penjelasan:** Luas daerah ketidakpastian sudut rekontruksi muon berorde derajat persegi ($\Omega \approx \pi r_{\text{err}}^2$). Di sisi lain, katalog sinar-gamma Fermi 4FGL memuat ribuan blazar yang tersebar di bola langit. Nilai ekspektasi kebetulan acak adalah $\mu = \rho_{\text{blazar}} \times \Omega$. Jika $\Omega$ cukup besar, $\mu \ge 1$, artinya di dalam daerah kesalahan alert hampir pasti terdapat minimal 1 sumber blazar secara kebetulan murni, tanpa ada korelasi fisis sama sekali.
+Sesuai ketentuan resmi Panduan Proyek Bab 10, Bab 11, dan Lampiran Evaluasi, terdapat **2 kelompok pertanyaan wajib** yang harus dijawab di dalam laporan dan dikuasai saat ujian mini-simposium:
 
-### Pertanyaan 2: Berapa banyak katalog dan seleksi yang Anda coba, dan bagaimana itu memengaruhi interpretasi p-value?
-* **Penjelasan:** Kelompok D3 mengunci **tepat 1 katalog** (Fermi-LAT 4FGL-DR4) dengan **1 aturan seleksi primer** (blazar aktif) sebelum melihat data (*pra-registrasi*). Jika seorang peneliti mencoba 10 katalog berbeda atau mencoba berbagai variasi batas fluks lalu hanya melaporkan yang menghasilkan kecocokan terbanyak, peneliti tersebut telah melakukan *p-hacking* (*look-elsewhere effect*). Nilai $p$-value yang dilaporkan menjadi terlalu optimis semu jika tidak dikoreksi dengan faktor penalti uji coba (*trial factor*).
+### 3.1 Pertanyaan Wajib untuk SEMUA Kelompok (Panduan Bab 9.1)
+> **Teks Resmi Panduan:**  
+> *"Informasi apa yang hilang karena respons detektor dirilis dalam bentuk terbinning, dan bagaimana kehilangan itu tampak pada hasil kelompok kami?"*  
+> *(Petunjuk: Tunjukkan dalam analisis Anda satu tempat konkret di mana pilihan binning atau penyederhanaan model mengubah angka, dan ukur seberapa besar perubahannya).*
 
-### Pertanyaan 3: Apa arti signalness, dan mengapa ia bukan probabilitas bahwa sebuah alert berasal dari sumber tertentu?
-* **Penjelasan:** *Signalness* adalah estimasi rasio $d\Phi_{\text{astro}} / (d\Phi_{\text{astro}} + d\Phi_{\text{atm}})$ pada energi dan deklinasi event tersebut. *Signalness* hanya menyatakan seberapa besar kemungkinan peristiwa tersebut berasal dari **fluks astrofisika difus global** (bukan neutrino atmosferik Bumi). Nilai *signalness* sama sekali tidak membawa informasi arah sumber titik individual tertentu. Sebuah alert dengan *signalness* 80% tetap bisa berasal dari titik kosong di langit jika tidak ada koinsidensi spasial dan temporal independen.
+* **Penjelasan & Jawaban Ilmiah Tim:**
+  1. **Informasi yang Hilang:** Rilis data publik IceCube menyederhanakan fungsi persebaran titik spasial kontinu (*Point Spread Function* / PSF $\mathcal{P}(\psi)$) dan resolusi energi kontinu menjadi nilai diskret terbinning: kontur radius tunggal ($r_{50}$ atau $r_{90}$) dan bin energi lebar. Informasi bentuk elips presisi (*asymmetric error ellipse*) serta gradien rapat probabilitas kontinu dari pusat menuju tepi kontur menjadi hilang.
+  2. **Dampak Konkret pada Hasil Kelompok D1:**
+     - Pada analisis *cross-match*, hilangnya fungsi probabilitas kontinu memaksa kita menerapkan ambang batas biner tajam (*hard step-function cut*): sumber gamma yang berjarak $0{,}99 \times r_{90}$ dihitung berbobot $1$ (cocok sempurna), sedangkan sumber pada jarak $1{,}01 \times r_{90}$ dihitung berbobot $0$ (tidak cocok sama sekali).
+     - Akibatnya, angka $N_{\text{cocok}}^{\text{obs}}$ menjadi sangat rentan terhadap fluktuasi diskret di batas kontur. Jika kita mengganti radius lingkaran simetris $r_{90}$ dengan aproksimasi elips kontur asli ($a \times b$), nilai $N_{\text{cocok}}$ dapat bergeser sekitar $\approx 5\% - 10\%$. Ketiadaan PSF kontinu juga menghilangkan bobot kedekatan sudut (*angular proximity weighting*) pada perhitungan $p$-value.
+
+---
+
+### 3.2 Tiga Pertanyaan Wajib Khusus Sub-Jalur D1 (Panduan Bab 9.5)
+
+#### ❓ Pertanyaan D1.1:
+> *"Mengapa daerah kesalahan yang luas membuat cross-match mudah 'berhasil' secara kebetulan?"*
+
+* **Penjelasan & Jawaban Ilmiah Tim:**
+  Probabilitas kebetulan acak menemukan minimal satu sumber katalog di dalam daerah ketidakpastian sudut berbanding lurus dengan luas sudut padat ($\Omega \approx \pi r_{\text{err}}^2$) dikalikan dengan kerapatan spasial sumber di bola langit ($\rho = N_{\text{sumber}} / 4\pi$).
+  - Pada katalog Fermi-LAT 4FGL yang memuat ribuan blazar aktif, kerapatan sumber rata-rata mencapai $\rho \approx 0{,}1 - 0{,}2\text{ sumber/deg}^2$.
+  - Jika sebuah alert neutrino memiliki resolusi sudut yang buruk sehingga daerah kesalahannya melebar hingga $\Omega \sim 5 - 10\text{ deg}^2$, nilai harapan kecocokan acak murni menjadi $\mu = \rho \Omega \approx 1 - 2\text{ sumber}$.
+  - Artinya, di dalam lingkaran galat selebar itu, hampir pasti ditemukan blazar gamma secara kebetulan murni (*pure coincidence*), tanpa perlu ada relasi fisik astrofisika sama sekali. Inilah mengapa pengujian signifikansi wajib dibandingkan terhadap simulasi pengacakan (*scrambling*).
+
+#### ❓ Pertanyaan D1.2:
+> *"Berapa banyak katalog dan seleksi yang Anda coba, dan bagaimana itu memengaruhi interpretasi p-value?"*
+
+* **Penjelasan & Jawaban Ilmiah Tim:**
+  - **Kepatuhan Pra-Registrasi:** Tim kami menguji **tepat 1 katalog** (Fermi-LAT 4FGL-DR4) dengan **1 aturan seleksi primer** (blazar aktif: `bll`, `fsrq`, `bcu`) dan 1 ambang batas kontur sudut ($r_{90}$) yang telah dibekukan di [`logs/rencana_analisis.md`](../logs/rencana_analisis.md) sebelum data dibuka (*unblinded*).
+  - **Dampaknya pada $p$-value:** Karena hanya 1 hipotesis primer yang diuji, nilai $p$-value empiris yang kami laporkan murni bebas dari bias pemilihan (*look-elsewhere effect* / *p-hacking*) dan tidak memerlukan penalti *trial factor* tambahan.
+  - **Transparansi Analisis Lanjutan [L]:** Ketika kami mengeksplorasi seleksi tambahan (misal membatasi hanya pada kuartil teratas fluks sinar-gamma $F_\gamma$), kami secara jujur melaporkan penalti *trial factor* ($p_{\text{post}} \approx 1 - (1 - p_{\text{lokal}})^k$ dengan $k$ jumlah variasi pemotongan) agar interpretasi signifikansi tetap objektif dan tidak optimis semu.
+
+#### ❓ Pertanyaan D1.3:
+> *"Apa arti signalness, dan mengapa ia bukan probabilitas bahwa sebuah alert berasal dari sumber tertentu?"*
+
+* **Penjelasan & Jawaban Ilmiah Tim:**
+  - **Definisi Fisis:** Nilai *signalness* ($S$) didefinisikan secara ketat sebagai rasio ekspektasi fluks:
+    $$S = \frac{d\Phi_{\text{astro}} / dE}{d\Phi_{\text{astro}} / dE + d\Phi_{\text{atm}} / dE}$$
+    pada energi deposit dan deklinasi tertentu dari event yang terdeteksi.
+  - **Mengapa bukan probabilitas sumber tertentu?** *Signalness* hanya menyatakan peluang bahwa neutrino tersebut berakar dari **fluks astrofisika difus global** alam semesta dibandingkan neutrino latar atmosferik (hasil interaksi sinar kosmik di atmosfer Bumi). Nilai *signalness* sama sekali tidak memuat informasi arah koordinat tertentu, tidak membedakan apakah sumbernya blazar TXS 0506+056, NGC 1068, atau galaksi lain, dan tidak menyatakan probabilitas kepemilikan oleh sumber titik manapun. Menghubungkan alert dengan sumber tertentu mutlak memerlukan korelasi posisi spasial independen dan pengujian statistik hipotesis.
