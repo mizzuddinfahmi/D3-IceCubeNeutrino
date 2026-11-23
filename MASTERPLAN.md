@@ -7,36 +7,39 @@
 
 ## 📌 Peta Keterhubungan Arsitektur: Pipeline $\to$ Output $\to$ Bab Laporan
 
-```text
-                 JALUR D (D1 + D2)
-                         │
-        ┌────────────────┴────────────────┐
-        │                                 │
-   [SUB-JALUR D1]                    [SUB-JALUR D2]
-Katalog Alert ICECAT-1            Analisis Flare TXS 0506+056
-        │                                 │
-  D1_01: Audit Alert                00: Test Environment
-        │                                 │
-  D1_02: Cross-match                01: Audit Data 6 Musim
-        │                                 │
-  D1_03: RA Scrambling              02: Visualisasi (3 Gambar M1)
-        │                                 │
-        │                           03: Background & Livetime
-        │                                 │
-        │                           04: Window Scan & Poisson
-        │                                 │
-        │                           05: Time Scrambling In-Season
-        │                                 │
-        │                           06: Benchmark Science 2018
-        │                                 │
-        │                           07: Interpretasi Fisika
-        └────────────────┬────────────────┘
-                         ↓
-               Replikasi Silang (G4)
-                         ↓
-              Laporan Tunggal A4 TNR 12
-                         ↓
-               Poster A1 Simposium
+```mermaid
+graph TD
+    classDef rootNode fill:#1a237e,stroke:#3f51b5,stroke-width:2px,color:#ffffff;
+    classDef branchD1 fill:#006064,stroke:#00acc1,stroke-width:2px,color:#ffffff;
+    classDef branchD2 fill:#1b5e20,stroke:#43a047,stroke-width:2px,color:#ffffff;
+    classDef d1Node fill:#e0f7fa,stroke:#00838f,stroke-width:2px,color:#004d40;
+    classDef d2Node fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20;
+    classDef finalNode fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#b71c1c;
+
+    Root["JALUR D (D1 + D2): Alert & Domain Waktu"]:::rootNode --> D1_Branch["SUB-JALUR D1: Katalog Alert ICECAT-1"]:::branchD1
+    Root --> D2_Branch["SUB-JALUR D2: Variabilitas Temporal TXS 0506+056"]:::branchD2
+
+    %% Alur D1
+    D1_Branch --> D1_01["D1_01: Audit 348 Alert Track & 4 Grafik Distribusi"]:::d1Node
+    D1_01 --> D1_02["D1_02: Cross-match vs Fermi-LAT 4FGL-DR4"]:::d1Node
+    D1_02 --> D1_03["D1_03: RA Scrambling (M >= 1000) & p-value"]:::d1Node
+
+    %% Alur D2
+    D2_Branch --> D2_00["NB 00: Verifikasi Kernel & Formula Astrometri"]:::d2Node
+    D2_00 --> D2_01["NB 01: Audit 6 Musim TXS & Uji Batas Fisis"]:::d2Node
+    D2_01 --> D2_02["NB 02: Transformasi Galaktik & 3 Gambar Tonggak M1"]:::d2Node
+    D2_02 --> D2_03["NB 03: Normalisasi Livetime & Kurva Kumulatif MJD"]:::d2Node
+    D2_03 --> D2_04["NB 04: 2D Window Scan Poisson & Komparasi Time-Integrated"]:::d2Node
+    D2_04 --> D2_05["NB 05: In-Season Scrambling (M >= 1000) & Uji Radius"]:::d2Node
+    D2_05 --> D2_06["NB 06: Validasi Benchmark vs Science 2018 (Fig S4/S5)"]:::d2Node
+    D2_06 --> D2_07["NB 07: Interpretasi Mekanisme pγ & Multi-Messenger"]:::d2Node
+
+    %% Integrasi Akhir
+    D1_03 --> Integration["Sintesis Komprehensif Hasil D1 + D2"]:::finalNode
+    D2_07 --> Integration
+    Integration --> Rep["Replikasi Silang Antar-Kelompok (Gerbang G4)"]:::finalNode
+    Rep --> RepDoc["Laporan Akhir Tunggal (report/laporan.pdf | A4 TNR 12 Spasi 1.5)"]:::finalNode
+    Rep --> Poster["Poster Ilmiah Mini-Simposium (Ukuran A1 Potret)"]:::finalNode
 ```
 
 ---

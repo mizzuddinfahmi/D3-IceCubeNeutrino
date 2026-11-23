@@ -9,16 +9,23 @@
 
 ```mermaid
 flowchart LR
-    p["Proton Energi Ultra-Tinggi (E_p ~ PeV)"] -->|Tumbukan dengan foton radiasi target| Delta["Resonansi Delta (Δ⁺)"]
-    Delta --> Channel1["Kanal 1: n + π⁺ (Pion Bermuatan)"]
-    Delta --> Channel2["Kanal 2: p + π⁰ (Pion Netral)"]
-    
-    Channel1 --> Muon["μ⁺ + ν_μ"]
-    Muon --> Lepton["e⁺ + ν_e + ν̄_μ"]
-    Channel2 --> Gamma["Radiasi Sinar Gamma (γ + γ)"]
+    classDef sourceNode fill:#311b92,stroke:#7e57c2,stroke-width:2px,color:#ffffff;
+    classDef intermediate fill:#004d40,stroke:#26a69a,stroke-width:2px,color:#ffffff;
+    classDef mesonChannel fill:#e65100,stroke:#ff9800,stroke-width:2px,color:#ffffff;
+    classDef leptonNode fill:#0d47a1,stroke:#42a5f5,stroke-width:2px,color:#ffffff;
+    classDef outputNu fill:#1b5e20,stroke:#66bb6a,stroke-width:2px,color:#ffffff;
+    classDef outputGamma fill:#b71c1c,stroke:#ef5350,stroke-width:2px,color:#ffffff;
 
-    Lepton --> Neutrino["Neutrino Astrofisika (E_ν ~ 100 TeV - PeV)\nDeteksi IceCube via Muon Track"]
-    Gamma --> EM["Sinar Gamma Energi Tinggi (GeV - TeV)\nDeteksi Teleskop Fermi-LAT & MAGIC"]
+    p["Proton Energi Ultra-Tinggi (E_p ~ PeV)"]:::sourceNode -->|Tumbukan foton radiasi target| Delta["Resonansi Delta (Δ⁺)"]:::intermediate
+    Delta --> Channel1["Kanal 1: n + π⁺ (Pion Bermuatan)"]:::mesonChannel
+    Delta --> Channel2["Kanal 2: p + π⁰ (Pion Netral)"]:::mesonChannel
+    
+    Channel1 --> Muon["μ⁺ + ν_μ"]:::leptonNode
+    Muon --> Lepton["e⁺ + ν_e + ν̄_μ"]:::leptonNode
+    Channel2 --> Gamma["Radiasi Sinar Gamma (γ + γ)"]:::outputGamma
+
+    Lepton --> Neutrino["Neutrino Astrofisika (E_ν ~ 100 TeV - PeV)<br>Deteksi IceCube via Muon Track"]:::outputNu
+    Gamma --> EM["Sinar Gamma Energi Tinggi (GeV - TeV)<br>Deteksi Teleskop Fermi-LAT & MAGIC"]:::outputGamma
 ```
 
 ### 1.1 Mengapa Neutrino dan Blazar?
@@ -150,34 +157,35 @@ Untuk melakukan uji korelasi spasial (D1), kita memerlukan katalog sumber foton 
 
 ```mermaid
 flowchart TD
-    classDef weekBox fill:#f9f9f9,stroke:#333,stroke-width:1px;
-    classDef gateBox fill:#fffde7,stroke:#fbc02d,stroke-width:2px;
+    classDef weekBox fill:#263238,stroke:#90a4ae,stroke-width:2px,color:#ffffff;
+    classDef stepBox fill:#0d47a1,stroke:#42a5f5,stroke-width:1.5px,color:#ffffff;
+    classDef gateBox fill:#ff6f00,stroke:#ffa000,stroke-width:2px,color:#ffffff;
 
     subgraph W1["MINGGU 1: Fondasi & Kualitas Data"]
         direction TB
-        M1_A["Audit Data 6 Musim TXS & ICECAT-1"] --> M1_B["Verifikasi Checksum SHA-256"]
-        M1_B --> M1_C["3 Gambar Awal (Histogram E, Mollweide, MJD)"]
+        M1_A["Audit Data 6 Musim TXS & ICECAT-1"]:::stepBox --> M1_B["Verifikasi Checksum SHA-256"]:::stepBox
+        M1_B --> M1_C["3 Gambar Awal (Histogram E, Mollweide, MJD)"]:::stepBox
         M1_C --> G0_G1["Gerbang G0 & G1: Lulus Validasi Fasa Data"]:::gateBox
     end
 
     subgraph W2["MINGGU 2: Pipeline End-to-End"]
         direction TB
-        M2_A["Normalisasi Livetime & Background Rate"] --> M2_B["Algoritma Window Scan [t0, Δt] Poisson"]
-        M2_B --> M2_C["Cross-match Spasial Alert D1"]
+        M2_A["Normalisasi Livetime & Background Rate"]:::stepBox --> M2_B["Algoritma Window Scan [t0, Δt] Poisson"]:::stepBox
+        M2_B --> M2_C["Cross-match Spasial Alert D1"]:::stepBox
         M2_C --> G2["Gerbang G2: Lulus Uji Null Test (Data Acak)"]:::gateBox
     end
 
     subgraph W3["MINGGU 3: Analisis Penuh & Code Freeze"]
         direction TB
-        M3_A["In-Season Time Scrambling (M >= 1000)"] --> M3_B["Koreksi Trial Factor & Perhitungan Signifikansi σ"]
-        M3_B --> M3_C["Validasi Benchmark vs Science 2018 (Fig S4/S5)"]
+        M3_A["In-Season Time Scrambling (M >= 1000)"]:::stepBox --> M3_B["Koreksi Trial Factor & Perhitungan Signifikansi σ"]:::stepBox
+        M3_B --> M3_C["Validasi Benchmark vs Science 2018 (Fig S4/S5)"]:::stepBox
         M3_C --> G3["Gerbang G3: Code Freeze v1.0 & Notebook Bersih"]:::gateBox
     end
 
     subgraph W4["MINGGU 4: Replikasi & Laporan Akhir"]
         direction TB
-        M4_A["Replikasi Silang dengan Kelompok Mitra"] --> M4_B["Penyusunan Laporan Akhir (A4, TNR 12, Spasi 1.5)"]
-        M4_B --> M4_C["Penyusunan Poster Ilmiah A1 Potret"]
+        M4_A["Replikasi Silang dengan Kelompok Mitra"]:::stepBox --> M4_B["Penyusunan Laporan Akhir (A4, TNR 12, Spasi 1.5)"]:::stepBox
+        M4_B --> M4_C["Penyusunan Poster Ilmiah A1 Potret"]:::stepBox
         M4_C --> G4["Gerbang G4: Pengumpulan Akhir & Simposium"]:::gateBox
     end
 
