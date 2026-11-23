@@ -1,16 +1,17 @@
 \appendix
 
 \section{Ringkasan Audit Kualitas Data (\textit{Data-Quality Log})}
+\label{app:audit}
 Bagian ini memuat verifikasi integritas data mentah sesuai protokol Gerbang G0 dan G1 panduan proyek:
 \begin{enumerate}
-    \item \textbf{Verifikasi Hash Kriptografis (SHA-256)}: Seluruh arsip mentah yang diunduh diverifikasi terhadap nilai hash resmi.
+    \item \textbf{Verifikasi Hash Kriptografis (SHA-256)}: Berkas mentah \texttt{IceCube\_Gold\_Bronze\_Tracks.csv} diverifikasi terhadap checksum resmi.
     \item \textbf{Pemeriksaan Rentang Fisis Variabel}:
     \begin{itemize}
         \item Asensio Rekta: $\alpha \in [0^\circ, 360^\circ)$.
         \item Deklinasi: $\delta \in [-90^\circ, +90^\circ]$.
-        \item Galat sudut rekontruksi: $\sigma > 0^\circ$.
-        \item Waktu deteksi: $\text{MJD} > 54000$ (konsisten dengan era operasi 2008--2017).
-        \item Ketiadaan nilai hilang (\textit{NaN / null values}) pada kolom-kolom kritis analisis.
+        \item Radius ketidakpastian sudut: $r_{90} > 0^\circ$.
+        \item Waktu deteksi: $\text{MJD} \in [55694, 59578]$ (periode 2011--2021).
+        \item Ketiadaan nilai hilang (\textit{NaN / null values}) pada kolom kritis analisis.
     \end{itemize}
 \end{enumerate}
 
@@ -18,15 +19,15 @@ Bagian ini memuat verifikasi integritas data mentah sesuai protokol Gerbang G0 d
 Sesuai dengan ketentuan etika akademik Bab 10.5 Panduan Proyek:
 \begin{itemize}
     \item \textbf{Bahasa \& Lingkungan Komputasi}: Python 3.12, Jupyter Notebook.
-    \item \textbf{Pustaka Analisis}: NumPy (aljabar linear \& operasi array), SciPy (optimasi dan fungsi distribusi kumulatif), Astropy (transformasi koordinat langit bola), Pandas (manajemen data tabular), Matplotlib (visualisasi grafis).
+    \item \textbf{Pustaka Analisis}: NumPy, SciPy, Astropy, Pandas, Matplotlib.
     \item \textbf{Asisten Kecerdasan Artifisial}: Digunakan untuk membantu penyusunan draf kerangka kode dan verifikasi sintaksis \LaTeX. Seluruh perhitungan numerik, simulasi Monte Carlo, dan kesimpulan interpretasi fisis diverifikasi secara mandiri oleh tim.
 \end{itemize}
 
 \section{Ringkasan Log Kerja dan Pembagian Peran Anggota}
-Dokumentasi pembagian tanggung jawab tim selama 4 minggu pelaksanaan proyek:
+Dokumentasi pembagian tanggung jawab tim selama 4 minggu pelaksanaan proyek khusus Jalur D1:
 \begin{itemize}
-    \item \textbf{Muhammad Izzuddin Fahmi (182221011) — Koordinator}: Manajemen repositori, integrasi sistem, pemantauan tenggat waktu, dan sinkronisasi berkas laporan.
-    \item \textbf{Muhammad Azzam Rahmadani (182221041) — Analis Data}: Ekstraksi data, pra-pemrosesan, normalisasi laju livetime musiman, dan pembuatan grafik visualisasi langit.
-    \item \textbf{Mochammad Adriansyah Al Rizki (182231047) — Analis Statistik}: Perancangan algoritma pemindaian jendela Poisson, simulasi \textit{in-season time scrambling}, dan koreksi \textit{trial factor}.
-    \item \textbf{Muhammad Salman Salim Barabud (182231057) — Analis Fisika / Penjamin Mutu}: Verifikasi audit integritas data, validasi kuantitatif terhadap data acuan \textit{Science 2018}, dan penelaahan interpretasi fisis.
+    \item \textbf{Muhammad Izzuddin Fahmi (182221011) — Koordinator \& Integrator}: Manajemen repositori, pra-registrasi, integrasi naskah laporan \LaTeX, dan koordinasi replikasi silang independen dengan Kelompok D1.
+    \item \textbf{Muhammad Azzam Rahmadani (182221041) — Analis Data Primer ICECAT-1}: Ekstraksi dan audit data mentah ICECAT-1, konversi koordinat ekuatorial ke galaktik, dan pembuatan 4 grafik distribusi wajib serta peta Mollweide.
+    \item \textbf{Mochammad Adriansyah Al Rizki (182231047) — Analis Statistik \& Monte Carlo}: Perancangan algoritma pengacakan Asensio Rekta ($M \ge 1.000$ iterasi), perhitungan distribusi null kebetulan murni, dan kalkulasi $p$-value empiris.
+    \item \textbf{Muhammad Salman Salim Barabud (182231057) — Analis Astrofisika, Katalog Gamma \& QA}: Kurasi katalog Fermi-LAT 4FGL, algoritma pencocokan spasial, analisis lanjutan pembobotan signalness, dan perumusan jawaban pertanyaan wajib.
 \end{itemize}

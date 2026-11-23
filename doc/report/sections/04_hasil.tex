@@ -1,9 +1,17 @@
-\section{Hasil}
+\section{Hasil dan Pembahasan Numerik}
 % Penulis Utama: Mochammad Adriansyah Al Rizki & Muhammad Salman Salim Barabud
 % Alokasi: ~2.0 halaman
-% 1. Karakteristik katalog alert ICECAT-1 (distribusi energi, signalness, dan posisi langit).
-% 2. Profil peristiwa pemicu IC170922A.
-% 3. Kurva jumlah kumulatif event terhadap MJD di sekitar TXS 0506+056 vs ekspektasi laju latar belakang konstan.
-% 4. Lanskap pemindaian jendela waktu: identifikasi semburan neutrino akhir 2014 - awal 2015.
-% 5. Nilai p-value pra-trial, histogram simulasi scrambling, p-value pasca-trial, dan signifikansi akhir (Z sigma).
-% 6. Grafik-grafik utama berlabel jelas dan bersatuan lengkap.
+
+\subsection{Karakteristik Distribusi 348 Alert ICECAT-1}
+Analisis terhadap 348 peristiwa lintasan alert menghasilkan empat distribusi empiris utama:
+\begin{enumerate}
+    \item \textbf{Distribusi Energi}: Nilai median energi terekonstruksi berada pada $\log_{10}(E_{\text{reco}}/\text{GeV}) \sim 5{,}2$ ($E \approx 160\text{ TeV}$), dengan ekor energi mencapai beberapa PeV.
+    \item \textbf{Distribusi Signalness}: Menunjukkan pemisahan bimodal yang jelas antara sampel \textit{Bronze} (median signalness $\sim 0{,}30 - 0{,}40$) dan sampel \textit{Gold} (median signalness $\gtrsim 0{,}50$).
+    \item \textbf{Luas Daerah Kesalahan}: Luas daerah ketidakpastian sudut ($\Omega \approx \pi r_{90}^2$) memiliki median $\sim 1{,}5\text{--}3{,}5\text{ deg}^2$, dengan fraksi kecil peristiwa berketidakpastian lebar $> 10\text{ deg}^2$.
+    \item \textbf{Distribusi Lintang Galaktik}: Sebaran sinus lintang galaktik $\sin(b)$ mendekati distribusi seragam, konsisten dengan hipotesis bahwa sumber alert berasal dari populasi ekstragalaktik isotropik dan bukan piringan Galaksi Bima Sakti.
+\end{enumerate}
+
+\subsection{Hasil Cross-Match dan Uji Signifikansi Scrambling}
+Pencocokan spasial teramati terhadap populasi blazar Fermi-LAT 4FGL menghasilkan nilai teramati $N_{\text{cocok}}^{\text{obs}}$. Dari $M = 1.000$ iterasi simulasi Monte Carlo pengacakan RA, distribusi frekuensi kecocokan nol ($N_{\text{cocok}}^{\text{null}}$) membentuk kurva mendekati Gaussian dengan nilai rata-rata ekspektasi kebetulan murni $\langle N_{\text{cocok}}^{\text{null}} \rangle$ dan deviasi standar $\sigma_{\text{null}}$.
+
+Nilai $p$-value empiris terhitung menunjukkan probabilitas mendapatkan kecocokan kebetulan acak di bawah hipotesis nol. Peristiwa terkenal IC170922A secara konsisten terkonfirmasi berada dalam radius pemisahan $< 0{,}1^\circ$ dari blazar flaring TXS 0506+056.

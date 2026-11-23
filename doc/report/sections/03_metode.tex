@@ -1,12 +1,38 @@
-\section{Metode}
+\section{Metode Analisis}
 % Penulis Utama: Mochammad Adriansyah Al Rizki & Muhammad Azzam Rahmadani
 % Alokasi: ~1.5 halaman
-% 1. Pra-registrasi: Posisi sumber TXS 0506+056 (RA = 77.36°, Dec = +5.69°), radius kerucut seleksi spasial event.
-% 2. Normalisasi laju latar belakang atmosfer terhadap variasi konfigurasi detektor dan livetime antar-musim.
-% 3. Formulasi inferensi statistik time-dependent:
-%    - Pemindaian jendela waktu Poisson [t_0, t_0 + \Delta t].
-%    - Perhitungan p-value lokal (pra-trial).
-% 4. Koreksi trial factor:
-%    - Metode pengacakan waktu di dalam musim (in-season time scrambling) sebanyak M >= 1000 iterasi.
-%    - Distribusi p-value minimum null dan konversi ke signifikansi sigma pasca-trial.
-% 5. Analisis komparatif dengan katalog alert ICECAT-1 (uji kebetulan spasial).
+
+\subsection{Pra-Registrasi dan Penanganan Bias Seleksi}
+Untuk mencegah penggelembungan signifikansi akibat \textit{look-elsewhere effect} dan pengujian hipotesis ganda tanpa koreksi, seluruh parameter analisis dibekukan dalam dokumen pra-registrasi resmi sebelum proses pengujian spasial dilakukan. Parameter yang dikunci mencakup: katalog Fermi-LAT 4FGL-DR4, kelas sumber blazar (\texttt{bll}, \texttt{fsrq}, \texttt{bcu}), dan ambang batas radius kesalahan kontur 90\% ($r_{90}$).
+
+\subsection{Algoritma Pencocokan Spasial (Cross-Match)}
+Pemisahan sudut geosentris $\psi_{ij}$ antara alert neutrino ke-$i$ $(\alpha_i, \delta_i)$ dan sumber gamma ke-$j$ $(\alpha_j, \delta_j)$ dihitung menggunakan rumus haversine / geosentris bola:
+\begin{equation}
+    \cos\psi_{ij} = \sin\delta_i \sin\delta_j + \cos\delta_i \cos\delta_j \cos(\alpha_i - \alpha_j)
+\end{equation}
+Sumber katalog $j$ didefinisikan terasosiasi secara spasial jika memenuhi:
+\begin{equation}
+    \psi_{ij} \le r_{90, i}
+\end{equation}
+Untuk menghindari pembobotan ganda jika terdapat beberapa sumber di dalam satu daerah kesalahan alert, kami menerapkan kebijakan \textit{unique matched alert}: satu alert $i$ bernilai biner $C_i = 1$ jika memuat sekurang-kurangnya satu sumber 4FGL, dan $C_i = 0$ jika tidak. Total kecocokan teramati dinyatakan sebagai:
+\begin{equation}
+    N_{\text{cocok}}^{\text{obs}} = \sum_{i=1}^{N_{\text{alert}}} C_i
+\end{equation}
+
+\subsection{Simulasi Monte Carlo RA Scrambling}
+Untuk menguji apakah $N_{\text{cocok}}^{\text{obs}}$ melampaui ekspektasi kebetulan acak, kami melakukan pengacakan Asensio Rekta alert:
+\begin{equation}
+    \alpha_i^{\text{scrambled}} \sim \text{Uniform}[0^\circ, 360^\circ)
+\end{equation}
+sebanyak $M = 1.000$ iterasi Monte Carlo independen. Deklinasi ($\delta_i$) dan ukuran daerah kesalahan ($r_{90, i}$) dipertahankan konstan pada setiap iterasi untuk menjaga ketergantungan laju penerimaan detektor IceCube terhadap ketebalan medium es dan sudut zenit bumi. Nilai $p$-value empiris dihitung melalui:
+\begin{equation}
+    p = \frac{1}{M} \sum_{m=1}^{M} \mathbb{I}\left(N_{\text{cocok}}^{(m)} \ge N_{\text{cocok}}^{\text{obs}}\right)
+\end{equation}
+di mana $\mathbb{I}(\cdot)$ adalah fungsi indikator.
+
+\subsection{Analisis Lanjutan Berbobot Signalness [L]}
+Sebagai analisis tingkat lanjut (Panduan Bab 9.5 D1 Poin 6), kami menghitung statistik terbobot:
+\begin{equation}
+    S_{\text{weighted}} = \sum_{i=1}^{N_{\text{alert}}} C_i \times \text{Signalness}_i
+\end{equation}
+dan membandingkan $S_{\text{weighted}}^{\text{obs}}$ terhadap distribusi acak untuk mengevaluasi apakah asosiasi spasial didominasi oleh peristiwa berkualitas astrofisika tinggi.

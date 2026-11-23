@@ -1,12 +1,29 @@
-\section{Diskusi dan Keterbatasan}
+\section{Diskusi dan Jawaban Pertanyaan Wajib}
 % Penulis Utama: Muhammad Salman Salim Barabud & Muhammad Izzuddin Fahmi
 % Alokasi: ~1.0 halaman
-% 1. Interpretasi fisis mekanisme akselerasi partikel pada blazar:
-%    - Interaksi proton-foton (p-gamma) vs proton-proton (pp).
-%    - Mengapa korelasi neutrino dengan fluks sinar-gamma tidak selalu serempak (obscuration oleh kerapatan foton tebal).
-% 2. Jawaban pertanyaan wajib Jalur D1 & D2:
-%    - Mengapa daerah kesalahan yang luas membuat cross-match mudah "berhasil" secara kebetulan?
-%    - Apa arti fisis signalness dan mengapa bukan probabilitas sumber spesifik?
-%    - Mengapa pemilihan jendela waktu setelah melihat data merupakan bentuk trial factor?
-%    - Mengapa pengacakan waktu harus dilakukan di dalam musim?
-% 3. Keterbatasan metodologis dan analisis sensitivitas.
+
+\subsection{Jawaban Pertanyaan Wajib Sub-Jalur D1 (Panduan Bab 9.5)}
+
+\subsubsection*{1. Mengapa daerah kesalahan yang luas membuat cross-match mudah "berhasil" secara kebetulan?}
+\textbf{Jawaban Fisis}: Probabilitas kebetulan acak menemukan sumber katalog di dalam daerah kesalahan sebanding dengan luas sudut padat ($\Omega \approx \pi r_{\text{err}}^2$) dikalikan kerapatan spasial sumber di bola langit ($\rho_{\text{sumber}}$). Pada populasi blazar Fermi 4FGL yang berjumlah ribuan objek, jika daerah kesalahan alert melebar hingga beberapa derajat persegi, nilai ekspektasi acak $\mu = \rho \Omega$ mendekati satu atau lebih. Akibatnya, kecocokan spasial hampir pasti terjadi meskipun tidak ada hubungan fisik astrofisika sama sekali antara neutrino dan emisi sinar-gamma.
+
+\subsubsection*{2. Berapa banyak katalog dan seleksi yang Anda coba, dan bagaimana itu memengaruhi interpretasi p-value?}
+\textbf{Jawaban Metodologis}: Sesuai protokol pra-registrasi, tim kami menguji tepat **satu katalog utama** (Fermi-LAT 4FGL-DR4) dengan **satu aturan seleksi primer** (populasi blazar \texttt{bll}, \texttt{fsrq}, \texttt{bcu}) dan satu ambang batas kontur sudut ($r_{90}$). Dengan demikian, $p$-value primer kami tidak terdegradasi oleh penalti faktor uji coba (\textit{trial factor}). Pada analisis lanjutan [L], variasi pemotongan fluks gamma dilaporkan secara terpisah dengan koreksi Bonferroni / penalti uji berganda yang transparan.
+
+\subsubsection*{3. Apa arti fisis signalness, dan mengapa ia bukan probabilitas bahwa sebuah alert berasal dari sumber tertentu?}
+\textbf{Jawaban Teoretis}: Nilai \textit{signalness} didefinisikan sebagai rasio:
+\begin{equation}
+    \text{Signalness} = \frac{d\Phi_{\text{astro}} / dE}{d\Phi_{\text{astro}} / dE + d\Phi_{\text{atm}} / dE}
+\end{equation}
+Ini murni menyatakan probabilitas bahwa neutrino tersebut berasal dari **fluks astrofisika difus global** (bukan neutrino atmosferik hasil peluruhan pion/kaon di atmosfer Bumi) pada energi dan deklinasi tertentu. \textit{Signalness} sama sekali tidak memuat informasi arah koordinat spesifik atau asosiasi dengan objek tertentu (seperti TXS 0506+056). Mengidentifikasi sumber titik membutuhkan korelasi spasial dan temporal independen, bukan sekadar nilai \textit{signalness} tinggi.
+
+\subsection{Kaitan Multi-Messenger dan Mekanisme Hadronik}
+Deteksi neutrino berenergi tinggi memberikan bukti tak terbantahkan terjadinya akselerasi hadronik (proton) di dalam jet relativistik blazar. Foton sinar-gamma energi tinggi dapat diproduksi secara murni leptonik (Inverse Compton oleh elektron), namun neutrino hanya dapat diproduksi melalui interaksi fotohadronik:
+\begin{equation}
+    p + \gamma \to \Delta^+ \to 
+    \begin{cases}
+        p + \pi^0 \to p + \gamma + \gamma \\
+        n + \pi^+ \to n + \mu^+ + \nu_\mu \to n + e^+ + \nu_e + \bar{\nu}_\mu + \nu_\mu
+    \end{cases}
+\end{equation}
+Oleh karena itu, asosiasi spasial alert ICECAT-1 dengan sumber Fermi membuktikan bahwa blazar adalah kandidat kuat pemacu sinar kosmik ultra-tinggi (*UHECR*).

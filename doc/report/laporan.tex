@@ -21,9 +21,9 @@
     {\large \textbf{(TEMA HADIAH NOBEL FISIKA 2026)}}\\[0.2cm]
     \rule{\textwidth}{1.5pt}\\[0.4cm]
 
-    {\large \textbf{Jalur D: Alert Real-Time dan Analisis Domain Waktu}}\\[0.15cm]
-    {\normalsize (Studi Katalog ICECAT-1 dan Semburan Neutrino Blazar TXS 0506+056)}\\[0.35cm]
-    {\large Kelompok: D}\\[0.6cm]
+    {\large \textbf{Jalur D1: Katalog Alert ICECAT-1 dan Cross-Match Sumber Astrofisika}}\\[0.15cm]
+    {\normalsize (Penyelidikan Korelasi Spasial Multi-Messenger dengan Katalog Sinar-Gamma Fermi-LAT 4FGL)}\\[0.35cm]
+    {\large Kelompok: D3}\\[0.6cm]
 
     % Logo Universitas Airlangga
     \includegraphics[width=5.0cm,height=5.0cm,keepaspectratio]{logo-unair.png}\\[0.7cm]
@@ -31,10 +31,10 @@
     {\normalsize \textbf{Disusun Oleh:}}\\[0.3cm]
     {\normalsize
     \begin{tabular}{l l l}
-        182221011 & Muhammad Izzuddin Fahmi & (Koordinator) \\[0.15cm]
-        182221041 & Muhammad Azzam Rahmadani & (Analis Data) \\[0.15cm]
-        182231047 & Mochammad Adriansyah Al Rizki & (Analis Statistik) \\[0.15cm]
-        182231057 & Muhammad Salman Salim Barabud & (Penjamin Mutu) \\
+        182221011 & Muhammad Izzuddin Fahmi & (Koordinator \& Integrator) \\[0.15cm]
+        182221041 & Muhammad Azzam Rahmadani & (Analis Data ICECAT-1) \\[0.15cm]
+        182231047 & Mochammad Adriansyah Al Rizki & (Analis Statistik \& Scrambling) \\[0.15cm]
+        182231057 & Muhammad Salman Salim Barabud & (Analis Astrofisika \& QA) \\
     \end{tabular}
     }\\[0.7cm]
 
@@ -58,8 +58,8 @@
 % JUDUL & ABSTRAK ARTIKEL UTAMA
 % ========================================================
 \begin{center}
-    {\Large \textbf{Analisis Alert Real-Time dan Variabilitas Temporal Neutrino IceCube: Penyelidikan Multi-Messenger ICECAT-1 dan Semburan Neutrino TXS 0506+056}}\\[0.35cm]
-    {\large \textbf{Kelompok D (Jalur D: Alert dan Domain Waktu)}}\\[0.2cm]
+    {\Large \textbf{Penyelidikan Asosiasi Spasial Multi-Messenger: Analisis Korelasi Katalog Alert Neutrino ICECAT-1 dengan Sumber Sinar-Gamma Fermi-LAT 4FGL Melalui Pengacakan Asensio Rekta}}\\[0.35cm]
+    {\large \textbf{Kelompok D3 (Jalur D1: Alert dan Cross-Match Sumber)}}\\[0.2cm]
     \normalsize Muhammad Izzuddin Fahmi (182221011), Muhammad Azzam Rahmadani (182221041),\\
     Mochammad Adriansyah Al Rizki (182231047), Muhammad Salman Salim Barabud (182231057)\\[0.2cm]
     \small Departemen Fisika, Fakultas Sains dan Teknologi, Universitas Airlangga, Surabaya 60115, Indonesia
@@ -68,7 +68,7 @@
 
 \begin{abstract}
 \noindent
-\textbf{Ringkasan}---Maksimal 150 kata: memuat pertanyaan penelitian, data yang digunakan (katalog ICECAT-1 dan data arsip IceCube 2008--2017 pada TXS 0506+056), metode inferensi statistik (scanning jendela Poisson dan \textit{in-season time scrambling}), hasil utama berupa waktu puncak emisi $t_0$, durasi jendela $\Delta t$, $p$-value lokal dan pasca-trial beserta signifikansi dalam satuan standar deviasi ($\sigma$), serta keterbatasan utama analisis.
+\textbf{Ringkasan}---Studi ini menyelidiki signifikansi asosiasi spasial multi-messenger antara 348 peristiwa lintasan neutrino berenergi tinggi dari katalog \textit{IceCube Event Catalog of Alert Tracks} (ICECAT-1, periode 2011--2021) dengan populasi blazar dan inti galaksi aktif (AGN) dari katalog sinar-gamma \textit{Fermi-LAT Fourth Source Catalog} (4FGL-DR4). Protokol pra-registrasi diterapkan secara ketat sebelum inspeksi data untuk mengunci kriteria pemilihan kelas blazar dan ambang batas sudut $90\%$ \textit{containment}. Korelasi spasial teramati ($N_{\text{cocok}}^{\text{obs}}$) diuji terhadap hipotesis nol ($H_0$) kebetulan murni menggunakan simulasi Monte Carlo pengacakan Asensio Rekta (\textit{RA scrambling}) sebanyak $M \ge 1.000$ iterasi dengan tetap mengonservasi deklinasi dan bentuk kontur galat detektor. Kami menyajikan empat grafik distribusi fisis utama, estimasi nilai harapan acak $\langle N_{\text{cocok}}^{\text{null}} \rangle$, evaluasi nilai $p$-value empiris, serta analisis lanjutan berbobot \textit{signalness} dan koreksi \textit{trial factor}.
 \end{abstract}
 \vspace{0.4cm}
 
@@ -90,23 +90,17 @@
 \bibitem{halzen2026}
 The Royal Swedish Academy of Sciences, \textit{The Nobel Prize in Physics 2026: Francis Halzen for the IceCube Neutrino Observatory and the Discovery of Cosmic High-Energy Neutrinos}, NobelPrize.org (2026).
 
-\bibitem{icecube_txs_flare}
-IceCube Collaboration, \textit{Neutrino emission from the direction of the blazar TXS 0506+056 prior to the IceCube-170922A alert}, Science \textbf{361}, 147--151 (2018).
-
-\bibitem{icecube_multimessenger}
-IceCube, Fermi-LAT, MAGIC, AGILE, ASAS-SN, HAWC, H.E.S.S., INTEGRAL, Kanata, Kiso, Kapteyn, Liverpool Spectra, Subaru, Swift, VERITAS, VLA Collaborations, \textit{Multimessenger observations of a flaring blazar coincident with high-energy neutrino IceCube-170922A}, Science \textbf{361}, eaat1378 (2018).
-
 \bibitem{icecat1}
 IceCube Collaboration, \textit{IceCat-1: The IceCube Event Catalog of Alert Tracks}, Astrophys. J. Suppl. Ser. \textbf{269}, 25 (2023).
 
-\bibitem{txs_dataset}
-IceCube Collaboration, \textit{IceCube data from 2008 to 2017 related to analysis of TXS 0506+056}, Data Release, \url{https://icecube.wisc.edu/science/data/TXS0506_point_source} (2018).
+\bibitem{fermi4fgl}
+Fermi-LAT Collaboration, \textit{Fermi Large Area Telescope Fourth Source Catalog Data Release 4 (4FGL-DR4)}, Astrophys. J. Suppl. Ser. \textbf{247}, 33 (2020; update 2023).
+
+\bibitem{icecube_multimessenger}
+IceCube, Fermi-LAT, MAGIC Collaborations \textit{et al.}, \textit{Multimessenger observations of a flaring blazar coincident with high-energy neutrino IceCube-170922A}, Science \textbf{361}, eaat1378 (2018).
 
 \bibitem{griffiths_particles}
 D. J. Griffiths, \textit{Introduction to Elementary Particles}, 2nd ed. (Wiley-VCH, Weinheim, 2008).
-
-\bibitem{griffiths_qm}
-D. J. Griffiths, \textit{Introduction to Quantum Mechanics}, 2nd ed. (Pearson Prentice Hall, Upper Saddle River, 2005).
 
 \bibitem{pdg}
 R. L. Workman \textit{et al.} (Particle Data Group), \textit{Review of Particle Physics}, Prog. Theor. Exp. Phys. \textbf{2022}, 083C01 (2022).

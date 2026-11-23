@@ -1,9 +1,19 @@
-\section{Data}
+\section{Data dan Prosedur Audit}
 % Penulis Utama: Muhammad Azzam Rahmadani
 % Alokasi: ~1.0 halaman
-% 1. Sumber dataset publik IceCube:
-%    - Katalog ICECAT-1 (348 event track alert emas dan perunggu periode 2011-2021).
-%    - Data arsip titik sumber di sekitar koordinat TXS 0506+056 periode 2008-2017 (musim IC40, IC59, IC79, IC86a, IC86b, IC86c).
-% 2. Variabel-variabel data: MJD, Ra, Dec, angular uncertainty (Unc_deg), log10(Ereco), signalness.
-% 3. Hasil audit kualitas data Gate G0 & G1 (merujuk ke Lampiran A).
-% 4. Batasan penggunaan data publik (ketiadaan data waktu mikro-detik mentah, respons terbinning).
+
+\subsection{Katalog Alert ICECAT-1}
+Dataset primer yang dianalisis adalah rilis publik resmi \textit{IceCube Event Catalog of Alert Tracks} (ICECAT-1), yang merangkum 348 peristiwa lintasan muon berenergi tinggi hasil rekombinasi aliran alert real-time (HESE, EHE, OFU, dan GFU Gold/Bronze) periode Mei 2011 hingga Desember 2021. Kolom-kolom kritis meliputi:
+\begin{itemize}
+    \item Identitas dan waktu: \texttt{Event\_ID}, \texttt{MJD} (Modified Julian Date).
+    \item Koordinat langit: Asensio Rekta ($\alpha$) dan Deklinasi ($\delta$) dalam derajat sistem acuan J2000.
+    \item Parameter ketidakpastian sudut: Radius kesalahan kontur $90\%$ containment ($r_{90}$) atau semimayor/semiminor elips rekontruksi sudut (derajat).
+    \item Karakteristik energi: Logaritma energi terekonstruksi $\log_{10}(E_{\text{reco}}/\text{GeV})$.
+    \item Kualitas astrofisika: Nilai \textit{signalness} ($S \in [0, 1]$), yaitu probabilitas bahwa event tersebut berasal dari fluks astrofisika difus terhadap fluks latar belakang atmosferik pada deklinasi dan energi yang bersesuaian.
+\end{itemize}
+
+\subsection{Katalog Pembanding Sinar-Gamma (Fermi-LAT 4FGL-DR4)}
+Katalog pembanding ekstragalaktik diperoleh dari arsip VizieR/HEASARC untuk rilis \textit{Fourth Fermi-LAT Source Catalog, Data Release 4} (4FGL-DR4). Sesuai komitmen pra-registrasi, kami menyaring populasi blazar aktif mencakup kelas BL Lacertae (\texttt{bll}), Flat Spectrum Radio Quasar (\texttt{fsrq}), dan kandidat blazar belum terklasifikasi (\texttt{bcu}) dengan sistem koordinat yang diselaraskan identik ke ICRS/J2000.
+
+\subsection{Audit Integritas Data (Gerbang G0 \& G1)}
+Seluruh berkas mentah diverifikasi nilai hash SHA-256 dan diperiksa secara fisis: tidak ditemukan nilai hilang (\textit{null/NaN}), seluruh $\alpha \in [0^\circ, 360^\circ)$, $\delta \in [-90^\circ, +90^\circ]$, serta seluruh $r_{90} > 0^\circ$. Ringkasan audit mutu didokumentasikan pada Lampiran \ref{app:audit}.
