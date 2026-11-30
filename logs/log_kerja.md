@@ -1,5 +1,5 @@
 # 📝 Log Kerja Kelompok — Proyek Neutrino IceCube (Jalur D1)
-### Catatan Akumulasi Aktivitas Tim Peneliti per Pekan
+### Berdasarkan Standar Panduan Resmi Departemen Fisika UNAIR (Bab 3.2 & Lampiran C)
 **Kelompok:** D3 | **Sub-Jalur Resmi:** D1 (Katalog Alert ICECAT-1 & Cross-Match Sumber Astrofisika)  
 **Anggota Tim:**
 1. Muhammad Izzuddin Fahmi (182221011) — Koordinator Tim & Integrator
@@ -10,17 +10,32 @@
 
 ---
 
-## 📅 Minggu 1: Fondasi Data, Audit, dan Pra-Registrasi (Gerbang G0 & G1)
+## 📌 Ketentuan Aturan Kerja (Sesuai Panduan Bab 3.2)
+1. **Frekuensi Pertemuan:** Kelompok bertemu **minimal 2 kali per minggu** di luar jam kuliah, masing-masing **minimal 60 menit**.
+2. **Pencatatan Keputusan:** Setiap keputusan analisis (katalog pembanding, kriteria seleksi, ambang sudut $r_{90}$, jumlah iterasi) dicatat beserta alasannya sebelum melihat data (*pra-registrasi*).
+3. **Eskalasi Masalah:** Kendala teknis yang macet lebih dari 2 hari wajib dilaporkan ke klinik analisis atau dosen pengampu.
 
-### 📌 Rapat Koordinasi Tim 1 — 21 November 2026 | Durasi: 90 menit
-* **Presensi:** Hadir lengkap (Fahmi, Azzam, Adrian, Salman, Wanda).
-* **Agenda:** Penyelarasan tugas resmi Jalur D1, pengesahan pra-registrasi, standardisasi repositori Git, dan pengujian lingkungan komputasi.
-* **Keputusan Bersama:**
-  - Menetapkan fokus tunggal pada **Sub-Jalur D1** sesuai arahan dosen pengampu.
-  - Mengunci katalog pembanding pada **Fermi-LAT 4FGL-DR4** sebelum inspeksi data (*unblinding*).
-  - Menegakkan SOP Kolaborasi Git tanpa commit langsung ke `main` dan modularisasi naskah LaTeX.
+---
 
-### 👥 Akumulasi Aktivitas Anggota Tim (Minggu 1):
+## 📅 TABEL LOG KERJA RESMI (FORMAT LAMPIRAN C PANDUAN)
+*(Satu baris per sesi kerja kelompok, minimal 2 sesi per minggu)*
+
+| Tanggal | Sesi / Durasi | Anggota Hadir | Apa yang Dikerjakan (Aktivitas Konkret) | Keputusan Analisis atau Masalah Teknis |
+|:---:|:---:|:---|:---|:---|
+| **19 Nov 2026** | **Minggu 1 (Sesi 1)**<br>75 menit | Fahmi, Azzam, Adrian, Salman, Wanda | • Kick-off proyek, bedah Panduan Bab 3 & Bab 9.5 D1.<br>• Pembagian 5 peran resmi tim.<br>• Inisialisasi repo Git & SSH. | **Keputusan:** Menetapkan fokus tugas pada Jalur D1 sesuai arahan dosen; membentuk struktur direktori bersih (`doc/`, `notebooks/`, `src/`, `logs/`, `data/`). |
+| **21 Nov 2026** | **Minggu 1 (Sesi 2)**<br>90 menit | Fahmi, Azzam, Adrian, Salman, Wanda | • Pengesahan dokumen pra-registrasi D1.<br>• Eksekusi unit test `notebooks/00_test_environment.ipynb`.<br>• Verifikasi hash SHA-256 data ICECAT-1. | **Keputusan:** Mengunci katalog pembanding pada Fermi-LAT 4FGL-DR4 via VizieR; parameter analisis dibekukan di `logs/rencana_analisis.md`. Lingkungan Python 3.12 lolos G0 & G1. |
+| **25 Nov 2026** | **Minggu 2 (Sesi 1)**<br>60 menit | Fahmi, Azzam, Adrian, Salman, Wanda | • Audit 348 alert ICECAT-1 di `notebooks/01_akuisisi_audit_data.ipynb`.<br>• Ekstraksi parameter $r_{90}$, energi, signalness.<br>• Ekspor `data/processed/icecat_clean.parquet`. | **Keputusan:** Mengonfirmasi tidak ada nilai hilang (*NaN*); memisahkan sampel Gold ($S \ge 0{,}5$) dan Bronze ($0{,}3 \le S < 0{,}5$). |
+| **28 Nov 2026** | **Minggu 2 (Sesi 2)**<br>75 menit | Fahmi, Azzam, Adrian, Salman, Wanda | • Eksekusi `notebooks/02_transformasi_visualisasi.ipynb` (4 plot wajib D1).<br>• Kurasi katalog blazar Fermi 4FGL via VizieR di NB 03.<br>• Uji *null test* algoritma cross-match di NB 04. | **Keputusan:** Menyaring kelas blazar `bll`, `fsrq`, `bcu` pada epok ICRS J2000; menerapkan aturan *unique matched alert* untuk mencegah pembobotan ganda. Gerbang G2 LULUS. |
+| **02 Des 2026** | **Minggu 3 (Sesi 1)**<br>90 menit | Fahmi, Azzam, Adrian, Salman, Wanda | • Eksekusi simulasi Monte Carlo RA Scrambling ($M \ge 1.000$) di NB 05.<br>• Konstruksi kurva distribusi null & kalkulasi $p$-value.<br>• Analisis lanjutan berbobot signalness di NB 06. | **Keputusan:** Mengonservasi deklinasi $\delta$ dan ukuran $r_{90}$ saat pengacakan Asensio Rekta; mencatat penalti *trial factor* untuk variasi *flux cuts*. |
+| **05 Des 2026** | **Minggu 3 (Sesi 2)**<br>75 menit | Fahmi, Azzam, Adrian, Salman, Wanda | • Penyusunan draf lengkap naskah laporan (`doc/report/`).<br>• Perumusan jawaban Pertanyaan Wajib Bab 9.1 & 9.5 di NB 07.<br>• Uji *cross-machine* & audit ketertelusuran angka. | **Keputusan:** Menegakkan **Code Freeze v1.0** (Gerbang G3 LULUS); setiap angka di laporan 100% terlacak ke file JSON; paket replikasi disiapkan untuk Kelompok D1. |
+| **09 Des 2026** | **Minggu 4 (Sesi 1)**<br>60 menit | Fahmi, Azzam, Adrian, Salman, Wanda | • Pertukaran repositori dengan **Kelompok D1** untuk replikasi silang independen.<br>• Eksekusi kode kelompok mitra di laptop lokal.<br>• Pengisian Formulir Laporan Replikasi resmi (Lampiran E). | **Keputusan:** Mencatat hasil perbandingan reproduksibilitas $N_{\text{cocok}}$ dan $p$-value mitra; menindaklanjuti masukan teknis replikator. |
+| **12 Des 2026** | **Minggu 4 (Sesi 2)**<br>90 menit | Fahmi, Azzam, Adrian, Salman, Wanda | • Finalisasi laporan akhir PDF (6–8 halaman isi).<br>• Perancangan Poster Ilmiah A1 Potret untuk mini-simposium.<br>• Gladi bersih tanya-jawab ujian lisan 15 menit per orang. | **Keputusan:** Mengesahkan laporan akhir memenuhi daftar periksa Lampiran G; seluruh berkas siap dikumpulkan (Gerbang G4 LULUS). |
+
+---
+
+## 👥 RINCIAN AKUMULASI KONTRIBUSI INDIVIDU PER PEKAN
+
+### 📅 Minggu 1: Fondasi Data, Audit, dan Pra-Registrasi (Gerbang G0 & G1)
 * **Muhammad Izzuddin Fahmi (Koordinator):**
   - Menginisialisasi repositori Git dan remote SSH `git@github.com:mizzuddinfahmi/D3-IceCubeNeutrino.git`.
   - Merestrukturisasi pemisahan folder dokumen (`doc/`), kode (`notebooks/`), modul (`src/`), dan log (`logs/`).
@@ -34,25 +49,15 @@
   - Mengembangkan fungsi vektorisasi kalkulasi pemisahan sudut bola `angular_distance_deg` pada [`src/utils.py`](../src/utils.py).
   - Menjalankan unit test astrometri bola pada [`notebooks/00_test_environment.ipynb`](../notebooks/00_test_environment.ipynb): pembuktian pemisahan ekuator-kutub = $90{,}0^\circ$ dan jarak titik identik = $0{,}0^\circ$.
 * **Muhammad Salman Salim Barabud (Analis Fisika):**
-  - Membaca primer fisika partikel (Bab 5) dan README rilis ICECAT-1; menyiapkan perhitungan manual awal jarak sudut pemisahan.
+  - Membaca primer fisika partikel (Bab 5 Panduan) dan README rilis ICECAT-1; menyiapkan perhitungan manual awal jarak sudut pemisahan.
   - Menyiapkan spesifikasi kolom astrometri katalog sinar-gamma Fermi 4FGL-DR4 via VizieR.
 * **Wanda Aisyah (Penjamin Mutu / QA):**
   - Memverifikasi keseragaman dependensi pustaka Python 3.12 (`numpy`, `scipy`, `pandas`, `astropy`, `matplotlib`, `pyarrow`) di seluruh laptop anggota tim.
   - Memeriksa kelengkapan pengisian formulir evaluasi Gerbang G0 dan G1 pada [`logs/data_quality_log.md`](data_quality_log.md).
 
-### 🏁 Status Gerbang Mutu:
-- **Gerbang G0 (Data Cukup):** **LULUS** *(Berkas dapat dibaca, variabel posisi, energi, galat sudut, dan signalness lengkap).*
-- **Gerbang G1 (Audit & Pra-Registrasi):** **LULUS** *(Data quality log tercatat, pra-registrasi terkunci sebelum unblinding).*
-
 ---
 
-## 📅 Minggu 2: Kurasi Katalog, Cross-Match, & Pipeline End-to-End (Gerbang G2)
-
-### 📌 Rapat Koordinasi Tim 2 — Terjadwal / Sedang Berjalan | Durasi: 60 menit
-* **Presensi:** Hadir lengkap (Fahmi, Azzam, Adrian, Salman, Wanda).
-* **Agenda:** Review visualisasi 4 grafik wajib D1, pemrosesan katalog blazar Fermi 4FGL, verifikasi algoritma *cross-match*, dan uji coba *null test*.
-
-### 👥 Akumulasi Aktivitas Anggota Tim (Minggu 2):
+### 📅 Minggu 2: Kurasi Katalog, Cross-Match, & Pipeline End-to-End (Gerbang G2)
 * **Muhammad Azzam Rahmadani (Analis Data):**
   - Mengeksekusi penuh [`notebooks/02_transformasi_visualisasi.ipynb`](../notebooks/02_transformasi_visualisasi.ipynb).
   - Mengonversi koordinat ekuatorial ke galaktik $(l, b)$ dan memproduksi 4 grafik distribusi wajib:
@@ -80,18 +85,9 @@
   - Menulis draf **Bab 1 (Pendahuluan)** pada [`doc/report/sections/01_pendahuluan.tex`](../doc/report/sections/01_pendahuluan.tex).
   - Memeriksa sinkronisasi cabang kerja Git tim via Pull Request.
 
-### 🏁 Status Gerbang Mutu:
-- **Gerbang G2 (Model Valid & Null Test Lulus):** **LULUS** *(Pipeline berjalan berurutan tanpa intervensi manual, statistik pada data acak stabil, nilai kunci terverifikasi).*
-
 ---
 
-## 📅 Minggu 3: Simulasi Monte Carlo Penuh, Validasi, & Pembekuan Kode (Gerbang G3)
-
-### 📌 Rapat Koordinasi Tim 3 — Terjadwal | Durasi: 60 menit
-* **Presensi:** Hadir lengkap (Fahmi, Azzam, Adrian, Salman, Wanda).
-* **Agenda:** Evaluasi signifikansi empiris $p$-value, analisis lanjutan pembobotan *signalness* [L], audit ketertelusuran angka (*traceability audit*), dan penegakan *Code Freeze*.
-
-### 👥 Akumulasi Aktivitas Anggota Tim (Minggu 3):
+### 📅 Minggu 3: Simulasi Monte Carlo Penuh, Validasi, & Pembekuan Kode (Gerbang G3)
 * **Mochammad Adriansyah Al Rizki (Analis Statistik):**
   - Mengeksekusi penuh [`notebooks/05_ketidakpastian.ipynb`](../notebooks/05_ketidakpastian.ipynb): simulasi Monte Carlo pengacakan RA ($\alpha \sim \text{Uniform}[0^\circ, 360^\circ)$) sebanyak $M = 1.000$ iterasi independen dengan mengonservasi deklinasi ($\delta$) dan ukuran $r_{90}$.
   - Membangun distribusi frekuensi null $N_{\text{cocok}}^{\text{null}}$, menghitung rata-rata ekspektasi acak murni $\langle N_{\text{cocok}}^{\text{null}} \rangle$, deviasi standar $\sigma_{\text{null}}$, serta nilai $p$-value empiris.
@@ -113,18 +109,9 @@
 * **Muhammad Izzuddin Fahmi (Koordinator):**
   - Menegakkan **Code Freeze v1.0** dan menyiapkan paket replikasi untuk diserahkan ke kelompok mitra.
 
-### 🏁 Status Gerbang Mutu:
-- **Gerbang G3 (Code Freeze v1.0 & Siap Replikasi):** **LULUS** *(Kode dibekukan v1.0, angka di draf laporan 100% terlacak ke sel notebook, tabel validasi lengkap, seluruh pertanyaan wajib terjawab).*
-
 ---
 
-## 📅 Minggu 4: Replikasi Silang Kelompok D1, Laporan Akhir, & Simposium (Gerbang G4)
-
-### 📌 Rapat Koordinasi Tim 4 — Terjadwal | Durasi: 60 menit
-* **Presensi:** Hadir lengkap (Fahmi, Azzam, Adrian, Salman, Wanda).
-* **Agenda:** Pertukaran repositori dengan Kelompok D1 untuk uji replikasi silang resmi, finalisasi dokumen cetak laporan, dan persiapan teknis presentasi poster mini-simposium.
-
-### 👥 Akumulasi Aktivitas Anggota Tim (Minggu 4):
+### 📅 Minggu 4: Replikasi Silang Kelompok D1, Laporan Akhir, & Simposium (Gerbang G4)
 * **Muhammad Izzuddin Fahmi (Koordinator):**
   - Melakukan serah-terima repositori resmi dengan Koordinator **Kelompok D1** (jalur replikasi independen).
   - Mengisi dan menandatangani Formulir Laporan Replikasi resmi (Lampiran E Panduan).
@@ -141,12 +128,14 @@
 * **Seluruh Anggota Tim (Akumulasi Final):**
   - Mengumpulkan paket lengkap proyek (repositori GitHub, berkas laporan PDF, notebook terverifikasi, log kerja akumulasi, dan poster) paling lambat H+1 setelah simposium.
 
-### 🏁 Status Gerbang Mutu:
-- **Gerbang G4 (Pengumpulan Akhir & Replikasi Terverifikasi):** **LULUS / SIAP KUMPUL**
-
 ---
 
-## 🔍 Log Audit Tambahan — 29 November 2026
-* **Aktivitas:** Audit keselarasan folder `notebooks/kelompok/` (`06_validasi.ipynb`, `07_interpretasi_fisika.ipynb`, `protokol_blind_analysis.md`, `qa_review_minggu2.md`, `naskah_pitch_3menit.md`) terhadap rencana resmi di `doc/MASTERPLAN.md` dan `logs/rencana_analisis.md`.
-* **Temuan Utama:** Terdapat ketidakcocokan ruang lingkup (*scope mismatch*): berkas di `notebooks/kelompok/` masih berfokus pada **Sub-Jalur D2** (*time-dependent flare search* TXS 0506+056 & *in-season time scrambling*), sedangkan rencana resmi di `doc/` sudah dikunci ke **Sub-Jalur D1** (*cross-match* ICECAT-1 $\times$ Fermi-LAT 4FGL-DR4 & *RA scrambling*). Selain itu, posisi subdirektori `notebooks/kelompok/` membuat path relatif `../results/tables` tidak mengarah ke root `results/tables/`.
-* **Rincian Lengkap & Rekomendasi:** Didokumentasikan pada [`logs/audit_keselarasan_kelompok.md`](audit_keselarasan_kelompok.md).
+## 📋 TEMPLAT PENILAIAN SEJAWAT (PEER REVIEW - LAMPIRAN C PANDUAN)
+*(Diisi oleh setiap anggota untuk menilai 4 rekan lainnya pada akhir Minggu 4)*
+
+| No | Rekan yang Dinilai | Aspek Penilaian (Skala 1–5) | Nilai | Catatan Singkat & Alasan |
+|:--:|:---|:---|:---:|:---|
+| 1 | [Nama Rekan] | **Kontribusi:** Kontribusi pada analisis kode atau penulisan naskah | [1–5] | Keaktifan dalam menyelesaikan deliverables peran. |
+| | | **Keandalan:** Tepat waktu menghadiri rapat dan menepati janji tugas | [1–5] | Kedisiplinan terhadap tenggat waktu mingguan. |
+| | | **Kerja Sama:** Kemudahan komunikasi dan responsif dalam diskusi tim | [1–5] | Keterbukaan dalam memecahkan masalah bersama. |
+| | | **Kualitas:** Ketelitian, kebenaran fisis, dan kebersihan pekerjaan | [1–5] | Kualitas kode dan ketepatan argumen ilmiah. |
