@@ -14,7 +14,8 @@
 | 1 | **Muhammad Izzuddin Fahmi** | 182221011 | **Koordinator Tim** | Pra-registrasi, manajemen repositori Git, integrasi laporan LaTeX modular, penjaminan replikasi silang dengan Kelompok D1. |
 | 2 | **Muhammad Azzam Rahmadani** | 182221041 | **Analis Data Primer** | Audit kualitas data ICECAT-1 (G0/G1), transformasi astrometri galaktik, perenderan 4 grafik distribusi wajib & peta Mollweide. |
 | 3 | **Mochammad Adriansyah Al Rizki** | 182231047 | **Analis Statistik** | Algoritma *cross-match* spasial geosentris, simulasi Monte Carlo pengacakan Asensio Rekta (RA Scrambling $M \ge 1.000$), penentuan $p$-value empiris. |
-| 4 | **Muhammad Salman Salim Barabud** | 182231057 | **Analis Astrofisika & QA** | Kurasi katalog blazar Fermi-LAT 4FGL via VizieR, analisis lanjutan berbobot *signalness* [L], validasi ilmiah vs ApJS 2023, perumusan jawaban pertanyaan wajib. |
+| 4 | **Muhammad Salman Salim Barabud** | 182231057 | **Analis Fisika** | Kurasi katalog blazar Fermi-LAT 4FGL via VizieR, pemodelan fotohadronik ($p\gamma$), perumusan jawaban pertanyaan wajib. |
+| 5 | **Wanda Aisyah** | 182231021 | **Penjamin Mutu (QA)** | Audit ketertelusuran angka laporan (*traceability audit*), validasi benchmark kuantitatif vs ApJS 2023, pengujian *cross-machine* & paket replikasi. |
 
 ---
 
@@ -61,11 +62,12 @@ uas/
 │   ├── ROADMAP_JALUR_D.md         <-- Teori fisika neutrino, astrometri & simulasi tanya-jawab ujian
 │   ├── PANDUAN_KOLABORASI_GIT.md  <-- SOP pencegahan konflik Git & alur Pull Request tim
 │   ├── Panduan_*.md / *.pdf       <-- Panduan proyek resmi mata kuliah Fisika Partikel
-│   ├── team/                      <-- Rencana kerja individual per anggota (4 file)
+│   ├── team/                      <-- Rencana kerja individual per anggota (5 file)
 │   │   ├── 01_muhammad_izzuddin_fahmi.md
 │   │   ├── 02_muhammad_azzam_rahmadani.md
 │   │   ├── 03_mochammad_adriansyah_al_rizki.md
-│   │   └── 04_muhammad_salman_salim_barabud.md
+│   │   ├── 04_muhammad_salman_salim_barabud.md
+│   │   └── 05_wanda_aisyah.md
 │   └── report/                    <-- Laporan akademik resmi format LaTeX tunggal (A4 TNR 12 spasi 1.5)
 │       ├── laporan.tex            <-- Induk naskah artikel utama
 │       ├── sections/              <-- Sub-bab modular per anggota tim

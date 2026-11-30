@@ -43,7 +43,8 @@ graph TD
 | **Muhammad Izzuddin Fahmi**<br>`182221011` | Koordinator Kelompok | Integrasi Sistem & Replikasi | • Pra-registrasi resmi ([`logs/rencana_analisis.md`](../logs/rencana_analisis.md))<br>• Manajemen repositori Git & PR review<br>• Integrasi naskah laporan LaTeX modular<br>• **Replikasi Silang dengan Kelompok D1 (Gerbang G4)** |
 | **Muhammad Azzam Rahmadani**<br>`182221041` | Analis Data Primer | Akuisisi ICECAT-1 & Astrometri | • Audit kualitas data mentah (G0/G1)<br>• Transformasi koordinat bola ekuatorial $\to$ galaktik<br>• Pembuatan 4 grafik distribusi wajib & peta Mollweide<br>• Penanggung jawab **Notebook 01 & 02** |
 | **Mochammad Adriansyah Al Rizki**<br>`182231047` | Analis Statistik | Komputasi Monte Carlo | • Formulasi jarak sudut geosentris $\psi_{ij} \le r_{90}$<br>• Simulasi RA Scrambling ($M \ge 1.000$ hingga $10.000$)<br>• Konstruksi kurva distribusi null & $p$-value empiris<br>• Penanggung jawab **Notebook 04 & 05** |
-| **Muhammad Salman Salim Barabud**<br>`182231057` | Penjamin Mutu (QA) | Astrofisika Gamma & QA | • Kurasi katalog ekstragalaktik Fermi 4FGL-DR4 via VizieR<br>• Analisis lanjutan berbobot *signalness* [L] & *flux-cuts*<br>• Validasi kuantitatif vs rilis resmi ApJS 2023<br>• Penanggung jawab **Notebook 03, 06, & 07** |
+| **Muhammad Salman Salim Barabud**<br>`182231057` | Analis Fisika | Astrofisika Gamma & Multi-Messenger | • Kurasi katalog ekstragalaktik Fermi 4FGL-DR4 via VizieR<br>• Pemodelan fotohadronik ($p\gamma$) & sintesis fisika<br>• Perumusan jawaban pertanyaan wajib D1 & Bab 9.1<br>• Penanggung jawab **Notebook 03 & 07** |
+| **Wanda Aisyah**<br>`182231021` | Penjamin Mutu (QA) | Audit Mutu & Validasi Replikasi | • Audit ketertelusuran angka laporan (*traceability audit*)<br>• Validasi kuantitatif vs rilis resmi ApJS 2023 (Tabel validasi)<br>• Analisis lanjutan berbobot *signalness* [L] & *flux-cuts*<br>• Pengujian *cross-machine* & paket replikasi (**Notebook 06**) |
 
 ---
 

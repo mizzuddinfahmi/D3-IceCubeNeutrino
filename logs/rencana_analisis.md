@@ -61,4 +61,5 @@ Kami yang bertanda tangan di bawah ini menyatakan bahwa seluruh parameter pra-re
 1. **Muhammad Izzuddin Fahmi (182221011)** — Koordinator Tim & Integrator D1
 2. **Muhammad Azzam Rahmadani (182221041)** — Analis Data Primer ICECAT-1 & Astrometri
 3. **Mochammad Adriansyah Al Rizki (182231047)** — Analis Statistik & Simulasi Scrambling
-4. **Muhammad Salman Salim Barabud (182231057)** — Analis Astrofisika, Katalog Gamma & QA
+4. **Muhammad Salman Salim Barabud (182231057)** — Analis Fisika & Astrofisika Gamma
+5. **Wanda Aisyah (182231021)** — Penjamin Mutu (QA) & Validasi Replikasi

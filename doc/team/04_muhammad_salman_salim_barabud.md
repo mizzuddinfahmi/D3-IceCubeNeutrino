@@ -1,7 +1,7 @@
 # 🔬 Panduan Spesialisasi & Rencana Kerja: Muhammad Salman Salim Barabud
-### Analis Astrofisika, Katalog Gamma & Penjamin Mutu (QA)
-**NIM:** 182231057 | **Peran Resmi:** Analis Astrofisika & Penjamin Mutu Kelompok D3  
-**Fokus Spesialisasi:** Kurasi Katalog Fermi-LAT 4FGL, Analisis Lanjutan Berbobot Signalness [L], Validasi vs Literatur Resmi (ICECAT-1 ApJS 2023), Interpretasi Fisis Multi-Messenger, dan Perumusan Jawaban Pertanyaan Wajib.
+### Analis Fisika & Astrofisika Gamma
+**NIM:** 182231057 | **Peran Resmi:** Analis Fisika Kelompok D3  
+**Fokus Spesialisasi:** Kurasi Katalog Fermi-LAT 4FGL, Pemodelan Fotohadronik ($p\gamma$), Sintesis Multi-Messenger Neutrino-Gamma, Analisis Lanjutan [L], dan Perumusan Jawaban Pertanyaan Wajib Jalur D1.
 
 ---
 

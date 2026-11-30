@@ -17,11 +17,12 @@ Folder `doc/` memuat seluruh acuan teoretis, pedoman operasional tim, panduan re
    Standar Operasional Prosedur (SOP) tim untuk mencegah tabrakan kode (*merge conflict*), disiplin *feature branch*, dan tata cara penggabungan *Pull Request* (PR).
 
 4. **[`team/`](team/):**  
-   Panduan spesialisasi, roadmap konsep, masterplan mingguan, dan simulasi ujian individual untuk keempat anggota tim:
+   Panduan spesialisasi, roadmap konsep, masterplan mingguan, dan simulasi ujian individual untuk kelima anggota tim:
    - [01_muhammad_izzuddin_fahmi.md](team/01_muhammad_izzuddin_fahmi.md) (Koordinator & Integrator)
    - [02_muhammad_azzam_rahmadani.md](team/02_muhammad_azzam_rahmadani.md) (Analis Data ICECAT-1)
    - [03_mochammad_adriansyah_al_rizki.md](team/03_mochammad_adriansyah_al_rizki.md) (Analis Statistik & Scrambling)
-   - [04_muhammad_salman_salim_barabud.md](team/04_muhammad_salman_salim_barabud.md) (Analis Astrofisika & QA)
+   - [04_muhammad_salman_salim_barabud.md](team/04_muhammad_salman_salim_barabud.md) (Analis Fisika)
+   - [05_wanda_aisyah.md](team/05_wanda_aisyah.md) (Penjamin Mutu / QA)
 
 5. **[`report/`](report/):**  
    Naskah laporan akhir format LaTeX modular sesuai standar akademik resmi Departemen Fisika UNAIR (A4, Times New Roman 12, Spasi 1.5, 6–8 halaman isi):
