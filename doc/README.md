@@ -8,7 +8,7 @@ Folder `doc/` memuat seluruh acuan teoretis, pedoman operasional tim, panduan re
 ## 🗂️ Navigasi Dokumen
 
 1. **[`MASTERPLAN.md`](MASTERPLAN.md):**  
-   Tracker operasional 4 minggu proyek, matriks pembagian tanggung jawab 4 anggota, dan checklist kepatuhan gerbang mutu ilmiah (G0 hingga G4).
+   Tracker operasional 4 minggu proyek, matriks pembagian tanggung jawab 5 anggota (Koordinator, Analis Data, Analis Statistik, Analis Fisika, Penjamin Mutu), linimasa tonggak (M1–M4), dan checklist kepatuhan gerbang mutu ilmiah (G0 hingga G4).
 
 2. **[`ROADMAP_JALUR_D.md`](ROADMAP_JALUR_D.md):**  
    Landasan teori fisika interaksi fotohadronik ($p\gamma$), pembentukan sinar-gamma dan neutrino di jet blazar, metodologi pengacakan RA, serta simulasi tanya-jawab ujian lisan 15 menit.
@@ -32,3 +32,11 @@ Folder `doc/` memuat seluruh acuan teoretis, pedoman operasional tim, panduan re
 
 6. **[`Panduan_Proyek_Neutrino_IceCube_4Minggu.md`](Panduan_Proyek_Neutrino_IceCube_4Minggu.md):**  
    Salinan teks lengkap panduan resmi proyek akhir dari dosen pengampu.
+
+---
+
+## 📌 Keselarasan dengan Panduan Resmi Proyek (Departemen Fisika UNAIR)
+* **Bab 3 (Organisasi Tim & Kolaborasi):** Seluruh peran 5 anggota resmi dan SOP alur kerja Git terdokumentasi rapi di folder [`team/`](team/) dan [`PANDUAN_KOLABORASI_GIT.md`](PANDUAN_KOLABORASI_GIT.md).
+* **Bab 4 (Rancangan 4 Minggu):** Seluruh tahapan dipetakan ke dalam pasangan Tonggak (M1–M4) dan Gerbang Mutu (G0–G4) di [`MASTERPLAN.md`](MASTERPLAN.md).
+* **Bab 7.3 & Bab 10 (Struktur Folder & Penulisan Laporan):** Naskah laporan akademik tersentralisasi di folder [`report/`](report/) dengan format resmi UNAIR (A4, TNR 12, Spasi 1.5, target 6–8 halaman isi).
+* **Bab 9.1 & Bab 9.5 (Pertanyaan Wajib Jalur D1):** Landasan teori interaksi $p\gamma$, astrometri bola, simulasi pengacakan, dan jawaban lengkap atas seluruh pertanyaan wajib dikompilasi di [`ROADMAP_JALUR_D.md`](ROADMAP_JALUR_D.md).
