@@ -126,7 +126,7 @@ flowchart LR
 - [ ] **M4.1:** Seluruh masukan dan temuan dari kelompok replikator (Kelompok D1) ditanggapi dan diperbaiki.
 - [ ] **M4.2:** Naskah Laporan Akhir resmi memenuhi 100% daftar periksa Lampiran G (ketat 6–8 halaman isi).
 - [ ] **M4.3:** Notebook akhir dibekukan ulang dengan label versi **v1.1 / final**.
-- [ ] **M4.4:** Seluruh 4 anggota tim mengisi formulir refleksi individu dan lembar penilaian sejawat (*peer review*).
+- [ ] **M4.4:** Seluruh 5 anggota tim mengisi formulir refleksi individu dan lembar penilaian sejawat (*peer review*).
 - [ ] **M4.5:** Pengumpulan paket lengkap proyek (repositori, laporan PDF, log kerja akumulasi, dan poster) paling lambat H+1 simposium.
 
 #### 🛡️ Gerbang Mutu G4 (Pengumpulan Akhir & Replikasi Terverifikasi):
