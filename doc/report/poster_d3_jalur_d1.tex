@@ -1,0 +1,123 @@
+\documentclass{article}
+\usepackage[paperwidth=594mm,paperheight=841mm,margin=18mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[skins]{tcolorbox}
+\usepackage{newtxtext,newtxmath}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+
+% Palet warna ilmiah UNAIR / IceCube
+\definecolor{unairblue}{HTML}{0D2B52}
+\definecolor{iceblue}{HTML}{1565C0}
+\definecolor{tealaccent}{HTML}{00695C}
+\definecolor{goldaccent}{HTML}{E65100}
+\definecolor{softbg}{HTML}{F4F7FB}
+\definecolor{keyboxbg}{HTML}{E8F1FA}
+
+\tcbset{
+    boxrule=2pt,
+    arc=5mm,
+    left=9mm, right=9mm, top=5mm, bottom=5mm,
+    colback=white,
+    colframe=unairblue,
+    fonttitle=\fontsize{34}{40}\selectfont\bfseries\color{white},
+    colbacktitle=unairblue,
+    toptitle=3.5mm, bottomtitle=3.5mm
+}
+
+\begin{document}
+\fontsize{25}{32}\selectfont
+
+% ==================== HEADER UTAMA ====================
+\begin{tcolorbox}[colback=unairblue, colframe=unairblue, arc=6mm, left=14mm, right=14mm, top=10mm, bottom=10mm]
+\begin{minipage}[c]{0.13\textwidth}
+    \includegraphics[width=\linewidth]{logo-unair.png}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.84\textwidth}
+    \color{white}
+    {\fontsize{46}{54}\selectfont\bfseries Apakah Alert Neutrino IceCube Berkorelasi Spasial dengan Blazar Sinar-Gamma?}\\[0.5cm]
+    {\fontsize{32}{38}\selectfont Uji Korelasi Katalog ICECAT-1 (348 Alert) terhadap Fermi-LAT 4FGL-DR4 (3.933 Blazar)}\\
+    \vspace{0.3cm}
+    {\fontsize{24}{30}\selectfont \textbf{Kelompok D3 — Jalur D1} $|$ M.~I.~Fahmi, M.~A.~Rahmadani, M.~A.~Al~Rizki, M.~S.~S.~Barabud, W.~Aisyah $|$ Departemen Fisika UNAIR (2026)}
+\end{minipage}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+
+% ==================== TIGA PESAN UTAMA (WAJIB BAB 11.1) ====================
+\begin{tcolorbox}[colback=keyboxbg, colframe=iceblue, title={TIGA PESAN UTAMA PENELITIAN}]
+\begin{enumerate}
+    \item \textbf{Tidak Ada Kelebihan Global Tak-Terbobot:} Sebanyak $N_{\text{cocok}}^{\text{obs}} = 160 / 348$ alert ($46{,}0\%$) berasosiasi dengan blazar 4FGL-DR4, konsisten dengan kebetulan acak simulasi \textit{RA Scrambling} ($\langle N_{\text{null}}\rangle = 170{,}5 \pm 7{,}2$; $p = 0{,}935$, satu sisi, $M=10.000$).
+    \item \textbf{Daerah Galat Luas Memicu Kebetulan Acak:} Median kotak galat $\Omega_{90} = 7{,}71\text{ deg}^2$ di tengah kerapatan $0{,}095\text{ blazar/deg}^2$ memprediksi $\sim 49\%$ kecocokan kebetulan murni, mengaburkan sinyal individu ikonik seperti \textbf{IC170922A--TXS~0506+056} ($\psi = 0{,}113^\circ$).
+    \item \textbf{Indikasi Awal pada Sampel Terang Belum Signifikan Pasca-Trial:} Membatasi uji ke alert \textit{Gold} + kuartil blazar terang $Q_{75}$ berbobot \textit{signalness} memberi $p_{\text{pra}} = 0{,}057$ ($+1{,}58\sigma$), namun menjadi $p_{\text{pasca}} = 0{,}654$ setelah koreksi 18 uji coba.
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.5cm}
+
+% ==================== DUA KOLOM KONTEN (KIRI -> KANAN, ATAS -> BAWAH) ====================
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+
+\begin{tcolorbox}[title={1. PERTANYAAN \& DATA AUDIT (G0/G1)}]
+\textbf{Pertanyaan:} Apakah arah kedatangan 348 alert track ICECAT-1 berkorelasi signifikan di atas latar acak dengan populasi blazar ekstragalaktik Fermi-LAT 4FGL-DR4?
+\vspace{0.3cm}
+\begin{itemize}
+    \item \textbf{ICECAT-1 (Mei 2011--Okt 2023):} 348 alert muon track (126 \textit{Gold}, 222 \textit{Bronze}); median $E_\nu = 151{,}5\text{ TeV}$; median \textit{signalness} $S = 0{,}411$; median $r_{90} = 1{,}39^\circ$ ($\Omega_{\text{rect}} = 7{,}71\text{ deg}^2$). Sebanyak 8 alert \texttt{CR\_VETO=True} dipertahankan dengan flag sensitivitas.
+    \item \textbf{Fermi-LAT 4FGL-DR4 (HEASARC):} 3.933 blazar terseleksi pra-registrasi (\texttt{bcu} 1.623, \texttt{bll} 1.490, \texttt{fsrq} 820), epok ICRS J2000.
+\end{itemize}
+\begin{center}
+    \includegraphics[width=0.86\linewidth]{../../results/figures/fig00_peta_langit_mollweide.pdf}\\
+    {\fontsize{21}{25}\selectfont \textit{Gambar 1: Peta langit 348 alert ICECAT-1 (ICRS J2000, Mollweide). Alert memuncak di horizon $\delta \approx 0^\circ$ akibat absorbsi Bumi dan veto muon atmosfer.}}
+\end{center}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\begin{tcolorbox}[colframe=tealaccent, colbacktitle=tealaccent, title={2. METODE \& VALIDASI (G2/G3)}]
+\textbf{Pra-Registrasi Terkunci (\texttt{SEED=42}):} Kelas blazar, syarat jarak sudut geosentris $\psi_{ij} \le r_{90,i}$, dan aturan \textit{unique matched alert} ($C_i \in \{0,1\}$) dikunci sebelum uji data nyata.
+\vspace{0.25cm}
+\begin{itemize}
+    \item \textbf{Hipotesis Nol ($H_0$):} Pengacakan $\alpha_i^{\text{scr}} \sim U[0^\circ, 360^\circ)$ ($M = 10.000$) mempertahankan $\delta_i$ dan $r_{90,i}$; $p = (k+1)/(M+1)$.
+    \item \textbf{Validasi Independen:} Vektorisasi NumPy dan \texttt{Astropy SkyCoord} cocok 100\% (160/348); irisan era 2011--2020 mereproduksi tepat 275 alert makalah \textit{ApJS} 2023.
+    \item \textbf{Efek Penyederhanaan (Bab 9.1):} Beralih dari kotak persegi CSV (173 cocok) ke lingkaran $r_{90}$ (160 cocok) menggeser hasil sebesar $-7{,}51\%$.
+\end{itemize}
+\end{tcolorbox}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+
+\begin{tcolorbox}[colframe=goldaccent, colbacktitle=goldaccent, title={3. HASIL UTAMA CROSS-MATCH}]
+\begin{center}
+    \includegraphics[width=0.85\linewidth]{../../results/figures/fig05_histogram_scrambling.pdf}\\
+    {\fontsize{21}{25}\selectfont \textit{Gambar 2: Distribusi null $N_{\text{cocok}}$ dari $M=10.000$ pengacakan RA ($\mu=170{,}5 \pm 7{,}2$) vs pengamatan $N_{\text{cocok}}^{\text{obs}} = 160$ ($p = 0{,}935 \pm 0{,}003$, satu sisi).}}\\[0.35cm]
+    \includegraphics[width=0.88\linewidth]{../../results/figures/fig06_analisis_lanjutan_validasi.pdf}\\
+    {\fontsize{21}{25}\selectfont \textit{Gambar 3: Analisis lanjutan [L] ($M=3.000$): (kiri) bobot signalness dasar ($p=0{,}931$), (kanan) nilai $Z$ pra-trial pada enam skenario dan bobot PSF.}}
+\end{center}
+\vspace{0.15cm}
+\textbf{Pasangan Kandidat Terkuat:} \textbf{IC170922A--TXS~0506+056} ($\psi = 0{,}113^\circ$, $S=0{,}631$) dan \textbf{IC190730A--PKS~1502+106} ($\psi = 0{,}275^\circ$, $S=0{,}670$).
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\begin{tcolorbox}[title={4. KETERBATASAN \& RUJUKAN}]
+\textbf{Keterbatasan:} (1) Lingkaran $r_{90}$ menyederhanakan peta probabilitas FITS non-Gaussian; (2) Analisis statis mengabaikan variabilitas flare blazar; (3) Katalog 4FGL belum lengkap di bidang Galaksi.
+\vspace{0.2cm}\\
+\textbf{Rujukan:} [1] Nobel Physics 2026 Press Release; [2] IceCube Coll., \textit{ApJS} 269, 25 (2023); [3] Fermi-LAT Coll., \textit{ApJS} 247, 33 / 4FGL-DR4 (2023); [4] IceCube Coll., \textit{Science} 361 (2018).
+\end{tcolorbox}
+
+\end{minipage}
+
+\vfill
+
+% ==================== FOOTER REPOSITORI & CODE FREEZE (WAJIB BAB 11.1) ====================
+\begin{tcolorbox}[colback=softbg, colframe=unairblue, boxrule=1.5pt, arc=3mm, top=4mm, bottom=4mm]
+\raggedright\fontsize{22}{28}\selectfont
+\textbf{Reproduksibilitas \& Code Freeze v1.0:} Seluruh kode, log audit, dan paket replikasi Kelompok D1 tersedia di \texttt{git@github.com:mizzuddinfahmi/D3-IceCubeNeutrino.git} (\texttt{notebooks/00} s.d. \texttt{07}, \texttt{SEED=42}, tanggal beku: 30 Nov 2026).
+\end{tcolorbox}
+
+\end{document}

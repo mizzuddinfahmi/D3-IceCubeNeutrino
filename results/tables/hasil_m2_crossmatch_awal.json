@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "n_alerts": 348,
+  "n_blazars_4fgl_dr4": 3933,
+  "n_cocok_obs": 160,
+  "total_pair_matches": 693,
+  "n_multi_matched_alerts": 95,
+  "expected_null_poisson": 174.78277478507215,
+  "null_test_200_mean": 170.305,
+  "null_test_200_std": 7.103822666875353,
+  "signal_injection_15_obs": 183,
+  "ts_mock_zero_fraction": 0.57,
+  "manual_check_ic170922a_txs0506_deg": 0.11312979562305178,
+  "method_a_eq_method_b": true,
+  "gate_g2_passed": true
+}

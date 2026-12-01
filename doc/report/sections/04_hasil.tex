@@ -1,17 +1,44 @@
 \section{Hasil dan Pembahasan Numerik}
 % Penulis Utama: Mochammad Adriansyah Al Rizki & Muhammad Salman Salim Barabud
-% Alokasi: ~2.0 halaman
+% Alokasi: ~1.8 halaman
 
 \subsection{Karakteristik Distribusi 348 Alert ICECAT-1}
-Analisis terhadap 348 peristiwa lintasan alert menghasilkan empat distribusi empiris utama:
+Analisis eksploratif terhadap 348 peristiwa lintasan alert ICECAT-1 menghasilkan empat sebaran fisis utama (Gambar~\ref{fig:empat_distribusi} merangkum energi dan distribusi lintang galaktik):
 \begin{enumerate}
-    \item \textbf{Distribusi Energi}: Nilai median energi terekonstruksi berada pada $\log_{10}(E_{\text{reco}}/\text{GeV}) \sim 5{,}2$ ($E \approx 160\text{ TeV}$), dengan ekor energi mencapai beberapa PeV.
-    \item \textbf{Distribusi Signalness}: Menunjukkan pemisahan bimodal yang jelas antara sampel \textit{Bronze} (median signalness $\sim 0{,}30 - 0{,}40$) dan sampel \textit{Gold} (median signalness $\gtrsim 0{,}50$).
-    \item \textbf{Luas Daerah Kesalahan}: Luas daerah ketidakpastian sudut ($\Omega \approx \pi r_{90}^2$) memiliki median $\sim 1{,}5\text{--}3{,}5\text{ deg}^2$, dengan fraksi kecil peristiwa berketidakpastian lebar $> 10\text{ deg}^2$.
-    \item \textbf{Distribusi Lintang Galaktik}: Sebaran sinus lintang galaktik $\sin(b)$ mendekati distribusi seragam, konsisten dengan hipotesis bahwa sumber alert berasal dari populasi ekstragalaktik isotropik dan bukan piringan Galaksi Bima Sakti.
+    \item \textbf{Distribusi Energi:} Energi neutrino paling mungkin berentang $54{,}0 - 20310{,}0\text{ TeV}$ dengan nilai median \textbf{$151{,}5\text{ TeV}$} ($\log_{10}[E_\nu/\text{TeV}] = 2{,}18$).
+    \item \textbf{Distribusi \textit{Signalness}:} Nilai $S$ berentang $0{,}126 - 0{,}997$ (median $0{,}411$). Alert \texttt{I3TYPE} \textit{Gold} ($N=126$) mendominasi ekor $S \ge 0{,}50$ (tercatat 113 alert dengan $S \ge 0{,}50$; perbedaan dengan tipe terjadi terutama pada 24 \texttt{ehe-gold}).
+    \item \textbf{Luas Daerah Kesalahan:} Luas kotak batas $90\%$ CL berentang sangat lebar dari $0{,}12\text{ deg}^2$ hingga $479{,}88\text{ deg}^2$ dengan median $\Omega_{90,\text{rect}} = 7{,}71\text{ deg}^2$ ($r_{90,\text{med}} = 1{,}39^\circ$).
+    \item \textbf{Distribusi Lintang Galaktik \& Deklinasi:} Sebaran $\sin(b)$ menyimpang dari garis isotropik naif (uji KS $p = 0{,}011$; hanya 38 alert pada $|b|<10^\circ$ vs ekspektasi naif $60{,}4$) bukan karena penghindaran Galaksi, melainkan akibat profil akseptansi deklinasi IceCube yang memuncak tajam di horizon Kutub Selatan ($\delta \approx 0^\circ$, 275 alert utara vs 73 selatan) akibat absorbsi Bumi dan veto muon atmosfer.
 \end{enumerate}
 
-\subsection{Hasil Cross-Match dan Uji Signifikansi Scrambling}
-Pencocokan spasial teramati terhadap populasi blazar Fermi-LAT 4FGL menghasilkan nilai teramati $N_{\text{cocok}}^{\text{obs}}$. Dari $M = 1.000$ iterasi simulasi Monte Carlo pengacakan RA, distribusi frekuensi kecocokan nol ($N_{\text{cocok}}^{\text{null}}$) membentuk kurva mendekati Gaussian dengan nilai rata-rata ekspektasi kebetulan murni $\langle N_{\text{cocok}}^{\text{null}} \rangle$ dan deviasi standar $\sigma_{\text{null}}$.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{../../results/figures/fig01_distribusi_energi.pdf}\hfill
+    \includegraphics[width=0.45\textwidth]{../../results/figures/fig02_distribusi_signalness.pdf}\\[0.15cm]
+    \includegraphics[width=0.45\textwidth]{../../results/figures/fig03_luas_daerah_kesalahan.pdf}\hfill
+    \includegraphics[width=0.45\textwidth]{../../results/figures/fig04_distribusi_lintang_galaktik.pdf}
+    \caption{\small Empat distribusi wajib Sub-Jalur D1 untuk 348 alert ICECAT-1: energi $\log_{10}(E_\nu/\text{TeV})$, \textit{signalness}, luas $\Omega_{\text{rect}}$ serta $r_{90}$, dan sinus lintang galaktik $\sin(b)$.}
+    \label{fig:empat_distribusi}
+\end{figure}
 
-Nilai $p$-value empiris terhitung menunjukkan probabilitas mendapatkan kecocokan kebetulan acak di bawah hipotesis nol. Peristiwa terkenal IC170922A secara konsisten terkonfirmasi berada dalam radius pemisahan $< 0{,}1^\circ$ dari blazar flaring TXS 0506+056.
+\subsection{Hasil Cross-Match Primer dan Simulasi RA Scrambling (\texorpdfstring{$M = 10.000$}{M = 10.000})}
+Pencocokan spasial menggunakan radius $r_{90}$ terhadap 3.933 blazar Fermi-LAT 4FGL-DR4 menghasilkan nilai pengamatan primer \textbf{$N_{\text{cocok}}^{\text{obs}} = 160 / 348$} alert unik ($45{,}98\% \pm 2{,}72\%$ berdasarkan \textit{bootstrap} $B=2.000$, selang kepercayaan $68\%$ $[151;\; 170]$), dengan total $693$ pasangan (alert, blazar) dan $95$ alert berasosiasi ganda (\textit{multi-match}). Dari $M = 10.000$ iterasi \textit{RA Scrambling} (\texttt{SEED=42}), diperoleh rata-rata ekspektasi kebetulan acak $\langle N_{\text{cocok}}^{\text{null}} \rangle = 170{,}5 \pm 7{,}2$ (Gambar~\ref{fig:scrambling}), menghasilkan nilai \textbf{$p = 0{,}935 \pm 0{,}003$} (satu sisi, pra-trial; deviasi $-1{,}51\sigma$). Hasil pada $M=1.000$ ($p = 0{,}942 \pm 0{,}007$) maupun jumlah pasangan total ($693$ vs $686{,}4 \pm 31{,}4$, $p = 0{,}429$) konsisten dengan hipotesis nol kebetulan acak murni.
+
+Meskipun secara global tidak terdeteksi kelebihan, beberapa pasangan individu berjarak sudut sangat sempit muncul pada kategori \textit{Gold}, antara lain \textbf{IC170922A--TXS~0506+056} ($\psi = 0{,}113^\circ$, $S = 0{,}631$, $r_{90}=0{,}703^\circ$) dan \textbf{IC190730A--PKS~1502+106} ($\psi = 0{,}275^\circ$, $S = 0{,}670$, $r_{90}=1{,}325^\circ$).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.54\textwidth]{../../results/figures/fig05_histogram_scrambling.pdf}
+    \caption{\small Distribusi hipotesis nol $N_{\text{cocok}}^{\text{null}}$ dari $M = 10.000$ iterasi pengacakan RA ($\mu = 170{,}5$, $\sigma = 7{,}2$) dibandingkan pengamatan $N_{\text{cocok}}^{\text{obs}} = 160$ ($p = 0{,}935 \pm 0{,}003$, satu sisi).}
+    \label{fig:scrambling}
+\end{figure}
+
+\subsection{Hasil Analisis Lanjutan [L]: Pembobotan Signalness dan Flux-Cuts}
+Pengujian lanjutan pada $M = 3.000$ iterasi menunjukkan skor terbobot \textit{signalness} dasar $S_{\text{weighted}}^{\text{obs}} = 68{,}75$ tetap berada di bawah rata-rata nol $73{,}61 \pm 3{,}37$ ($p = 0{,}931$, satu sisi). Namun, ketika seleksi diperketat pada sub-sampel alert \textit{Gold} ($N=126$) terhadap kuartil teratas blazar paling terang ($F_{1\text{--}100\,\text{GeV}} \ge 5{,}35\times 10^{-10}\text{ ph cm}^{-2}\text{ s}^{-1}$, $N_{\text{src}}=984$), muncul kelebihan lemah dengan $N_{\text{cocok}} = 26$ vs $21{,}4 \pm 3{,}4$ ($p_{\text{pra}} = 0{,}124$) serta skor \textit{signalness} $S_{\text{weighted}} = 15{,}11$ vs $11{,}93 \pm 2{,}01$ ($p_{\text{pra}} = 0{,}057$, $Z = +1{,}58\sigma$; Gambar~\ref{fig:lanjutan}). Setelah koreksi \textit{trial factor} Šidák atas $K = 18$ kombinasi skenario dan metrik yang diuji, signifikansi pasca-trial menjadi \textbf{$p_{\text{pasca-trial}} = 0{,}654$} ($Z = -0{,}40\sigma$), sehingga temuan ini masih bersifat indikasi awal dan belum signifikan secara statistik.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\textwidth]{../../results/figures/fig06_analisis_lanjutan_validasi.pdf}
+    \caption{\small Analisis lanjutan [L] ($M=3.000$ iterasi): (kiri) distribusi nol pembobotan \textit{signalness} dasar ($p=0{,}931$), (kanan) perbandingan nilai $Z$ pra-trial pada enam skenario dan bobot PSF.}
+    \label{fig:lanjutan}
+\end{figure}

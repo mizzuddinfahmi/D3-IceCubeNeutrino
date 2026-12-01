@@ -1,0 +1,17 @@
+{
+  "catalog": "Fermi-LAT 4FGL-DR4 (HEASARC fermilpsc)",
+  "epoch": "ICRS J2000",
+  "sha256_vot_xml": "d6fd9df861a0d47057c770fffa3a19f7e84039e206a444f8554dde234a2d6186",
+  "n_total_4fgl_dr4": 7195,
+  "n_blazar_curated": 3933,
+  "class_counts": {
+    "bcu": 1623,
+    "bll": 1490,
+    "fsrq": 820
+  },
+  "mean_sky_density_per_deg2": 0.09533861039019025,
+  "median_flux_1_100_gev": 2.4915e-10,
+  "q75_flux_1_100_gev": 5.3481e-10,
+  "txs0506_ic170922a_sep_deg": 0.11312979562305178,
+  "seed": 42
+}

@@ -97,20 +97,38 @@ uas/
 
 ---
 
-## 🚀 Panduan Memulai Cepat (*Quick Start*)
+## 🚀 Panduan Memulai Cepat (*Quick Start*) & Estimasi Waktu Eksekusi
+
+Sesuai daftar periksa replikasi **Lampiran G** Panduan Proyek, seluruh notebook analisis dirancang memakai jalur relatif terhadap akar proyek (`uas/`) sehingga dapat dijalankan berurutan tanpa intervensi manual (*Restart & Run All*):
 
 ```bash
-# 1. Kloning repositori
+# 1. Kloning repositori & masuk ke direktori proyek
 git clone git@github.com:mizzuddinfahmi/D3-IceCubeNeutrino.git
 cd D3-IceCubeNeutrino
 
-# 2. Siapkan virtual environment
-bash setup.sh
+# 2. Siapkan lingkungan Python 3.12 (dependensi terkunci di requirements.txt)
+python -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
 
-# 3. Jalankan Jupyter Lab / Notebook
-jupyter lab
+# 3. Verifikasi integritas checksum berkas data mentah
+sha256sum -c logs/checksum_data_mentah.txt
 ```
+
+### Urutan Eksekusi Pipeline (`notebooks/00` s.d. `07`) & Perkiraan Waktu
+
+| Urutan | Berkas Notebook | Fungsi Utama | Keluaran Utama | Estimasi Waktu |
+|:---:|---|---|---|:---:|
+| 0 | `00_test_environment.ipynb` | Uji dependensi & formula jarak bola | `results/figures/test_env.png` | ~2 detik |
+| 1 | `01_akuisisi_audit_data.ipynb` | Verifikasi SHA-256, audit 348 alert ICECAT-1 (G0/G1) | `data/processed/icecat_clean.parquet`, `ringkasan_audit_icecat.json` | ~3 detik |
+| 2 | `02_transformasi_visualisasi.ipynb` | Konversi galaktik $(l,b)$ & 6 grafik distribusi wajib M1 | `results/figures/fig00` s.d. `fig04b`, `icecat_transformed.parquet` | ~4 detik |
+| 3 | `03_estimasi_latar.ipynb` | Latar $B(\delta)$ & kurasi 3.933 blazar Fermi 4FGL-DR4 | `data/processed/fermi_4fgl_curated.parquet`, `fig04c`, `fig04d` | ~3 detik (offline XML) |
+| 4 | `04_inferensi_statistik.ipynb` | *Null Test*, uji suntik sinyal, & $N_{\text{cocok}}^{\text{obs}}$ (G2) | `matches_observed.json`, `hasil_m2_crossmatch_awal.json`, `fig04e` | ~8 detik |
+| 5 | `05_ketidakpastian.ipynb` | RA Scrambling $M=10.000$, *bootstrap*, & kepekaan radius | `hasil_d1_crossmatch.json`, `fig05_histogram_scrambling.pdf`, `fig05b` | ~25 detik |
+| 6 | `06_validasi.ipynb` | Analisis `[L]` (*Signalness*, *Flux-Cuts*, PSF) & tabel validasi | `tabel_validasi.tex`, `hasil_validasi_d1.json`, `fig06` | ~45–60 detik |
+| 7 | `07_interpretasi_fisika.ipynb` | Perhitungan fisika $p\gamma$, osilasi, & jawaban pertanyaan wajib | `ringkasan_interpretasi_dan_kunci.json` | ~3 detik |
+
+**Total waktu eksekusi berurutan penuh:** **~1,5–2 menit** pada CPU standar (dapat dieksekusi otomatis memakai `jupyter nbconvert --to notebook --execute`). Panduan replikasi lengkap untuk Kelompok D1 tersedia di [`doc/PAKET_REPLIKASI_D1.md`](doc/PAKET_REPLIKASI_D1.md).
 
 ---
 

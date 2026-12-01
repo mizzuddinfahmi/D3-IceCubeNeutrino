@@ -33,6 +33,10 @@ def angular_distance_deg(ra1, dec1, ra2, dec2):
     return np.rad2deg(np.arccos(np.clip(cos_psi, -1, 1)))
 
 
+# Alias kompatibilitas dengan nama singkat Panduan Bab 8.4 dan NB 00
+angsep = angular_distance_deg
+
+
 # ============================================================
 # LATAR BELAKANG
 # ============================================================

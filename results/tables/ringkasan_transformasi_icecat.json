@@ -1,0 +1,21 @@
+{
+  "n_alerts": 348,
+  "ks_ra_uniform_stat": 0.039827586206896526,
+  "ks_ra_uniform_pval": 0.6243047157541745,
+  "ks_sinb_uniform_stat": 0.0858881581198413,
+  "ks_sinb_uniform_pval": 0.011068860119774947,
+  "n_north_hemisphere": 275,
+  "n_south_hemisphere": 73,
+  "n_galactic_plane_abs_b_lt_10": 38,
+  "expected_isotropic_abs_b_lt_10": 60.429565828091754,
+  "sin_dec_median": 0.15686509450209807,
+  "figures_generated": [
+    "fig00_peta_langit_mollweide.pdf",
+    "fig01_distribusi_energi.pdf",
+    "fig02_distribusi_signalness.pdf",
+    "fig03_luas_daerah_kesalahan.pdf",
+    "fig04_distribusi_lintang_galaktik.pdf",
+    "fig04b_distribusi_ra_dec.pdf"
+  ],
+  "gate_g1_visual_passed": true
+}

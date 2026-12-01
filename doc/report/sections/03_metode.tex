@@ -3,36 +3,40 @@
 % Alokasi: ~1.5 halaman
 
 \subsection{Pra-Registrasi dan Penanganan Bias Seleksi}
-Untuk mencegah penggelembungan signifikansi akibat \textit{look-elsewhere effect} dan pengujian hipotesis ganda tanpa koreksi, seluruh parameter analisis dibekukan dalam dokumen pra-registrasi resmi sebelum proses pengujian spasial dilakukan. Parameter yang dikunci mencakup: katalog Fermi-LAT 4FGL-DR4, kelas sumber blazar (\texttt{bll}, \texttt{fsrq}, \texttt{bcu}), dan ambang batas radius kesalahan kontur 90\% ($r_{90}$).
+Untuk mencegah bias pemilihan a posteriori (\textit{p-hacking}) dan penggandaan faktor uji coba (\textit{look-elsewhere effect}), seluruh pilihan katalog, seleksi sumber, metrik kecocokan, serta skema pengacakan dibekukan dalam dokumen pra-registrasi (\texttt{logs/rencana\_analisis.md}) sebelum nilai korelasi data nyata dihitung. Pemilihan tunggal ditetapkan pada blazar 4FGL-DR4 dengan kelas \texttt{bll}, \texttt{fsrq}, dan \texttt{bcu}.
 
-\subsection{Algoritma Pencocokan Spasial (Cross-Match)}
-Pemisahan sudut geosentris $\psi_{ij}$ antara alert neutrino ke-$i$ $(\alpha_i, \delta_i)$ dan sumber gamma ke-$j$ $(\alpha_j, \delta_j)$ dihitung menggunakan rumus haversine / geosentris bola:
+\subsection{Geometri Daerah Kesalahan dan Algoritma Cross-Match Spasial}
+Karena batas galat ICECAT-1 dirilis dalam persegi panjang $90\%$ CL asimetris, setengah lebar sudut langit aktual pada sumbu Asensio Rekta dan Deklinasi dihitung dengan menyertakan faktor proyeksi bola $\cos\delta_i$:
+\begin{equation}
+    \sigma_{\alpha,\text{sky}, i} = \frac{\Delta\alpha_{+,i} + \Delta\alpha_{-,i}}{2}\cos\delta_i, \qquad \sigma_{\delta, i} = \frac{\Delta\delta_{+,i} + \Delta\delta_{-,i}}{2}
+\end{equation}
+Luas kotak galat adalah $\Omega_{\text{rect}, i} = 4\,\sigma_{\alpha,\text{sky}, i}\,\sigma_{\delta, i}$ (median $7{,}71\text{ deg}^2$), sedangkan radius lingkaran $90\%$ ekivalen luas elips ($\pi r_{90, i}^2 = \pi\,\sigma_{\alpha,\text{sky}, i}\,\sigma_{\delta, i}$) didefinisikan sebagai:
+\begin{equation}
+    r_{90, i} = \sqrt{\sigma_{\alpha,\text{sky}, i}\,\sigma_{\delta, i}}
+\end{equation}
+dengan nilai median $r_{90,\text{med}} = 1{,}39^\circ$. Jarak pemisahan sudut geosentris $\psi_{ij}$ antara alert ke-$i$ $(\alpha_i, \delta_i)$ dan blazar ke-$j$ $(\alpha_j, \delta_j)$ dihitung secara vektorisasi penuh melalui hukum kosinus bola:
 \begin{equation}
     \cos\psi_{ij} = \sin\delta_i \sin\delta_j + \cos\delta_i \cos\delta_j \cos(\alpha_i - \alpha_j)
 \end{equation}
-Sumber katalog $j$ didefinisikan terasosiasi secara spasial jika memenuhi:
-\begin{equation}
-    \psi_{ij} \le r_{90, i}
-\end{equation}
-Untuk menghindari pembobotan ganda jika terdapat beberapa sumber di dalam satu daerah kesalahan alert, kami menerapkan kebijakan \textit{unique matched alert}: satu alert $i$ bernilai biner $C_i = 1$ jika memuat sekurang-kurangnya satu sumber 4FGL, dan $C_i = 0$ jika tidak. Total kecocokan teramati dinyatakan sebagai:
-\begin{equation}
-    N_{\text{cocok}}^{\text{obs}} = \sum_{i=1}^{N_{\text{alert}}} C_i
-\end{equation}
+Suatu sumber katalog $j$ dinyatakan cocok secara spasial apabila $\psi_{ij} \le r_{90, i}$. Untuk menghindari pembobotan ganda akibat kepadatan sumber lokal pada daerah galat lebar, diterapkan kebijakan \textit{unique matched alert}: $C_i = 1$ jika terdapat sekurang-kurangnya satu blazar di dalam lingkaran $r_{90, i}$, dan $C_i = 0$ sebaliknya, sehingga statistik primer adalah $N_{\text{cocok}}^{\text{obs}} = \sum_{i=1}^{348} C_i$. Keakuratan implementasi diverifikasi dengan membandingkan perhitungan vektorisasi NumPy terhadap perhitungan independen \texttt{Astropy SkyCoord} dan perhitungan manual titik acuan IC170922A--TXS 0506+056 ($\psi = 0{,}1131^\circ$, selisih $< 10^{-6}$ derajat).
 
-\subsection{Simulasi Monte Carlo RA Scrambling}
-Untuk menguji apakah $N_{\text{cocok}}^{\text{obs}}$ melampaui ekspektasi kebetulan acak, kami melakukan pengacakan Asensio Rekta alert:
+\subsection{Validasi Model via Null Test dan Estimasi Latar RA Scrambling}
+Posisi detektor IceCube di Kutub Selatan membuat penerimaan detektor terhadap waktu pengamatan tahunan bersifat seragam dalam Asensio Rekta ($\text{uji KS } p = 0{,}624$ pada data ICECAT-1), tetapi bergantung tajam pada deklinasi $B(\delta) = h(\sin\delta)/(2\pi)$ akibat absorbsi Bumi di langit utara dan veto muon atmosfer di selatan. Oleh sebab itu, hipotesis nol ($H_0$, korelasi kebetulan murni) dibangun melalui simulasi Monte Carlo pengacakan Asensio Rekta:
 \begin{equation}
     \alpha_i^{\text{scrambled}} \sim \text{Uniform}[0^\circ, 360^\circ)
 \end{equation}
-sebanyak $M = 1.000$ iterasi Monte Carlo independen. Deklinasi ($\delta_i$) dan ukuran daerah kesalahan ($r_{90, i}$) dipertahankan konstan pada setiap iterasi untuk menjaga ketergantungan laju penerimaan detektor IceCube terhadap ketebalan medium es dan sudut zenit bumi. Nilai $p$-value empiris dihitung melalui:
+dengan tetap mempertahankan $\delta_i$, $r_{90, i}$, dan \textit{signalness} setiap alert. Sebelum mengevaluasi data nyata, algoritma divalidasi memenuhi Gerbang G2 menggunakan 200 realisasi \textit{null test} ($\langle N_{\text{cocok}}^{\text{null}} \rangle = 170{,}3 \pm 7{,}1$, konsisten dengan prediksi analitik Poisson $\sum_i [1 - \exp(-\rho_{\text{blazar}}\pi r_{90, i}^2)] = 174{,}8$) serta uji penyuntikan $+15$ sinyal buatan ($N_{\text{cocok}} = 183$) sebagaimana tampak pada Gambar~\ref{fig:nulltest}. Nilai $p$-value empiris satu sisi pada simulasi penuh ($M \ge 1.000$ iterasi) dihitung mengikuti konvensi konservatif:
 \begin{equation}
-    p = \frac{1}{M} \sum_{m=1}^{M} \mathbb{I}\left(N_{\text{cocok}}^{(m)} \ge N_{\text{cocok}}^{\text{obs}}\right)
+    p = \frac{k + 1}{M + 1}, \qquad Z = \Phi^{-1}(1 - p)
 \end{equation}
-di mana $\mathbb{I}(\cdot)$ adalah fungsi indikator.
+dengan $k$ menyatakan jumlah realisasi acak yang menghasilkan $N_{\text{cocok}}^{(m)} \ge N_{\text{cocok}}^{\text{obs}}$.
 
-\subsection{Analisis Lanjutan Berbobot Signalness [L]}
-Sebagai analisis tingkat lanjut (Panduan Bab 9.5 D1 Poin 6), kami menghitung statistik terbobot:
-\begin{equation}
-    S_{\text{weighted}} = \sum_{i=1}^{N_{\text{alert}}} C_i \times \text{Signalness}_i
-\end{equation}
-dan membandingkan $S_{\text{weighted}}^{\text{obs}}$ terhadap distribusi acak untuk mengevaluasi apakah asosiasi spasial didominasi oleh peristiwa berkualitas astrofisika tinggi.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.62\textwidth]{../../results/figures/fig04e_null_test_crossmatch.pdf}
+    \caption{\small Verifikasi Gerbang G2: 200 realisasi \textit{null test} tanpa sinyal ($\mu = 170{,}3 \pm 7{,}1$) konsisten terhadap prediksi Poisson ($174{,}8$), sedangkan suntikan 15 sumber menaikkan $N_{\text{cocok}} = 183$.}
+    \label{fig:nulltest}
+\end{figure}
+
+\subsection{Metrik Lanjutan Berbobot Signalness dan Flux-Cuts [L]}
+Karena alert dengan radius galat besar dan \textit{signalness} rendah rentan menangkap blazar kebetulan, analisis tingkat lanjut menguji statistik uji terbobot $S_{\text{weighted}} = \sum_{i=1}^{348} C_i \times \text{Signalness}_i$ serta mengulang pencocokan pada sub-sampel sumber terang 4FGL (fluks $1\text{--}100\text{ GeV}$ di atas median dan kuartil teratas $Q_{75}$), dengan koreksi \textit{trial factor} atas seluruh variasi seleksi yang diuji.

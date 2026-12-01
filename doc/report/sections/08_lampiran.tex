@@ -10,8 +10,8 @@ Bagian ini memuat verifikasi integritas data mentah sesuai protokol Gerbang G0 d
         \item Asensio Rekta: $\alpha \in [0^\circ, 360^\circ)$.
         \item Deklinasi: $\delta \in [-90^\circ, +90^\circ]$.
         \item Radius ketidakpastian sudut: $r_{90} > 0^\circ$.
-        \item Waktu deteksi: $\text{MJD} \in [55694, 59578]$ (periode 2011--2021).
-        \item Ketiadaan nilai hilang (\textit{NaN / null values}) pada kolom kritis analisis.
+        \item Waktu deteksi: $\text{MJD} \in [55695{,}064,\; 60231{,}917]$ (periode Mei 2011--Oktober 2023).
+        \item Ketiadaan nilai hilang (\textit{NaN / null values}) pada 21 kolom wajib (\texttt{OTHER\_I3TYPES} berisi \texttt{None} bila tidak lolos stream tambahan).
     \end{itemize}
 \end{enumerate}
 
@@ -30,5 +30,5 @@ Dokumentasi pembagian tanggung jawab tim selama 4 minggu pelaksanaan proyek khus
     \item \textbf{Muhammad Azzam Rahmadani (182221041) — Analis Data Primer ICECAT-1}: Ekstraksi dan audit data mentah ICECAT-1, konversi koordinat ekuatorial ke galaktik, dan pembuatan 4 grafik distribusi wajib serta peta Mollweide.
     \item \textbf{Mochammad Adriansyah Al Rizki (182231047) — Analis Statistik \& Monte Carlo}: Perancangan algoritma pengacakan Asensio Rekta ($M \ge 1.000$ iterasi), perhitungan distribusi null kebetulan murni, dan kalkulasi $p$-value empiris.
     \item \textbf{Muhammad Salman Salim Barabud (182231057) — Analis Fisika \& Astrofisika Gamma}: Kurasi katalog Fermi-LAT 4FGL, algoritma pencocokan spasial, pemodelan fotohadronik ($p\gamma$), dan perumusan jawaban pertanyaan wajib.
-    \item \textbf{Wanda Aisyah (182231021) — Penjamin Mutu (Quality Assurance / QA)}: Audit ketertelusuran angka (*traceability audit*), validasi benchmark kuantitatif vs publikasi ApJS 2023, pengujian reproduksibilitas notebook, dan verifikasi paket replikasi.
+    \item \textbf{Wanda Aisyah (182231021) — Penjamin Mutu (Quality Assurance / QA)}: Audit ketertelusuran angka (\textit{traceability audit}), validasi benchmark kuantitatif vs publikasi ApJS 2023, pengujian reproduksibilitas notebook, dan verifikasi paket replikasi.
 \end{itemize}

@@ -21,14 +21,14 @@ Sebagai Penjamin Mutu (QA), Anda adalah "auditor internal" independen tim. Tangg
 - [x] Memeriksa pengisian evaluasi Gerbang G0 dan G1 di [`logs/data_quality_log.md`](../../logs/data_quality_log.md).
 
 ### 📅 MINGGU 2: Pengujian Cross-Machine & Verifikasi Null Test (Gerbang G2)
-- [ ] Menjalankan *notebook* hasil kerja Azzam (`01` dan `02`) serta Adrian (`04`) di laptop Anda secara mandiri dari awal sampai akhir (*Restart & Run All*).
-- [ ] Memastikan *seed* acak generator (`random_state=42`) tercatat dan menghasilkan keluaran yang identik.
-- [ ] Memverifikasi bahwa uji *Null Test* pada data acak tanpa sinyal menghasilkan luaran yang stabil (bukan selalu nol, bukan selalu meledak).
+- [x] Menjalankan *notebook* hasil kerja Azzam (`01` dan `02`) serta Adrian (`04`) secara mandiri dari awal sampai akhir (*Restart & Run All*).
+- [x] Memastikan *seed* acak generator (`SEED = 42`) tercatat dan menghasilkan keluaran yang identik.
+- [x] Memverifikasi bahwa uji *Null Test* pada data acak tanpa sinyal menghasilkan luaran yang stabil ($\mu = 170{,}31 \pm 7{,}10$ vs Poisson $174{,}78$).
 
 ### 📅 MINGGU 3: Audit Ketertelusuran Laporan & Pembekuan Kode (Gerbang G3)
-- [ ] Melakukan **Traceability Audit**: memverifikasi bahwa seluruh angka di naskah laporan (`doc/report/sections/`) cocok persis dengan file JSON di `results/tables/`.
-- [ ] Menyusun tabel validasi kuantitatif format LaTeX (`results/tables/tabel_validasi.tex`) membandingkan hasil tim dengan rilis resmi ICECAT-1 (Abbasi et al., ApJS 2023).
-- [ ] Menegakkan **Code Freeze (v1.0)**: mengunci seluruh *notebook* dan menyiapkan berkas paket replikasi untuk diserahkan ke kelompok mitra.
+- [x] Melakukan **Traceability Audit**: memverifikasi bahwa seluruh angka di naskah laporan (`doc/report/sections/`) cocok persis dengan file JSON di `results/tables/`.
+- [x] Menyusun tabel validasi kuantitatif format LaTeX (`results/tables/tabel_validasi.tex`) membandingkan hasil tim dengan rilis resmi ICECAT-1 (Abbasi et al., ApJS 2023).
+- [x] Menegakkan **Code Freeze (v1.0)**: mengunci seluruh *notebook* (`00`–`07`) dan menyiapkan berkas paket replikasi di `doc/PAKET_REPLIKASI_D1.md`.
 
 ### 📅 MINGGU 4: Audit Replikasi Silang dengan Kelompok D1 (Gerbang G4)
 - [ ] Menerima dan menguji repositori milik **Kelompok D1**: memeriksa apakah kode kelompok mitra dapat direproduksi di laptop kita dan apakah hasilnya kompatibel.

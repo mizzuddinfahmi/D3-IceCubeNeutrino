@@ -1,50 +1,42 @@
-# Data-Quality Log
-**Kelompok:** D3 | **Jalur:** D (Alert & Domain Waktu: TXS 0506+056) | **Versi:** 1.0  
-**Tanggal Audit:** 2026-11-21  
+# Data-Quality Log (Lampiran D & Gerbang G0/G1)
+**Kelompok:** D3 | **Jalur:** D1 (Katalog Alert ICECAT-1 & *Cross-Match* Sumber Astrofisika) | **Versi:** 2.0  
+**Tanggal Audit:** 2026-11-30 | **Sumber Kode Audit:** [`notebooks/01_akuisisi_audit_data.ipynb`](../notebooks/01_akuisisi_audit_data.ipynb)
 
 ---
 
-## 1. Berkas Data Mentah & Checksum SHA-256 (Gate G0)
+## 1. Formulir Audit Data-Quality Log (Sesuai Templat Panduan Lampiran D)
 
-Semua berkas data mentah tersimpan dalam status *read-only* di direktori `data/raw/txs_0506/`.
-
-| Nama Berkas | Deskripsi | Baris | Ukuran | SHA-256 (Ringkas) |
-|---|---|:---:|:---:|---|
-| `events_IC40.txt` | Event neutrino musim IC40 (2008–2009) | 31 | 1.1 KB | `54c8adf6974bee90...` |
-| `events_IC59.txt` | Event neutrino musim IC59 (2009–2010) | 109 | 3.8 KB | `af4a0a38978ecbf9...` |
-| `events_IC79.txt` | Event neutrino musim IC79 (2010–2011) | 97 | 3.4 KB | `a773804998336a24...` |
-| `events_IC86a.txt` | Event neutrino musim IC86a (2011–2012) | 109 | 3.8 KB | `ac14b229e1e4f168...` |
-| `events_IC86b.txt` | Event neutrino musim IC86b (2012–2015) | 320 | 11.2 KB | `876e5183ec805bcb...` |
-| `events_IC86c.txt` | Event neutrino musim IC86c (2015–2017) | 591 | 20.7 KB | `b25e71973f64e338...` |
-| `list_of_samples.txt` | Informasi rentang tanggal & densitas event per $\text{deg}^2$ | 7 | 356 B | `8bec9eae383033d3...` |
-| `Fig_S4_tabulated.txt` | Kurva kumulatif benchmark paper Science 2018 | 91 | 7.0 KB | `4b62e5c0f785355a...` |
-| `Fig_S5_tabulated.txt` | Kurva flare fit benchmark paper Science 2018 | 91 | 7.0 KB | `c943787b5cb37ef0...` |
-| `IceCube_Gold_Bronze_Tracks.csv` | Katalog alert ICECAT-1 (kandidat multi-messenger) | 348 | 63.4 KB | `7d5013db3f210004...` |
-
-*Catatan:* Berkas hash lengkap tersedia di [`logs/checksum_data_mentah.txt`](logs/checksum_data_mentah.txt).
-
----
-
-## 2. Definisi & Satuan Kolom (Dataset TXS 0506+056)
-- **`MJD`**: *Modified Julian Date* (hari desimal waktu kedatangan event). Rentang data: MJD 54567.35 s.d. 58057.26 (April 2008 – Oktober 2017, total ~9.5 tahun).
-- **`Ra_deg`**: Right Ascension / Asensio Rekta (derajat, J2000). Rentang di sekitar TXS 0506+056 ($[70^\circ, 85^\circ]$).
-- **`Dec_deg`**: Deklinasi (derajat, J2000). Rentang di sekitar TXS 0506+056 ($[0^\circ, 10^\circ]$).
-- **`Unc_deg`**: Estimasi galat sudut rekonstruksi arah track (derajat, radius penampung penaksiran 1-sigma).
-- **`log10(Ereco)`**: Logaritma berbasis 10 dari energi muon/track terekonstruksi dalam satuan GeV.
-
----
-
-## 3. Hasil Pemeriksaan Integritas Gerbang G0
-
-- [x] **Keterbacaan Berkas:** Seluruh 6 berkas musim `events_IC*.txt`, tabel sampel, dan tabel benchmark dapat dimuat dengan sempurna tanpa galat format.
-- [x] **Ketersediaan Variabel Kunci:** Variabel waktu (`MJD`), koordinat arah (`Ra_deg`, `Dec_deg`), galat sudut (`Unc_deg`), dan energi (`log10(Ereco)`) lengkap 100% pada semua musim.
-- [x] **Pemahaman README & Kolom:** Definisi satuan (derajat, MJD, $\log_{10}(\text{GeV})$) telah dicocokkan dan diverifikasi sesuai dokumen resmi pendamping rilis Science 2018.
-- [x] **Batasan Penggunaan Data:** Data rilis TXS 0506+056 ini difilter dalam jendela spasial di sekitar sumber untuk pencarian variabilitas temporal dan flare titik, bukan untuk analisis fluks difus seluruh langit.
-- [x] **Kesimpulan Gerbang G0:** **LOLOS DENGAN SEMPURNA (PASSED) $\to$ Siap masuk ke Gerbang G1 & Langkah Pembersihan.**
-
----
-
-## 4. Riwayat Pembaruan
-| Versi | Tanggal | Catatan |
+| Butir | Temuan | Keputusan dan Alasan |
 |---|---|---|
-| v1.0 | 2026-11-21 | Inisialisasi audit integritas Gerbang G0 & pencatatan hash SHA-256 untuk seluruh berkas data mentah Jalur D. |
+| **1. Sumber data (URL atau DOI)** | Katalog Publik IceCube *IceCat-1: The IceCube Event Catalog of Alert Tracks* (Portal Data IceCube / Harvard Dataverse, publikasi rujukan Abbasi et al., *ApJS* **269**, 25 (2023), `arXiv:2304.01174`, `https://icecube.wisc.edu/science/data`). | Dipakai sebagai dataset primer tunggal Sub-Jalur D1 sesuai ketetapan dosen dan [`logs/rencana_analisis.md`](rencana_analisis.md). |
+| **2. Tanggal unduh dan versi** | Diunduh pada 2026-11-12 dalam arsip `ICECAT-1.zip`. Versi diperbarui mencakup alert tahun 2011–2023 (lebih baru dibanding cakupan awal 2011–2020 pada makalah 2023). | Dicatat versi rilisnya; perbedaan rentang waktu (348 alert s.d. Okt 2023 vs ~275 alert pada naskah 2023) akan dicatat eksplisit pada validasi Bab 5. |
+| **3. Checksum (SHA-256)** | `IceCube_Gold_Bronze_Tracks.csv`: `7d5013db3f210004b58414badcac739fc4bf6f90c5b5a495347f8a9080767e15`<br>`a_README`: `3f2bab839c1698031dc99f8eeee47b2f7f820c9763a5ba889102191c43a9b49b` | Seluruh berkas mentah diverifikasi otomatis dengan `assert` di Sel 1.1 NB 01 terhadap [`logs/checksum_data_mentah.txt`](checksum_data_mentah.txt) (**11/11 OK**). |
+| **4. Jumlah berkas dan jumlah baris** | Tabel utama: 1 berkas CSV (`IceCube_Gold_Bronze_Tracks.csv`) berisi **349 baris** (1 baris header + **348 alert** dan **22 kolom**). Turut tersedia berkas `a_README`, 8 berkas `eff_area/*.txt`, dan arsip peta HEALPix `fits/` (2011–2023). | Tabel CSV dijadikan sumber utama analisis statistik D1; berkas `a_README` dibaca tuntas sebelum analisis; `eff_area/` & `fits/` disiapkan sebagai referensi sekunder bila diperlukan. |
+| **5. Nama dan satuan kolom (sesuai `a_README`)** | - `NAME`, `RUNID`, `EVENTID`: pengenal unik alert<br>- `START`, `EVENTMJD`: waktu UTC & *Modified Julian Date* (hari)<br>- `I3TYPE`, `OTHER_I3TYPES`: kategori seleksi (`gfu-gold`, `gfu-bronze`, `ehe-gold`, `hese-gold`, `hese-bronze`)<br>- `RA`, `DEC`: koordinat ekuatorial ICRS J2000 (derajat)<br>- `RA_ERR_PLUS`, `RA_ERR_MINUS`, `DEC_ERR_PLUS`, `DEC_ERR_MINUS`: batas kesalahan sudut asimetris 90% CL (derajat)<br>- `ENERGY`: energi neutrino paling mungkin dalam satuan **TeV** (asumsi spektrum $E^{-2.19}$)<br>- `FAR`: *False Alarm Rate* ($\text{yr}^{-1}$)<br>- `SIGNAL`: *signalness* $\in [0, 1]$ (peluang asal astrofisika difus, asumsi $E^{-2.19}$)<br>- `CASCADE_SCR`, `SKIMMING_SCR`, `START_SCR`, `STOP_SCR`, `THRGOING_SCR`: probabilitas topologi CNN<br>- `CR_VETO`: penanda veto sinar kosmik IceTop (Boolean) | Satuan `ENERGY` diverifikasi secara tegas sebagai **TeV** (bukan $\log_{10}(\text{GeV})$ seperti dataset 10-year point-source). Dibuat kolom turunan terstandar `log10_energy_tev`, `log10_energy_gev`, dan alias lowercase (`ra`, `dec`, `mjd`, `ang_err`) di `data/processed/icecat_clean.parquet`. |
+| **6. Definisi galat sudut** | Berdasarkan `a_README`, `_ERR` adalah **batas persegi panjang kesalahan 90% CL asimetris** dalam $(\text{RA}, \text{DEC})$ J2000 (bukan radius $1\sigma$ Gaussian dan bukan $r_{50}$). | Dihitung ukuran sudut langit sesungguhnya $\sigma_{\alpha,\text{sky}} = \frac{1}{2}(\Delta\alpha_+ + \Delta\alpha_-)\cos\delta$ dan $\sigma_\delta = \frac{1}{2}(\Delta\delta_+ + \Delta\delta_-)$. Didefinisikan luas persegi $\Omega_{\text{rect}} = 4\sigma_{\alpha,\text{sky}}\sigma_\delta$, luas elips $\Omega_{\text{ell}} = \pi\sigma_{\alpha,\text{sky}}\sigma_\delta$, serta radius lingkaran ekivalen luas $r_{90} = \sqrt{\sigma_{\alpha,\text{sky}}\sigma_\delta}$ (median $r_{90} = 1{,}388^\circ$, median $\Omega_{\text{rect}} = 7{,}709\text{ deg}^2$). |
+| **7. Rentang nilai tiap kolom** | - `EVENTMJD`: `55695.064` s.d. `60231.917` (2011-05-14 s.d. 2023-10-14)<br>- `RA`: `0.79°` s.d. `359.03°`<br>- `DEC`: `-86.07°` s.d. `+84.56°`<br>- `ENERGY`: `54.0` s.d. `20310.0` TeV (median `151.5` TeV)<br>- `SIGNAL`: `0.126` s.d. `0.997` (median `0.4105`)<br>- `FAR`: `0.11` s.d. `4.96` $\text{yr}^{-1}$<br>- `r90_deg`: `0.173°` s.d. `10.953°` (median `1.388°`)<br>- `omega_rect_deg2`: `0.120` s.d. `479.876` $\text{deg}^2$ (median `7.709` $\text{deg}^2$) | Seluruh nilai lolos `assert` batas fisis di NB 01 (`RA` $\in [0,360)$, `DEC` $\in [-90,90]$, `ENERGY > 0`, `SIGNAL` $\in [0,1]$, `FAR > 0`, semua `_ERR > 0`). |
+| **8. Nilai hilang** | `0` nilai hilang pada **21 kolom wajib**. Hanya `OTHER_I3TYPES` yang memiliki `238` nilai kosong (`NaN`), yang menurut `a_README` berarti tidak lolos *stream* tambahan lain (`None`). | Nilai kosong `OTHER_I3TYPES` diisi string `'None'` agar bersih saat diekspor ke Parquet; tidak ada baris yang dibuang. |
+| **9. Duplikat** | `0` duplikat pada `NAME` dan `0` duplikat pada pasangan kunci unik `(RUNID, EVENTID)`. | Terverifikasi unik 100% (`348` event unik). |
+| **10. Outlier atau nilai tidak fisis** | 1. **4 event dekat kutub (`|DEC| > 70°`)** (`IC140103A`, `IC140410A`, `IC161127A`, `IC190629A`) memiliki selisih koordinat `RA_ERR` $> 20^\circ$ (maksimum `RA_ERR_PLUS = 151.51°` pada $\delta = +81.22^\circ$). Ini efek geometri bola ($\Delta\alpha \propto 1/\cos\delta$), bukan galat data.<br>2. **8 event bertanda `CR_VETO = True`** (tanda *cosmic-ray shower* pada IceTop yang ditambahkan *after the fact*).<br>3. **Ketidakcocokan label `I3TYPE` vs `SIGNAL >= 0.5`** pada 47 alert (terutama `ehe-gold` dengan `SIGNAL < 0.5`). | 1. Koreksi $\cos\delta$ wajib diterapkan sebelum menghitung lebar sudut langit $\sigma_{\alpha,\text{sky}}$ (hasilnya $\sigma_{\alpha,\text{sky}} \le 16{,}06^\circ$).<br>2. Ke-8 event `CR_VETO = True` tetap dipertahankan dengan kolom penanda agar konsisten 348 alert, lalu akan diuji sensitivitasnya pada NB 06.<br>3. Klasifikasi Gold/Bronze didefinisikan dari `I3TYPE` sesuai katalog, namun pembobotan `SIGNAL` diuji terpisah. |
+| **11. Ringkasan per periode & tipe** | **Per `I3TYPE` (348 total):** `gfu-bronze` (212), `gfu-gold` (92), `ehe-gold` (24), `hese-gold` (10), `hese-bronze` (10). Secara total: **126 Gold** dan **222 Bronze** (`I3TYPE`).<br>**Per tahun:** 17–33 alert/tahun dari 2011 (19) hingga 2023 (22); tabel lengkap per tahun dicetak di Sel 1.5 NB 01. | Laju alert relatif stabil antar tahun pasca-selesainya 86-string detektor penuh (Mei 2011); tidak ada lompatan artifisial yang mengharuskan pemisahan latar per tahun pada katalog alert ini. |
+| **12. Batasan penggunaan data** | 1. Sampel hanya berisi alert *track* energi tinggi ($E \gtrsim 54$ TeV) yang memenuhi kriteria *real-time* IceCube, bukan seluruh event point-source.<br>2. Nilai `ENERGY` dan `SIGNAL` bergantung pada asumsi spektrum astrofisika $E^{-2.19}$.<br>3. Berkas CSV hanya menyediakan kotak batas 90% persegi panjang asimetris, bukan kontur $\Delta\ln\mathcal{L}$ HEALPix penuh (`fits/`). | Semua keterbatasan ini dicatat eksplisit untuk bagian *Data* dan *Keterbatasan* laporan serta digunakan untuk menjawab Pertanyaan Wajib Bab 9.1 mengenai informasi yang hilang akibat penyederhanaan model/binning. |
+| **13. Event yang dibuang** | **0 event dibuang** (`348` mentah $\to$ `348` bersih di `data/processed/icecat_clean.parquet`). | Katalog resmi berisi tepat 348 alert; mempertahankan keutuhan 348 baris menjaga keterbandingan langsung dengan replikator D1 dan makalah ICECAT-1. Status `CR_VETO` disimpan sebagai flag filter sensitivitas. |
+
+---
+
+## 2. Daftar Periksa Gerbang Mutu G0 & G1
+
+### 🔹 Gerbang G0 (Bab 4.2 & Bab 7.5 — Verifikasi README & Kecukupan Data)
+- [x] **1. Jumlah berkas & baris diketahui:** 1 CSV utama (348 baris data) + 1 `a_README` + 8 berkas `eff_area` + arsip `fits/`.
+- [x] **2. Nama dan satuan seluruh kolom terverifikasi:** `RA/DEC` [deg J2000], `_ERR` [deg, 90% CL rectangle], `ENERGY` [**TeV**], `EVENTMJD` [MJD hari], `FAR` [yr$^{-1}$], `SIGNAL` [$0-1$].
+- [x] **3. Makna kolom galat sudut dipahami:** Batas persegi panjang 90% CL asimetris dalam koordinat $(\alpha, \delta)$, bukan $1\sigma$ Gaussian maupun radius $r_{50}$.
+- [x] **4. Makna kuantitas energi dipahami:** Energi neutrino paling mungkin ($E_\nu$ *most probable*) yang menghasilkan event di bawah asumsi spektrum $E^{-2.19}$.
+- [x] **5. Sistem koordinat terverifikasi:** Ekuatorial ICRS J2000 (`RA`, `DEC`).
+- [x] **6. Satuan luas efektif (`eff_area/`) diperiksa:** Tersedia per stream (`Effa_*.txt`) beserta `eff_area/a_README-1` untuk rujukan sekunder.
+- [x] **7. Batasan penggunaan data dicatat:** `CR_VETO` disematkan *after the fact* (8 event); ketergantungan asumsi spektral $E^{-2.19}$; aproksimasi kotak/lingkaran vs peta FITS LLH.
+- [x] **8. Referensi & benchmark validasi diketahui:** Publikasi resmi IceCube Collaboration, *ApJS* 269, 25 (2023), `arXiv:2304.01174` beserta skrip `pynb/ReadFits.ipynb` dan `EffectiveAreaUses.ipynb`.
+
+### 🔹 Gerbang G1 (Bab 4.2 — Audit Data-Quality Log)
+- [x] Data-quality log v2.0 lengkap mencatat 13 butir wajib Lampiran D, jumlah baris, rentang nilai, nilai hilang, duplikat, kasus kutub, dan status `CR_VETO`.
+- [x] `data/processed/icecat_clean.parquet` dan `results/tables/ringkasan_audit_icecat.json` berhasil dibangkitkan secara deterministik dari `notebooks/01_akuisisi_audit_data.ipynb`.
+- [x] Berkas pra-registrasi [`logs/rencana_analisis.md`](rencana_analisis.md) telah menetapkan tingkat minimum dan lanjutan [L] sebelum melihat hasil *cross-match*.

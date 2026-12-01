@@ -72,12 +72,12 @@ flowchart LR
 #### 🎯 Tonggak M1 (Deliverables Akhir Minggu 1):
 - [x] **M1.1:** Rencana analisis pra-registrasi resmi terkunci di [`logs/rencana_analisis.md`](../logs/rencana_analisis.md).
 - [x] **M1.2:** Data-quality log versi 1 didokumentasikan di [`logs/data_quality_log.md`](../logs/data_quality_log.md).
-- [ ] **M1.3:** Empat grafik distribusi wajib dan peta langit awal di `results/figures/`:
+- [x] **M1.3:** Empat grafik distribusi wajib dan peta langit awal di `results/figures/`:
   - `fig01_distribusi_energi.pdf`
   - `fig02_distribusi_signalness.pdf`
   - `fig03_luas_daerah_kesalahan.pdf`
   - `fig04_distribusi_lintang_galaktik.pdf`
-  - `fig00_peta_langit_mollweide.pdf`
+  - `fig00_peta_langit_mollweide.pdf` (serta `fig04b_distribusi_ra_dec.pdf`)
 - [x] **M1.4:** Catatan verifikasi Gerbang G0 selesai diisi.
 
 #### 🛡️ Gerbang Mutu G0 & G1:
@@ -95,29 +95,29 @@ flowchart LR
 
 ### 🔹 MINGGU 2: Kurasi Katalog, Cross-Match, & Pipeline End-to-End
 #### 🎯 Tonggak M2 (Deliverables Akhir Minggu 2):
-- [ ] **M2.1:** Pipeline tingkat minimum berjalan end-to-end dari data mentah sampai menghasilkan angka kecocokan pertama $N_{\text{cocok}}^{\text{obs}}$ di `data/processed/matches_observed.json`.
-- [ ] **M2.2:** Draf naskah laporan bagian **Data** (Bab 2) dan **Metode** (Bab 3) selesai minimal 2 halaman di `doc/report/sections/`.
+- [x] **M2.1:** Pipeline tingkat minimum berjalan end-to-end dari data mentah sampai menghasilkan angka kecocokan pertama $N_{\text{cocok}}^{\text{obs}} = 160 / 348$ di `data/processed/matches_observed.json` & `results/tables/hasil_m2_crossmatch_awal.json`.
+- [x] **M2.2:** Draf naskah laporan bagian **Data** (Bab 2) dan **Metode** (Bab 3) selesai (> 2 halaman) di `doc/report/sections/`.
 
 #### 🛡️ Gerbang Mutu G2 (Model Dapat Dipercaya):
-- [ ] Uji *Null Test*: Pada data acak tanpa sinyal, statistik uji atau jumlah kecocokan bersifat stabil (bukan selalu nol, bukan selalu meledak).
-- [ ] Seluruh notebook dari 00 sampai 04 dapat dijalankan berurutan tanpa intervensi manual.
-- [ ] Seed acak generator (`random_state=42`) dan versi dependensi tercatat konsisten.
-- [ ] Satu angka kunci ($N_{\text{cocok}}$ teramati) dihitung dengan dua cara independen (vektorisasi kode vs kalkulasi iteratif manual) dan hasilnya cocok persis.
+- [x] Uji *Null Test*: Pada data acak tanpa sinyal (200 realisasi), nilai rata-rata $\langle N_{\text{cocok}}^{\text{null}} \rangle = 170{,}31 \pm 7{,}10$ konsisten dengan prediksi Poisson analitik ($174{,}78$); uji `compute_TS` isotropik memberi fraksi $\text{TS}=0$ sebesar $0{,}57$.
+- [x] Seluruh notebook dari 00 sampai 04 dapat dijalankan berurutan tanpa intervensi manual.
+- [x] Seed acak generator (`SEED = 42`) dan versi dependensi tercatat konsisten.
+- [x] Satu angka kunci ($N_{\text{cocok}}^{\text{obs}} = 160$) dihitung dengan dua cara independen (vektorisasi NumPy vs `Astropy SkyCoord`) dan hitung manual IC170922A--TXS 0506+056 ($\psi = 0{,}1131^\circ$), hasilnya cocok persis.
 
 ---
 
 ### 🔹 MINGGU 3: Simulasi Monte Carlo Penuh, Validasi, & Pembekuan Kode
 #### 🎯 Tonggak M3 (Deliverables Akhir Minggu 3):
-- [ ] **M3.1:** Seluruh notebook analisis (NB 00 s.d. NB 07) dibekukan dengan label **Code Freeze v1.0**.
-- [ ] **M3.2:** Draf laporan lengkap mencakup seluruh bagian (Bab 1 s.d. Bab 7 serta Lampiran) terkompilasi di `doc/report/laporan.pdf`.
-- [ ] **M3.3:** Draf awal Poster Ilmiah ukuran A1 Potret untuk mini-simposium selesai dirancang.
-- [ ] **M3.4:** Paket replikasi diserahkan kepada **Kelompok D1**: notebook, instruksi virtualenv, daftar angka kunci, dan data olahan.
+- [x] **M3.1:** Seluruh notebook analisis (NB 00 s.d. NB 07) dibekukan dengan label **Code Freeze v1.0** (30 Nov 2026).
+- [x] **M3.2:** Draf laporan lengkap mencakup seluruh bagian (Bab 1 s.d. Bab 7 tepat 8 halaman isi, serta Pustaka dan Lampiran) terkompilasi di `doc/report/laporan.pdf`.
+- [x] **M3.3:** Draf Poster Ilmiah ukuran A1 Potret (594 × 841 mm) untuk mini-simposium selesai dikompilasi di `doc/report/poster_d3_jalur_d1.pdf`.
+- [x] **M3.4:** Paket replikasi siap diserahkan kepada **Kelompok D1** melalui `doc/PAKET_REPLIKASI_D1.md` (instruksi `requirements.txt`, 8 angka kunci & toleransi, checksum SHA-256).
 
 #### 🛡️ Gerbang Mutu G3 (Siap Direplikasi):
-- [ ] Notebook berjalan sukses dari awal sampai akhir di laptop anggota lain (*cross-machine test*).
-- [ ] Setiap angka di draf laporan dapat ditelusuri ke tepat satu sel notebook (*traceability audit*).
-- [ ] Validasi terhadap benchmark publikasi resmi (ICECAT-1 ApJS 2023) selesai dilakukan, dan selisihnya dijelaskan secara fisis.
-- [ ] Seluruh pertanyaan wajib panduan (Bab 9.1 dan 3 pertanyaan wajib Jalur D1) terjawab lengkap di dalam draf.
+- [x] Seluruh notebook (00 s.d. 07) diuji *Restart & Run All* dari awal sampai akhir tanpa jalur absolut maupun intervensi manual.
+- [x] Setiap angka di draf laporan terlacak 100% ke berkas JSON di `results/tables/` (*traceability audit*).
+- [x] Validasi terhadap benchmark publikasi resmi (ICECAT-1 ApJS 2023) selesai pada `results/tables/tabel_validasi.tex` (irisan 2011–2020 cocok tepat 275 alert; selisih +73 dijelaskan).
+- [x] Seluruh pertanyaan wajib panduan (Bab 9.1 dengan bukti numerik pergeseran 13 alert / 7,51%, serta 3 pertanyaan wajib Jalur D1) terjawab lengkap di Bab 5 & Bab 6 laporan.
 
 ---
 

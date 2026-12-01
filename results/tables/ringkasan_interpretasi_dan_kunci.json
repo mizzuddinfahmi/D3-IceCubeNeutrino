@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "version": "Code Freeze v1.0",
+  "physics_checks": {
+    "lambda_int_150TeV_gcm2": 10378369169.836542,
+    "earth_survival_150TeV": 0.34649157550660453,
+    "lambda_int_1PeV_gcm2": 1660539067.1738465,
+    "earth_survival_1PeV": 0.0013276366981836642,
+    "pmns_earth_flavor_ratio_120_source": [
+      0.2991542032227946,
+      0.3584733033493676,
+      0.3423724934278376
+    ]
+  },
+  "key_numbers_for_replication": [
+    {
+      "id": 1,
+      "kuantitas": "Jumlah total alert ICECAT-1 bersih",
+      "nilai": 348,
+      "toleransi": "0 (eksak)",
+      "sumber": "NB 01 / ringkasan_audit_icecat.json"
+    },
+    {
+      "id": 2,
+      "kuantitas": "Median energi neutrino ICECAT-1 [TeV]",
+      "nilai": 151.5,
+      "toleransi": "\u00b1 1e-6 TeV (eksak)",
+      "sumber": "NB 01 / ringkasan_audit_icecat.json"
+    },
+    {
+      "id": 3,
+      "kuantitas": "Median luas kotak error 90% [deg^2]",
+      "nilai": 7.7091,
+      "toleransi": "\u00b1 1e-4 deg^2",
+      "sumber": "NB 01 / ringkasan_audit_icecat.json"
+    },
+    {
+      "id": 4,
+      "kuantitas": "Jumlah blazar kurasi 4FGL-DR4 (bll/fsrq/bcu)",
+      "nilai": 3933,
+      "toleransi": "0 (eksak)",
+      "sumber": "NB 03 / ringkasan_katalog_4fgl.json"
+    },
+    {
+      "id": 5,
+      "kuantitas": "Jumlah alert cocok teramati (N_cocok^obs)",
+      "nilai": 160,
+      "toleransi": "0 (eksak)",
+      "sumber": "NB 04 & NB 05 / hasil_d1_crossmatch.json"
+    },
+    {
+      "id": 6,
+      "kuantitas": "Rata-rata null RA Scrambling (M=10.000, SEED=42)",
+      "nilai": 170.4572,
+      "toleransi": "Eksak dg SEED=42; atau \u00b10.22 bila seed acak",
+      "sumber": "NB 05 / hasil_d1_crossmatch.json"
+    },
+    {
+      "id": 7,
+      "kuantitas": "p-value empiris uji primer (M=10.000)",
+      "nilai": 0.9351,
+      "toleransi": "Eksak dg SEED=42; atau \u00b10.0025 (sigma_p)",
+      "sumber": "NB 05 / hasil_d1_crossmatch.json"
+    },
+    {
+      "id": 8,
+      "kuantitas": "Pergeseran N_cocok (Kotak CSV -> Lingkaran r90)",
+      "nilai": 13,
+      "toleransi": "0 (eksak)",
+      "sumber": "NB 06 / hasil_validasi_d1.json"
+    }
+  ]
+}

@@ -1,30 +1,16 @@
 \section{Validasi dan Penjaminan Mutu}
-% Penulis Utama: Muhammad Salman Salim Barabud
+% Penulis Utama: Wanda Aisyah & Muhammad Salman Salim Barabud
 % Alokasi: ~1.0 halaman
 
-\subsection{Tabel Validasi Kuantitatif}
-Berikut adalah perbandingan kuantitatif hasil audit dan parameter distribusi kelompok kami terhadap publikasi resmi kolaborasi IceCube (ICECAT-1, Abbasi \textit{et al.}, ApJS 2023):
+\subsection{Tabel Validasi Kuantitatif Terhadap Publikasi Resmi}
+Untuk memverifikasi ketepatan pengolahan data, hasil kami dibandingkan terhadap rilis awal ICECAT-1 oleh Abbasi \textit{et al.}~\cite{icecat1} pada Tabel~\ref{tab:validasi}. Khusus pada irisan tahun 2011--2020 yang dianalisis makalah tersebut, pipeline kami menghasilkan tepat \textbf{275 alert} (selisih $0$) dengan median luas kotak error $7{,}39\text{ deg}^2$ ($\sim 7{,}3\text{ deg}^2$ pada rilis 2023). Selisih $+73$ alert pada total katalog ($348$) berasal murni dari penambahan data operasi tahun 2021--2023 pada tabel CSV terbaru.
 
-\begin{table}[htbp]
-\centering
-\footnotesize
-\caption{Tabel validasi kuantitatif parameter katalog alert ICECAT-1 terhadap publikasi resmi kolaborasi IceCube (Abbasi et al., ApJS 2023).}
-\label{tab:validasi}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{3.2cm} c c c c p{3.8cm} @{}}
-\toprule
-\textbf{Kuantitas} & \textbf{Nilai Kami} & \textbf{Nilai Acuan} & \textbf{Sumber} & \textbf{Status} & \textbf{Penjelasan Fisis} \\
-\midrule
-Jumlah total alert & 348 & 348 & ApJS 2023 & Identik & Kelengkapan data 2011--2021 \\
-Rentang MJD & 55694--59578 & 55694--59578 & ApJS 2023 & Identik & Periode observasi 10,5 tahun \\
-Median $\log_{10}(E/\text{GeV})$ & [Isi] & $\sim 5{,}2$ & ApJS 2023 & Konsisten & Ambang detektor alert TeV--PeV \\
-Median signalness (Gold) & [Isi] & $\sim 0{,}50$ & ApJS 2023 & Konsisten & Definisi ambang batas kemurnian \\
-Pemisahan IC170922A & $< 0{,}1^\circ$ & $0{,}07^\circ$ & Science 2018 & Konsisten & Resolusi sudut track energi tinggi \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\input{../../results/tables/tabel_validasi.tex}
 
 \subsection{Jawaban Pertanyaan Wajib Bab 9.1 Panduan Proyek}
 \noindent
-\textit{"Informasi apa yang hilang karena respons detektor dirilis dalam bentuk terbinning, dan bagaimana kehilangan itu tampak pada hasil kelompok kami?"}\\
+\textit{"Informasi apa yang hilang karena respons detektor dirilis dalam bentuk terbinning, dan bagaimana kehilangan itu tampak pada hasil kelompok kami?"}\\[0.15cm]
 \noindent
-\textbf{Analisis Tim}: Rilis data publik IceCube menyederhanakan fungsi persebaran titik (\textit{point spread function} / PSF) kontinu detektor menjadi kontur diskret ($r_{50}$ dan $r_{90}$) atau bin energi lebar. Akibatnya, informasi gradien probabilitas spasial pada tepi elips galat hilang: event yang berada di tepi kontur diperlakukan memiliki bobot biner yang sama dengan event di pusat rekonstruksi. Hal ini tampak pada hasil $N_{\text{cocok}}$ kami yang rentan terhadap fluktuasi diskret ambang batas radius batas seleksi.
+\textbf{Analisis dan Bukti Numerik Tim:} Rilis publik ICECAT-1 dalam berkas CSV mereduksi peta distribusi probabilitas kontinu ($\Delta\ln\mathcal{L}$ HEALPix penuh) menjadi batas persegi panjang diskret $90\%$ CL, yang selanjutnya kami aproksimasi menjadi lingkaran berjari-jari $r_{90}$. Penyederhanaan ini menghilangkan dua informasi penting: (1) gradien kepadatan probabilitas spasial di dalam kontur (sumber di pusat dan di tepi diperlakukan berbobot biner sama $C_i=1$), dan (2) orientasi serta eliptisitas asimetris daerah galat.
+
+Kami mengukur dampak penyederhanaan ini secara langsung dalam kode (\texttt{NB 06}): menggunakan kotak persegi panjang asimetris riil menghasilkan \textbf{173 alert cocok} ($880$ pasangan), menggantinya dengan radius ekivalen luas elips $r_{90}$ menggeser hasil menjadi \textbf{160 alert cocok} ($693$ pasangan; pergeseran $-13$ alert atau $-7{,}51\%$), sedangkan pemakaian jari-jari RMS $r_{90,\text{rms}}$ menghasilkan \textbf{172 alert cocok} ($+7{,}50\%$ relatif terhadap $r_{90}$). Selain itu, penggantian hitungan biner menjadi bobot PSF Gaussian menggeser signifikansi skenario dasar dari $-1{,}52\sigma$ menjadi $-0{,}78\sigma$. Sebaliknya, pembuangan 8 alert berstatus \texttt{CR\_VETO=True} ($N=340$) tidak mengubah nilai teramati ($N_{\text{cocok}}$ tetap $160$).

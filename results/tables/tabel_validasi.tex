@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Tabel validasi kuantitatif 6 kolom terhadap publikasi resmi ICECAT-1 (Abbasi \textit{et al.}, \textit{ApJS} 269, 25, 2023) dan referensi TXS~0506+056.}
+\label{tab:validasi}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{2.7cm} c c c c p{4.2cm} @{}}
+\toprule
+\textbf{Kuantitas} & \textbf{Nilai Kami} & \textbf{Nilai Acuan} & \textbf{Sumber} & \textbf{Selisih} & \textbf{Penjelasan Fisika / Teknis} \\
+\midrule
+Alert 2011--2020 & 275 & 275 & ApJS 2023 & $0$ & Identik tepat pada irisan era publikasi awal \\
+Total alert rilis & 348 & 275 & ApJS 2023 & $+73$ & Rilis CSV diperbarui memuat alert 2021--Okt 2023 \\
+Median $\Omega_{90,\text{rect}}$ & $7{,}71\text{ deg}^2$ & $\sim 7{,}3\text{ deg}^2$ & ApJS 2023 & $+0{,}4\text{ deg}^2$ & Kotak persegi batas CSV sedikit lebih besar dr kontur LLH FITS \\
+Median $E_\nu$ & $151{,}5\text{ TeV}$ & $\sim 130\text{--}160\text{ TeV}$ & ApJS 2023 & Konsisten & Ambang seleksi alert track $E^{-2{,}19}$ \\
+Fraksi Gold ($S\ge0{,}5$) & $32{,}5\%$ ($36{,}2\%$ tipe) & $\sim 35\%$ & ApJS 2023 & $<3\%$ & Beda kriteria stream \texttt{ehe-gold} vs potongan $S\ge0{,}5$ \\
+Jarak IC170922A & $0{,}113^\circ$ & $\sim 0{,}07^\circ$ & Science 2018 & $+0{,}04^\circ$ & Rekonstruksi iteratif ulang di ICECAT-1 ($\ll r_{90}=0{,}70^\circ$) \\
+Kelebihan 4FGL global & $p = 0{,}935$ ($-1{,}51\sigma$) & Tidak sign. ($<2\sigma$) & ApJS 2023 & Konsisten & Area error luas ($\bar{\Omega}$) memicu $\sim 49\%$ kebetulan acak \\
+\bottomrule
+\end{tabular*}
+\end{table}

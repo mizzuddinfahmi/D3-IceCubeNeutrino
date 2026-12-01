@@ -1,29 +1,23 @@
-\section{Diskusi dan Jawaban Pertanyaan Wajib}
+\section{Diskusi, Keterbatasan, dan Jawaban Pertanyaan Wajib}
 % Penulis Utama: Muhammad Salman Salim Barabud & Muhammad Izzuddin Fahmi
 % Alokasi: ~1.0 halaman
 
 \subsection{Jawaban Pertanyaan Wajib Sub-Jalur D1 (Panduan Bab 9.5)}
 
-\subsubsection*{1. Mengapa daerah kesalahan yang luas membuat cross-match mudah "berhasil" secara kebetulan?}
-\textbf{Jawaban Fisis}: Probabilitas kebetulan acak menemukan sumber katalog di dalam daerah kesalahan sebanding dengan luas sudut padat ($\Omega \approx \pi r_{\text{err}}^2$) dikalikan kerapatan spasial sumber di bola langit ($\rho_{\text{sumber}}$). Pada populasi blazar Fermi 4FGL yang berjumlah ribuan objek, jika daerah kesalahan alert melebar hingga beberapa derajat persegi, nilai ekspektasi acak $\mu = \rho \Omega$ mendekati satu atau lebih. Akibatnya, kecocokan spasial hampir pasti terjadi meskipun tidak ada hubungan fisik astrofisika sama sekali antara neutrino dan emisi sinar-gamma.
+\subsubsection*{1. Mengapa daerah kesalahan yang luas membuat cross-match mudah ``berhasil'' secara kebetulan?}
+Nilai harapan jumlah sumber katalog latar yang jatuh ke dalam lingkaran galat seluas $\Omega = \pi r_{90}^2$ mengikuti proses Poisson dengan laju $\mu_i = \rho_{\text{blazar}} \Omega_i$. Dengan kerapatan rata-rata blazar 4FGL-DR4 $\rho_{\text{blazar}} = 0{,}0953\text{ deg}^{-2}$ dan median luas kotak galat ICECAT-1 sebesar $\Omega_{90,\text{med}} = 7{,}71\text{ deg}^2$ (bahkan mencapai $>100\text{ deg}^2$ pada beberapa alert), rata-rata peluang per alert menangkap minimal satu blazar secara acak adalah $1 - \exp(-\mu_i) \approx 49\%$. Penjumlahan analitik atas seluruh 348 alert memprediksi $174{,}8$ kecocokan kebetulan (dikonfirmasi oleh simulasi acak $170{,}5 \pm 7{,}2$). Oleh karena itu, tingginya fraksi kecocokan mentah ($45{,}98\%$) tidak dapat ditafsirkan sebagai bukti asosiasi fisis tanpa pengujian simulasi acak.
 
-\subsubsection*{2. Berapa banyak katalog dan seleksi yang Anda coba, dan bagaimana itu memengaruhi interpretasi p-value?}
-\textbf{Jawaban Metodologis}: Sesuai protokol pra-registrasi, tim kami menguji tepat **satu katalog utama** (Fermi-LAT 4FGL-DR4) dengan **satu aturan seleksi primer** (populasi blazar \texttt{bll}, \texttt{fsrq}, \texttt{bcu}) dan satu ambang batas kontur sudut ($r_{90}$). Dengan demikian, $p$-value primer kami tidak terdegradasi oleh penalti faktor uji coba (\textit{trial factor}). Pada analisis lanjutan [L], variasi pemotongan fluks gamma dilaporkan secara terpisah dengan koreksi Bonferroni / penalti uji berganda yang transparan.
+\subsubsection*{2. Berapa banyak katalog dan seleksi yang dicoba, dan bagaimana pengaruhnya terhadap p-value?}
+Sesuai komitmen pra-registrasi (\texttt{logs/rencana\_analisis.md}), pengujian hipotesis primer kami hanya mengevaluasi \textbf{tepat satu katalog} (Fermi-LAT 4FGL-DR4), \textbf{satu aturan seleksi kelas} (\texttt{bll}, \texttt{fsrq}, \texttt{bcu}), dan \textbf{satu ambang sudut} ($r_{90}$), sehingga nilai $p_{\text{pra-trial}} = 0{,}935$ bebas dari penalti \textit{trial factor}. Ketika kami mengeksplorasi variasi \textit{flux-cuts}, kategori \textit{Gold-only}, dan bobot PSF pada tahap lanjutan [L] (total $K = 18$ kombinasi skenario $\times$ metrik), nilai terkecil lokal $p_{\text{pra}} = 0{,}057$ pada skenario \textit{Gold} $\times$ kuartil fluks $Q_{75}$ harus dikoreksi menggunakan faktor uji coba Šidák, menghasilkan $p_{\text{pasca-trial}} = 1 - (1 - 0{,}057)^{18} = 0{,}654$. Pelaporan pasca-trial menjaga klaim penelitian tetap objektif.
 
-\subsubsection*{3. Apa arti fisis signalness, dan mengapa ia bukan probabilitas bahwa sebuah alert berasal dari sumber tertentu?}
-\textbf{Jawaban Teoretis}: Nilai \textit{signalness} didefinisikan sebagai rasio:
+\subsubsection*{3. Apa arti signalness, dan mengapa bukan probabilitas sumber tertentu?}
+\textit{Signalness} didefinisikan oleh kolaborasi IceCube sebagai rasio ekspektasi fluks astrofisika difus global terhadap total fluks latar atmosfer dan astrofisika pada energi serta deklinasi event terkait:
 \begin{equation}
-    \text{Signalness} = \frac{d\Phi_{\text{astro}} / dE}{d\Phi_{\text{astro}} / dE + d\Phi_{\text{atm}} / dE}
+    S = \frac{d\Phi_{\text{astro}} / dE}{d\Phi_{\text{astro}} / dE + d\Phi_{\text{atm}} / dE}
 \end{equation}
-Ini murni menyatakan probabilitas bahwa neutrino tersebut berasal dari **fluks astrofisika difus global** (bukan neutrino atmosferik hasil peluruhan pion/kaon di atmosfer Bumi) pada energi dan deklinasi tertentu. \textit{Signalness} sama sekali tidak memuat informasi arah koordinat spesifik atau asosiasi dengan objek tertentu (seperti TXS 0506+056). Mengidentifikasi sumber titik membutuhkan korelasi spasial dan temporal independen, bukan sekadar nilai \textit{signalness} tinggi.
+di bawah asumsi spektrum $E^{-2{,}19}$. Besaran ini murni menyatakan peluang bahwa partikel tersebut tidak berasal dari hujan atmosfer, tanpa membawa informasi arah titik sumber spesifik. Suatu event bernilai $S \approx 0{,}9$ tetap dapat berasal dari fluks difus sembarang galaksi redup di luar katalog 4FGL, sedangkan penetapan sumber titik membutuhkan korelasi spasial presisi serta analisis domain waktu independen.
 
-\subsection{Kaitan Multi-Messenger dan Mekanisme Hadronik}
-Deteksi neutrino berenergi tinggi memberikan bukti tak terbantahkan terjadinya akselerasi hadronik (proton) di dalam jet relativistik blazar. Foton sinar-gamma energi tinggi dapat diproduksi secara murni leptonik (Inverse Compton oleh elektron), namun neutrino hanya dapat diproduksi melalui interaksi fotohadronik:
-\begin{equation}
-    p + \gamma \to \Delta^+ \to 
-    \begin{cases}
-        p + \pi^0 \to p + \gamma + \gamma \\
-        n + \pi^+ \to n + \mu^+ + \nu_\mu \to n + e^+ + \nu_e + \bar{\nu}_\mu + \nu_\mu
-    \end{cases}
-\end{equation}
-Oleh karena itu, asosiasi spasial alert ICECAT-1 dengan sumber Fermi membuktikan bahwa blazar adalah kandidat kuat pemacu sinar kosmik ultra-tinggi (*UHECR*).
+\subsection{Interpretasi Fisika Multi-Messenger dan Keterbatasan Analisis}
+Secara fisis, koinsidensi spasial kandidat unggul seperti \textbf{IC170922A--TXS~0506+056} dan \textbf{IC190730A--PKS~1502+106} konsisten dengan model akselerasi hadronik di dalam jet blazar ($p\gamma \to \Delta^+ \to n\pi^+ / p\pi^0$), di mana peluruhan $\pi^+ \to \mu^+\nu_\mu \to e^+\nu_e\bar{\nu}_\mu\nu_\mu$ menghasilkan rasio flavor sumber $1:2:0$ (setelah osilasi jarak kosmik PMNS berubah menjadi $\approx 0{,}90 : 1{,}08 : 1{,}03 \approx 1:1:1$ di Bumi), sementara peluruhan $\pi^0 \to \gamma\gamma$ mengiringi emisi sinar-gamma GeV--TeV~\cite{icecube_multimessenger}. Akan tetapi, absorbsi neutrino oleh materi Bumi membatasi jangkauan transmisi (pada $1\text{ PeV}$, panjang interaksi $\lambda_{\text{int}} \approx 1{,}66\times 10^9\text{ g cm}^{-2}$ sehingga peluang menembus diameter Bumi hanya $\sim 0{,}13\%$), menekan akseptansi di belahan utara paling ekstrem ($\sin\delta \to +1$).
+
+\textbf{Keterbatasan Utama:} (1) Penggunaan lingkaran $r_{90}$ mengabaikan peta probabilitas HEALPix non-Gaussian di berkas FITS rilis; (2) Katalog blazar 4FGL-DR4 tidak lengkap secara fluks di wilayah bidang Galaksi akibat latar difus Galaksi; (3) Analisis spasial statis (\textit{time-integrated}) tidak menangkap potensi emisi neutrino \textit{transient/flaring} blazar; dan (4) Ukuran sampel alert ber-resolusi tajam ($r_{90} < 0{,}5^\circ$) masih sangat terbatas untuk mengekstrak sinyal populasi global di atas latar $N_{\text{cocok}}^{\text{null}}$.

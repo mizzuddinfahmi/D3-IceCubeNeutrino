@@ -1,19 +1,30 @@
 \section{Data dan Prosedur Audit}
+\label{sec:data}
 % Penulis Utama: Muhammad Azzam Rahmadani
 % Alokasi: ~1.0 halaman
 
 \subsection{Katalog Alert ICECAT-1}
-Dataset primer yang dianalisis adalah rilis publik resmi \textit{IceCube Event Catalog of Alert Tracks} (ICECAT-1), yang merangkum 348 peristiwa lintasan muon berenergi tinggi hasil rekombinasi aliran alert real-time (HESE, EHE, OFU, dan GFU Gold/Bronze) periode Mei 2011 hingga Desember 2021. Kolom-kolom kritis meliputi:
+Dataset primer penelitian ini adalah rilis publik kolaborasi IceCube \textit{IceCat-1: The IceCube Event Catalog of Alert Tracks} (\texttt{IceCube\_Gold\_Bronze\_Tracks.csv}, versi diperbarui periode Mei 2011 hingga Oktober 2023; $\text{MJD } 55695{,}064\text{--}60231{,}917$) \cite{icecat1}. Katalog mencakup tepat \textbf{348 peristiwa alert lintasan muon} energi tinggi ($> 50\text{ TeV}$) hasil rekombinasi aliran waktu-nyata (\texttt{gfu-bronze} 212, \texttt{gfu-gold} 92, \texttt{ehe-gold} 24, \texttt{hese-gold} 10, dan \texttt{hese-bronze} 10), atau secara total 126 berstatus \textit{Gold} dan 222 berstatus \textit{Bronze} menurut klasifikasi \texttt{I3TYPE}. Kolom kritis yang digunakan meliputi:
 \begin{itemize}
-    \item Identitas dan waktu: \texttt{Event\_ID}, \texttt{MJD} (Modified Julian Date).
-    \item Koordinat langit: Asensio Rekta ($\alpha$) dan Deklinasi ($\delta$) dalam derajat sistem acuan J2000.
-    \item Parameter ketidakpastian sudut: Radius kesalahan kontur $90\%$ containment ($r_{90}$) atau semimayor/semiminor elips rekontruksi sudut (derajat).
-    \item Karakteristik energi: Logaritma energi terekonstruksi $\log_{10}(E_{\text{reco}}/\text{GeV})$.
-    \item Kualitas astrofisika: Nilai \textit{signalness} ($S \in [0, 1]$), yaitu probabilitas bahwa event tersebut berasal dari fluks astrofisika difus terhadap fluks latar belakang atmosferik pada deklinasi dan energi yang bersesuaian.
+    \item \textbf{Identitas \& Waktu:} \texttt{NAME}, \texttt{RUNID}, \texttt{EVENTID}, dan waktu kedatangan \texttt{EVENTMJD} (hari).
+    \item \textbf{Astrometri \& Kotak Galat 90\% CL:} Koordinat ekuatorial ICRS J2000 (\texttt{RA}, \texttt{DEC} dalam derajat) beserta batas persegi panjang kesalahan asimetris $90\%$ \textit{confidence level} (\texttt{RA\_ERR\_PLUS/MINUS}, \texttt{DEC\_ERR\_PLUS/MINUS}). Mengingat proyeksi bola menyusutkan busur bujur terhadap deklinasi, lebar sudut langit sesungguhnya dan radius ekivalen luas elips didefinisikan sebagai:
+    \begin{equation}
+        \sigma_{\alpha,\text{sky}} = \frac{\Delta\alpha_+ + \Delta\alpha_-}{2}\cos\delta, \quad \sigma_\delta = \frac{\Delta\delta_+ + \Delta\delta_-}{2}, \quad r_{90} = \sqrt{\sigma_{\alpha,\text{sky}}\,\sigma_\delta}.
+    \end{equation}
+    Katalog menghasilkan median luas kotak galat $\Omega_{\text{rect}} = 4\sigma_{\alpha,\text{sky}}\sigma_\delta = 7{,}709\text{ deg}^2$ ($\Omega_{\text{ell}} = 6{,}055\text{ deg}^2$) dan median $r_{90} = 1{,}388^\circ$.
+    \item \textbf{Energi \& Signalness:} Nilai \texttt{ENERGY} merupakan estimasi energi neutrino paling mungkin dalam satuan \textbf{TeV} di bawah asumsi fluks hukum pangkat $E^{-2{,}19}$ (rentang $54{,}0\text{--}20.310{,}0\text{ TeV}$; median $151{,}5\text{ TeV}$), sedangkan \texttt{SIGNAL} ($S \in [0{,}126;\; 0{,}997]$, median $0{,}4105$) menyatakan peluang asal fluks astrofisika difus global terhadap latar atmosferik. Tercatat 113 alert memenuhi $S \ge 0{,}50$.
+    \item \textbf{Veto Sinar Kosmik (\texttt{CR\_VETO}):} Sebanyak 8 peristiwa bertanda \texttt{CR\_VETO = True} (aktivitas hujan partikel di susunan permukaan IceTop yang disematkan pasca-deteksi). Sesuai panduan rilis, ke-8 event tetap dipertahankan pada sampel utama (348 alert) dan ditandai untuk analisis kepekaan.
 \end{itemize}
 
 \subsection{Katalog Pembanding Sinar-Gamma (Fermi-LAT 4FGL-DR4)}
-Katalog pembanding ekstragalaktik diperoleh dari arsip VizieR/HEASARC untuk rilis \textit{Fourth Fermi-LAT Source Catalog, Data Release 4} (4FGL-DR4). Sesuai komitmen pra-registrasi, kami menyaring populasi blazar aktif mencakup kelas BL Lacertae (\texttt{bll}), Flat Spectrum Radio Quasar (\texttt{fsrq}), dan kandidat blazar belum terklasifikasi (\texttt{bcu}) dengan sistem koordinat yang diselaraskan identik ke ICRS/J2000.
+Sesuai komitmen pra-registrasi, katalog pembanding diperoleh dari layanan arsip resmi HEASARC (\texttt{fermilpsc}) untuk rilis 14 tahun \textit{Fourth Fermi-LAT Source Catalog Data Release 4} (4FGL-DR4, epok ICRS J2000) yang memuat total \textbf{7.195 sumber} \cite{fermi4fgl}. Penyaringan secara \textit{case-insensitive} terhadap subkelas populasi blazar aktif menghasilkan tepat \textbf{3.933 blazar}, terdiri atas \texttt{bcu} (1.623), \texttt{bll} (1.490), dan \texttt{fsrq} (820). Kerapatan spasial rata-rata blazar di seluruh bola langit adalah $\rho_{\text{blazar}} = 0{,}09534\text{ sumber/deg}^2$, dengan median fluks foton $1\text{--}100\text{ GeV}$ sebesar $2{,}492 \times 10^{-10}\text{ ph cm}^{-2}\text{ s}^{-1}$ dan ambang kuartil teratas $Q_{75} = 5{,}348 \times 10^{-10}\text{ ph cm}^{-2}\text{ s}^{-1}$.
 
 \subsection{Audit Integritas Data (Gerbang G0 \& G1)}
-Seluruh berkas mentah diverifikasi nilai hash SHA-256 dan diperiksa secara fisis: tidak ditemukan nilai hilang (\textit{null/NaN}), seluruh $\alpha \in [0^\circ, 360^\circ)$, $\delta \in [-90^\circ, +90^\circ]$, serta seluruh $r_{90} > 0^\circ$. Ringkasan audit mutu didokumentasikan pada Lampiran \ref{app:audit}.
+Seluruh berkas mentah diverifikasi bit-demi-bit menggunakan checksum SHA-256 (12/12 berkas cocok), dikunci berstatus \textit{read-only}, dan lolos seluruh asersi batas fisis ($\alpha \in [0^\circ, 360^\circ)$, $\delta \in [-90^\circ, +90^\circ]$, $E > 0$, $S \in [0, 1]$, tanpa nilai hilang pada kolom wajib maupun duplikat \texttt{RUNID+EVENTID}). Pada 4 alert berdeklinasi ekstrem ($|\delta| > 70^\circ$), pelebaran nominal $\Delta\text{RA}$ terverifikasi murni akibat faktor geometris $1/\cos\delta$ dan kembali normal ($\le 16{,}06^\circ$) setelah proyeksi langit. Uji Kolmogorov-Smirnov mengonfirmasi bahwa sebaran Asensio Rekta alert konsisten seragam ($D = 0{,}040$, $p = 0{,}624$; Gambar~\ref{fig:mollweide}), memvalidasi asumsi dasar metode \textit{RA scrambling}. Ringkasan lengkap audit tercantum pada Lampiran~\ref{app:audit}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.68\textwidth]{../../results/figures/fig00_peta_langit_mollweide.pdf}
+    \caption{\small Sebaran bola langit 348 alert track ICECAT-1 dalam koordinat ICRS J2000 (proyeksi \textit{equal-area} Mollweide, RA berpusat di $180^\circ$). Alert memuncak di horizon ($\delta \approx 0^\circ$, 275 utara vs 73 selatan) akibat absorbsi Bumi dan veto muon atmosfer.}
+    \label{fig:mollweide}
+\end{figure}
