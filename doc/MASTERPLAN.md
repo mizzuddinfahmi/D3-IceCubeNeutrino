@@ -109,12 +109,12 @@ flowchart LR
 ### 🔹 MINGGU 3: Simulasi Monte Carlo Penuh, Validasi, & Pembekuan Kode
 #### 🎯 Tonggak M3 (Deliverables Akhir Minggu 3):
 - [x] **M3.1:** Seluruh notebook analisis (NB 00 s.d. NB 07) dibekukan dengan label **Code Freeze v1.0** (30 Nov 2026).
-- [x] **M3.2:** Draf laporan lengkap mencakup seluruh bagian (Bab 1 s.d. Bab 7 tepat 8 halaman isi, serta Pustaka dan Lampiran) terkompilasi di `doc/report/laporan.pdf`.
+- [x] **M3.2:** Draf laporan lengkap mencakup seluruh bagian (Bab 1 s.d. Bab 7 tepat 6–8 halaman isi, serta Pustaka dan Lampiran) terkompilasi di `doc/report/laporan.pdf`.
 - [x] **M3.3:** Draf Poster Ilmiah ukuran A1 Potret (594 × 841 mm) untuk mini-simposium selesai dikompilasi di `doc/report/poster_d3_jalur_d1.pdf`.
 - [x] **M3.4:** Paket replikasi siap diserahkan kepada **Kelompok D1** melalui `doc/PAKET_REPLIKASI_D1.md` (instruksi `requirements.txt`, 8 angka kunci & toleransi, checksum SHA-256).
 
 #### 🛡️ Gerbang Mutu G3 (Siap Direplikasi):
-- [x] Seluruh notebook (00 s.d. 07) diuji *Restart & Run All* dari awal sampai akhir tanpa jalur absolut maupun intervensi manual.
+- [x] Seluruh notebook (00 s.d. 07) diuji *Restart & Run All* dari awal sampai akhir tanpa jalur absolut maupun intervensi manual (di mesin lokal; uji *cross-machine* pada laptop anggota lain belum dijalankan).
 - [x] Setiap angka di draf laporan terlacak 100% ke berkas JSON di `results/tables/` (*traceability audit*).
 - [x] Validasi terhadap benchmark publikasi resmi (ICECAT-1 ApJS 2023) selesai pada `results/tables/tabel_validasi.tex` (irisan 2011–2020 cocok tepat 275 alert; selisih +73 dijelaskan).
 - [x] Seluruh pertanyaan wajib panduan (Bab 9.1 dengan bukti numerik pergeseran 13 alert / 7,51%, serta 3 pertanyaan wajib Jalur D1) terjawab lengkap di Bab 5 & Bab 6 laporan.

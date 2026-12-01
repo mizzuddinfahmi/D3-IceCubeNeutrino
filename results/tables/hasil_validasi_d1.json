@@ -3,6 +3,22 @@
   "M_adv": 3000,
   "n_alerts_2011_2020_subset": 275,
   "omega_rect_median_2011_2020_deg2": 7.3851353217881295,
+  "apjs2023_benchmark": {
+    "stream_2011_2020": {
+      "gfu-bronze": 164,
+      "gfu-gold": 72,
+      "ehe-gold": 22,
+      "hese-gold": 9,
+      "hese-bronze": 8
+    },
+    "n_gold_2011_2020": 103,
+    "n_bronze_2011_2020": 172,
+    "n_cr_veto_2011_2020": 8,
+    "ic170922a_nearest_blazar": "4FGL J0509.4+0542",
+    "ic170922a_dist_deg": 0.11312979562305178,
+    "ic190730a_nearest_blazar": "4FGL J1504.4+1029",
+    "ic190730a_dist_deg": 0.27457942835087007
+  },
   "contour_simplification_bab91": {
     "n_cocok_rect_box": 173,
     "pairs_rect_box": 880,

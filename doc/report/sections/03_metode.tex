@@ -18,7 +18,7 @@ dengan nilai median $r_{90,\text{med}} = 1{,}39^\circ$. Jarak pemisahan sudut ge
 \begin{equation}
     \cos\psi_{ij} = \sin\delta_i \sin\delta_j + \cos\delta_i \cos\delta_j \cos(\alpha_i - \alpha_j)
 \end{equation}
-Suatu sumber katalog $j$ dinyatakan cocok secara spasial apabila $\psi_{ij} \le r_{90, i}$. Untuk menghindari pembobotan ganda akibat kepadatan sumber lokal pada daerah galat lebar, diterapkan kebijakan \textit{unique matched alert}: $C_i = 1$ jika terdapat sekurang-kurangnya satu blazar di dalam lingkaran $r_{90, i}$, dan $C_i = 0$ sebaliknya, sehingga statistik primer adalah $N_{\text{cocok}}^{\text{obs}} = \sum_{i=1}^{348} C_i$. Keakuratan implementasi diverifikasi dengan membandingkan perhitungan vektorisasi NumPy terhadap perhitungan independen \texttt{Astropy SkyCoord} dan perhitungan manual titik acuan IC170922A--TXS 0506+056 ($\psi = 0{,}1131^\circ$, selisih $< 10^{-6}$ derajat).
+Suatu sumber katalog $j$ dinyatakan cocok secara spasial apabila $\psi_{ij} \le r_{90, i}$. Untuk menghindari pembobotan ganda akibat kepadatan sumber lokal pada daerah galat lebar, diterapkan kebijakan \textit{unique matched alert}: $C_i = 1$ jika terdapat sekurang-kurangnya satu blazar di dalam lingkaran $r_{90, i}$, dan $C_i = 0$ sebaliknya, sehingga statistik primer adalah $N_{\text{cocok}}^{\text{obs}} = \sum_{i=1}^{348} C_i$. Keakuratan implementasi diverifikasi dengan membandingkan perhitungan vektorisasi NumPy terhadap perhitungan independen \texttt{Astropy SkyCoord}~\cite{astropy2022} dan perhitungan manual titik acuan IC170922A--TXS 0506+056 ($\psi = 0{,}1131^\circ$, selisih $< 10^{-6}$ derajat).
 
 \subsection{Validasi Model via Null Test dan Estimasi Latar RA Scrambling}
 Posisi detektor IceCube di Kutub Selatan membuat penerimaan detektor terhadap waktu pengamatan tahunan bersifat seragam dalam Asensio Rekta ($\text{uji KS } p = 0{,}624$ pada data ICECAT-1), tetapi bergantung tajam pada deklinasi $B(\delta) = h(\sin\delta)/(2\pi)$ akibat absorbsi Bumi di langit utara dan veto muon atmosfer di selatan. Oleh sebab itu, hipotesis nol ($H_0$, korelasi kebetulan murni) dibangun melalui simulasi Monte Carlo pengacakan Asensio Rekta:
@@ -33,7 +33,7 @@ dengan $k$ menyatakan jumlah realisasi acak yang menghasilkan $N_{\text{cocok}}^
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.62\textwidth]{../../results/figures/fig04e_null_test_crossmatch.pdf}
+    \includegraphics[width=0.49\textwidth]{../../results/figures/fig04e_null_test_crossmatch.pdf}
     \caption{\small Verifikasi Gerbang G2: 200 realisasi \textit{null test} tanpa sinyal ($\mu = 170{,}3 \pm 7{,}1$) konsisten terhadap prediksi Poisson ($174{,}8$), sedangkan suntikan 15 sumber menaikkan $N_{\text{cocok}} = 183$.}
     \label{fig:nulltest}
 \end{figure}

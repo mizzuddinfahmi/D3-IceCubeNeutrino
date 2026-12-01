@@ -1,12 +1,12 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[a4paper,top=1.7cm,bottom=1.7cm,left=2.1cm,right=2.0cm]{geometry}
+\usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[indonesian]{babel}
 \usepackage{amsmath,amssymb,graphicx,booktabs,array,longtable}
 \usepackage{newtxtext,newtxmath} % Times New Roman (TNR) (teks & math)
 \usepackage[hidelinks]{hyperref}
 \usepackage{setspace}
-\setstretch{1.02} % Spasi rapat rapi agar isi utama (Abstract s.d. Referensi) tepat 6-8 halaman (Panduan Bab 10.1 & Lampiran F)
+\setstretch{1.0} % Spasi tunggal standar Lampiran F (Panduan Bab 10.1 & Lampiran F)
 
 \begin{document}
 
@@ -90,12 +90,16 @@
 % ========================================================
 \small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
 \bibitem{halzen2026}
 The Royal Swedish Academy of Sciences, \textit{The Nobel Prize in Physics 2026: Francis Halzen for the IceCube Neutrino Observatory and the Discovery of Cosmic High-Energy Neutrinos}, NobelPrize.org (2026).
 
 \bibitem{icecat1}
-IceCube Collaboration, \textit{IceCat-1: The IceCube Event Catalog of Alert Tracks}, Astrophys. J. Suppl. Ser. \textbf{269}, 25 (2023).
+IceCube Collaboration (R. Abbasi \textit{et al.}), \textit{IceCat-1: The IceCube Event Catalog of Alert Tracks}, Astrophys. J. Suppl. Ser. \textbf{269}, 25 (2023), arXiv:2304.01174.
+
+\bibitem{icecat1_data}
+IceCube Collaboration, \textit{IceCat-1: The IceCube Event Catalog of Alert Tracks (Dataset Release)}, Harvard Dataverse, doi:10.7910/DVN/SCRUCD (2023).
 
 \bibitem{fermi4fgl}
 Fermi-LAT Collaboration (S. Abdollahi \textit{et al.} / J. Ballet \textit{et al.}), \textit{Incremental Fermi Large Area Telescope Fourth Source Catalog (4FGL-DR4)}, Astrophys. J. Suppl. Ser. \textbf{247}, 33 (2020); Data Release 4, arXiv:2307.12546 (2023).
@@ -105,12 +109,6 @@ Astropy Collaboration, \textit{The Astropy Project: Sustaining and Growing a Com
 
 \bibitem{icecube_multimessenger}
 IceCube, Fermi-LAT, MAGIC Collaborations \textit{et al.}, \textit{Multimessenger observations of a flaring blazar coincident with high-energy neutrino IceCube-170922A}, Science \textbf{361}, eaat1378 (2018).
-
-\bibitem{griffiths_particles}
-D. J. Griffiths, \textit{Introduction to Elementary Particles}, 2nd ed. (Wiley-VCH, Weinheim, 2008).
-
-\bibitem{pdg}
-R. L. Workman \textit{et al.} (Particle Data Group), \textit{Review of Particle Physics}, Prog. Theor. Exp. Phys. \textbf{2022}, 083C01 (2022).
 \end{thebibliography}
 \normalsize
 

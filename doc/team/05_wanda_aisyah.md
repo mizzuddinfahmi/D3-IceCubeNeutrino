@@ -21,7 +21,7 @@ Sebagai Penjamin Mutu (QA), Anda adalah "auditor internal" independen tim. Tangg
 - [x] Memeriksa pengisian evaluasi Gerbang G0 dan G1 di [`logs/data_quality_log.md`](../../logs/data_quality_log.md).
 
 ### 📅 MINGGU 2: Pengujian Cross-Machine & Verifikasi Null Test (Gerbang G2)
-- [x] Menjalankan *notebook* hasil kerja Azzam (`01` dan `02`) serta Adrian (`04`) secara mandiri dari awal sampai akhir (*Restart & Run All*).
+- [ ] Menjalankan *notebook* hasil kerja Azzam (`01` dan `02`) serta Adrian (`04`) secara mandiri di laptop anggota lain dari awal sampai akhir (*Restart & Run All*) — *belum dilakukan lintas mesin*.
 - [x] Memastikan *seed* acak generator (`SEED = 42`) tercatat dan menghasilkan keluaran yang identik.
 - [x] Memverifikasi bahwa uji *Null Test* pada data acak tanpa sinyal menghasilkan luaran yang stabil ($\mu = 170{,}31 \pm 7{,}10$ vs Poisson $174{,}78$).
 

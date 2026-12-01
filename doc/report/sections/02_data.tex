@@ -4,7 +4,7 @@
 % Alokasi: ~1.0 halaman
 
 \subsection{Katalog Alert ICECAT-1}
-Dataset primer penelitian ini adalah rilis publik kolaborasi IceCube \textit{IceCat-1: The IceCube Event Catalog of Alert Tracks} (\texttt{IceCube\_Gold\_Bronze\_Tracks.csv}, versi diperbarui periode Mei 2011 hingga Oktober 2023; $\text{MJD } 55695{,}064\text{--}60231{,}917$) \cite{icecat1}. Katalog mencakup tepat \textbf{348 peristiwa alert lintasan muon} energi tinggi ($> 50\text{ TeV}$) hasil rekombinasi aliran waktu-nyata (\texttt{gfu-bronze} 212, \texttt{gfu-gold} 92, \texttt{ehe-gold} 24, \texttt{hese-gold} 10, dan \texttt{hese-bronze} 10), atau secara total 126 berstatus \textit{Gold} dan 222 berstatus \textit{Bronze} menurut klasifikasi \texttt{I3TYPE}. Kolom kritis yang digunakan meliputi:
+Dataset primer penelitian ini adalah rilis publik kolaborasi IceCube \textit{IceCat-1: The IceCube Event Catalog of Alert Tracks} (\texttt{IceCube\_Gold\_Bronze\_Tracks.csv}, versi diperbarui periode Mei 2011 hingga Oktober 2023; $\text{MJD } 55695{,}064\text{--}60231{,}917$)~\cite{icecat1,icecat1_data}. Katalog mencakup tepat \textbf{348 peristiwa alert lintasan muon} energi tinggi ($> 50\text{ TeV}$) hasil rekombinasi aliran waktu-nyata (\texttt{gfu-bronze} 212, \texttt{gfu-gold} 92, \texttt{ehe-gold} 24, \texttt{hese-gold} 10, dan \texttt{hese-bronze} 10), atau secara total 126 berstatus \textit{Gold} dan 222 berstatus \textit{Bronze} menurut klasifikasi \texttt{I3TYPE}. Kolom kritis yang digunakan meliputi:
 \begin{itemize}
     \item \textbf{Identitas \& Waktu:} \texttt{NAME}, \texttt{RUNID}, \texttt{EVENTID}, dan waktu kedatangan \texttt{EVENTMJD} (hari).
     \item \textbf{Astrometri \& Kotak Galat 90\% CL:} Koordinat ekuatorial ICRS J2000 (\texttt{RA}, \texttt{DEC} dalam derajat) beserta batas persegi panjang kesalahan asimetris $90\%$ \textit{confidence level} (\texttt{RA\_ERR\_PLUS/MINUS}, \texttt{DEC\_ERR\_PLUS/MINUS}). Mengingat proyeksi bola menyusutkan busur bujur terhadap deklinasi, lebar sudut langit sesungguhnya dan radius ekivalen luas elips didefinisikan sebagai:
@@ -24,7 +24,7 @@ Seluruh berkas mentah diverifikasi bit-demi-bit menggunakan checksum SHA-256 (12
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.68\textwidth]{../../results/figures/fig00_peta_langit_mollweide.pdf}
+    \includegraphics[width=0.52\textwidth]{../../results/figures/fig00_peta_langit_mollweide.pdf}
     \caption{\small Sebaran bola langit 348 alert track ICECAT-1 dalam koordinat ICRS J2000 (proyeksi \textit{equal-area} Mollweide, RA berpusat di $180^\circ$). Alert memuncak di horizon ($\delta \approx 0^\circ$, 275 utara vs 73 selatan) akibat absorbsi Bumi dan veto muon atmosfer.}
     \label{fig:mollweide}
 \end{figure}

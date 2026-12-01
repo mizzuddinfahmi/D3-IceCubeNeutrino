@@ -22,7 +22,7 @@ Untuk menjamin kepatuhan ilmiah, ketertelusuran, dan integritas akademik penuh, 
 - **Penyedia Data:** VizieR / HEASARC (Katalog `J/ApJS/247/33` / Fermi Science Support Center)
 - **Epoch & Sistem Koordinat:** ICRS / J2000 (diselaraskan identik dengan sistem koordinat ICECAT-1)
 - **Justifikasi Ilmiah:** 
-  1. Fermi-LAT menyediakan survei sinar gamma energi tinggi (50 MeV – 1 TeV) mencakup seluruh bola langit (*all-sky*) dengan durasi pengamatan kontinu lebih dari 14 tahun yang tumpang tindih (*overlap*) penuh dengan era operasi katalog ICECAT-1 (2011–2021).
+  1. Fermi-LAT menyediakan survei sinar gamma energi tinggi (50 MeV – 1 TeV) mencakup seluruh bola langit (*all-sky*) dengan durasi pengamatan kontinu lebih dari 14 tahun yang tumpang tindih (*overlap*) penuh dengan era operasi katalog ICECAT-1 (2011–2021 pada makalah awal; diperbarui hingga Oktober 2023 pada rilis CSV resmi).
   2. Blazar pemancar neutrino diprediksi menghasilkan foton gamma hadronik energi tinggi melalui peluruhan pion netral $\pi^0 \to \gamma\gamma$.
   3. Format data 4FGL menyediakan posisi presisi tinggi dan elips ketidakpastian sudut yang terstandarisasi.
 
@@ -33,7 +33,7 @@ Untuk menjamin kepatuhan ilmiah, ketertelusuran, dan integritas akademik penuh, 
   $$\psi_{ij} \le r_{\text{err}, i}$$
   dengan:
   $$\cos\psi_{ij} = \sin\delta_i \sin\delta_j + \cos\delta_i \cos\delta_j \cos(\alpha_i - \alpha_j)$$
-  dan $r_{\text{err}, i}$ adalah radius kontur kesalahan sudut $90\%$ containment ($r_{90}$) yang tercatat pada katalog ICECAT-1.
+  dan $r_{\text{err}, i}$ adalah radius lingkaran ekivalen luas elips $90\%$ containment ($r_{90,i} = \sqrt{\sigma_{\alpha,\text{sky},i}\,\sigma_{\delta,i}}$) yang diturunkan dari batas kotak $90\%$ CL pada katalog ICECAT-1.
 - **Kebijakan Multi-Match:**
   Jika satu alert memuat lebih dari satu sumber katalog 4FGL di dalam daerah kesalahannya, dihitung sebagai 1 alert terasosiasi (*unique matched alert*) untuk menghindari pembobotan semu pada metrik statistik utama $N_{\text{cocok}}^{\text{obs}}$.
 
