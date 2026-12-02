@@ -26,6 +26,18 @@ This repository contains the reproducible data analysis pipeline, Monte Carlo RA
 
 ---
 
+## Symposium Poster
+
+<p align="center">
+  <a href="report/poster_d3_jalur_d1.pdf">
+    <img src="report/poster_d3_jalur_d1.png" alt="Poster Ilmiah A1 Kelompok D3 — Jalur D1 ICECAT-1 & Fermi-LAT 4FGL-DR4" width="600" />
+  </a>
+  <br />
+  <em>Click the poster to open the full-resolution A1 PDF (<a href="report/poster_d3_jalur_d1.pdf">report/poster_d3_jalur_d1.pdf</a>).</em>
+</p>
+
+---
+
 ## Repository Structure
 
 ```text
