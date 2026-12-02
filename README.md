@@ -1,138 +1,153 @@
-# 🌌 Proyek Analisis Data Neutrino IceCube — Kelompok D3
-### Penyelidikan Asosiasi Spasial Multi-Messenger: Katalog Alert ICECAT-1 & Cross-Match Sinar-Gamma Fermi-LAT
-**Mata Kuliah:** Fisika Partikel (UAS) | **Program Studi S-1 Fisika, FST, Universitas Airlangga**  
-**Tema Ilmiah:** Hadiah Nobel Fisika 2026 (*Francis Halzen — IceCube Neutrino Observatory*)  
-**Dosen Pengampu:** Andi Hamim Zaidan, S.Si., M.Sc., Ph.D.  
-**Kelompok:** D3 | **Sub-Jalur Resmi:** D1 (Katalog Alert ICECAT-1 dan *Cross-Match* Sumber Astrofisika)  
+# D3-IceCubeNeutrino
+
+Spatial cross-match analysis between high-energy neutrino alert tracks from **IceCube ICECAT-1** (348 alerts, 2011–2023) and gamma-ray blazars from **Fermi-LAT 4FGL-DR4** (3,933 blazars).
+
+> **Course:** Particle Physics (Fisika Partikel) — Department of Physics, Faculty of Science and Technology, Universitas Airlangga  
+> **Track:** D1 — ICECAT-1 Alert Catalog & Astrophysical Source Cross-Match  
+> **Group:** D3 | **Lecturer:** Andi Hamim Zaidan, S.Si., M.Sc., Ph.D.
 
 ---
 
-## 👥 Roster Tim Peneliti & Alokasi Peran
+## Overview
 
-| No | Nama Peneliti | NIM | Peran Resmi Panduan | Spesialisasi Teknis Analisis |
-|:--:|---|:---:|---|---|
-| 1 | **Muhammad Izzuddin Fahmi** | 182221011 | **Koordinator Tim** | Pra-registrasi, manajemen repositori Git, integrasi laporan LaTeX modular, penjaminan replikasi silang dengan Kelompok D1. |
-| 2 | **Muhammad Azzam Rahmadani** | 182221041 | **Analis Data Primer** | Audit kualitas data ICECAT-1 (G0/G1), transformasi astrometri galaktik, perenderan 4 grafik distribusi wajib & peta Mollweide. |
-| 3 | **Mochammad Adriansyah Al Rizki** | 182231047 | **Analis Statistik** | Algoritma *cross-match* spasial geosentris, simulasi Monte Carlo pengacakan Asensio Rekta (RA Scrambling $M \ge 1.000$), penentuan $p$-value empiris. |
-| 4 | **Muhammad Salman Salim Barabud** | 182231057 | **Analis Fisika** | Kurasi katalog blazar Fermi-LAT 4FGL via VizieR, pemodelan fotohadronik ($p\gamma$), perumusan jawaban pertanyaan wajib. |
-| 5 | **Wanda Aisyah** | 182231021 | **Penjamin Mutu (QA)** | Audit ketertelusuran angka laporan (*traceability audit*), validasi benchmark kuantitatif vs ApJS 2023, pengujian *cross-machine* & paket replikasi. |
+This repository contains the reproducible data analysis pipeline, Monte Carlo RA-scrambling simulations, validation benchmarks against the official ICECAT-1 publication (Abbasi *et al.*, *ApJS* 269, 25, 2023), and LaTeX sources for the final report and symposium poster.
 
----
+### Key Results
 
-## 🗺️ Peta Arsitektur Pipeline Analisis Jalur D1
-
-```mermaid
-graph TD
-    classDef rootNode fill:#1a237e,stroke:#3f51b5,stroke-width:2px,color:#ffffff;
-    classDef d1Node fill:#004d40,stroke:#00796b,stroke-width:2px,color:#ffffff;
-    classDef stepNode fill:#1b5e20,stroke:#388e3c,stroke-width:2px,color:#ffffff;
-    classDef finalNode fill:#b71c1c,stroke:#e53935,stroke-width:2px,color:#ffffff;
-
-    Root["JALUR D1: Katalog Alert ICECAT-1 & Cross-Match Sumber"]:::rootNode --> NB00["NB 00: Verifikasi Dependensi & Formula Bola"]:::d1Node
-    NB00 --> NB01["NB 01: Audit 348 Alert Track ICECAT-1 (G0 & G1)"]:::d1Node
-    NB01 --> NB02["NB 02: Transformasi Galaktik, 4 Gambar Wajib D1 & Mollweide"]:::d1Node
-    NB02 --> NB03["NB 03: Kurasi Katalog Blazar Fermi-LAT 4FGL via VizieR"]:::stepNode
-    NB03 --> NB04["NB 04: Algoritma Cross-Match Spasial (Hitung N_cocok)"]:::stepNode
-    NB04 --> NB05["NB 05: Simulasi Monte Carlo RA Scrambling (M >= 1000) & p-value"]:::stepNode
-    NB05 --> NB06["NB 06: Analisis Lanjutan [L] (Bobot Signalness & Flux-Cuts)"]:::d1Node
-    NB06 --> NB07["NB 07: Interpretasi Multi-Messenger & Jawaban Pertanyaan Wajib"]:::d1Node
-
-    %% Output Laporan
-    NB02 --> OutFig["results/figures/fig01 s.d. fig04\n(4 Gambar Distribusi Wajib)"]:::finalNode
-    NB04 --> OutMatch["data/processed/matches_observed.json\n(Daftar Pasangan Cocok)"]:::finalNode
-    NB05 --> OutStat["results/tables/hasil_d1_crossmatch.json\nfig05_histogram_scrambling.pdf"]:::finalNode
-    NB06 --> OutAdv["results/tables/tabel_validasi.tex\n(Validasi vs ApJS 2023)"]:::finalNode
-
-    OutFig --> Laporan["Laporan Akhir Tunggal (report/laporan.pdf)\n& Poster Ilmiah A1 Mini-Simposium"]:::finalNode
-    OutStat --> Laporan
-    OutAdv --> Laporan
-```
+| Metric | Value | Notes |
+|---|---|---|
+| ICECAT-1 alerts analyzed | `348` | 2011–Oct 2023 (`275` in 2011–2020 matches ApJS 2023 Table 1 exactly) |
+| Fermi-LAT 4FGL-DR4 blazars | `3,933` | Pre-registered classes: `bcu` (1,623), `bll` (1,490), `fsrq` (820) |
+| Observed unique matched alerts ($N_{\text{cocok}}^{\text{obs}}$) | `160 / 348` (`45.98% ± 2.72%`) | Using area-equivalent $r_{90}$ (693 total pairs) |
+| RA-scrambling null expectation ($M = 10{,}000$, `SEED=42`) | `170.5 ± 7.2` | One-sided $p = 0.935 \pm 0.003$ ($Z = -1.51\sigma$, consistent with chance) |
+| Galactic latitude $\sin(b)$ vs. RA-scrambled null | $D = 0.045$, $p = 0.461$ | 2-sample KS test (200 realizations); explains naive isotropy deviation |
+| Advanced analysis [L] best pre-trial (`Gold` $\times$ $Q_{75}$ flux) | $p_{\text{pre}} = 0.057$ ($+1.58\sigma$) | Post-trial Šidák ($K = 18$): $p_{\text{post}} = 0.654$ ($-0.40\sigma$) |
+| Benchmark angular separations | `IC170922A`–TXS 0506+056: `0.113°`<br>`IC190730A`–PKS 1502+106: `0.275°` | Matches ApJS 2023 Table 3 (`0.11°` and `0.27°`) |
 
 ---
 
-## 📂 Struktur Direktori Repositori
+## Repository Structure
 
 ```text
-uas/
-├── README.md                      <-- Ringkasan proyek & panduan navigasi cepat
-├── requirements.txt               <-- Dependensi Python (numpy, scipy, astropy, pandas, matplotlib)
-├── setup.sh                       <-- Otomasi inisialisasi lingkungan virtualenv
-├── doc/
-│   ├── MASTERPLAN.md              <-- Rencana kerja 4 minggu, deliverables & status gerbang G0-G4
-│   ├── ROADMAP_JALUR_D.md         <-- Teori fisika neutrino, astrometri & simulasi tanya-jawab ujian
-│   ├── PANDUAN_KOLABORASI_GIT.md  <-- SOP pencegahan konflik Git & alur Pull Request tim
-│   ├── Panduan_*.md / *.pdf       <-- Panduan proyek resmi mata kuliah Fisika Partikel
-│   ├── team/                      <-- Rencana kerja individual per anggota (5 file)
-│   │   ├── 01_muhammad_izzuddin_fahmi.md
-│   │   ├── 02_muhammad_azzam_rahmadani.md
-│   │   ├── 03_mochammad_adriansyah_al_rizki.md
-│   │   ├── 04_muhammad_salman_salim_barabud.md
-│   │   └── 05_wanda_aisyah.md
-│   └── report/                    <-- Laporan akademik resmi format LaTeX tunggal (A4 TNR 12 spasi 1.5)
-│       ├── laporan.tex            <-- Induk naskah artikel utama
-│       ├── sections/              <-- Sub-bab modular per anggota tim
-│       └── logo-unair.png
-├── notebooks/                     <-- 7 Notebook sekuensial analisis Jalur D1
-│   ├── README.md                  <-- Panduan detail alur data, input, dan output notebook
-│   ├── 00_test_environment.ipynb
-│   ├── 01_akuisisi_audit_data.ipynb
-│   ├── 02_transformasi_visualisasi.ipynb
-│   ├── 03_estimasi_latar.ipynb
-│   ├── 04_inferensi_statistik.ipynb
-│   ├── 05_ketidakpastian.ipynb
-│   ├── 06_validasi.ipynb
-│   └── 07_interpretasi_fisika.ipynb
-├── src/
-│   ├── utils.py                   <-- Fungsi pembantu: astrometri bola & pembantu statistik
-│   └── convert_pdf_to_md.py
-├── logs/
-│   ├── rencana_analisis.md        <-- Pra-registrasi resmi pra-unblinding (DIBEKUKAN)
-│   ├── data_quality_log.md        <-- Log audit mutu data mentah Gerbang G0 & G1
-│   ├── checksum_data_mentah.txt   <-- Hash kriptografis SHA-256 data primer
-│   └── log_kerja.md               <-- Presensi rapat mingguan & catatan kontribusi anggota
-└── data/                          <-- Direktori data (diabaikan dari Git via .gitignore)
-    ├── raw/icecat/
-    └── processed/
+.
+├── README.md
+├── requirements.txt
+├── setup.sh
+├── data/
+│   ├── raw/                     # Unmodified raw datasets (ignored by Git; see Data section)
+│   │   ├── icecat_1/            # IceCube_Gold_Bronze_Tracks.csv, a_README, eff_area/
+│   │   ├── fermi_4fgl/          # fermilpsc_heasarc.vot.xml (4FGL-DR4)
+│   │   └── txs_0506/            # TXS 0506+056 public release
+│   └── processed/               # Cleaned Parquet files & matches_observed.json
+├── notebooks/                   # Sequential analysis notebooks (00_ through 07_)
+├── src/                         # Reusable Python utilities (utils.py, parse_icecat_table3.py)
+├── results/
+│   ├── figures/                 # Code-generated plots (.pdf, .png)
+│   └── tables/                  # Exported JSON summaries & tabel_validasi.tex
+├── logs/                        # Pre-registration, data-quality log, SHA-256 checksums, work log
+├── report/                      # Final LaTeX report (8 main pages, Lampiran F), poster A1, & templates
+└── doc/                         # Masterplan, replication guide, official course manual, & references
 ```
 
 ---
 
-## 🚀 Panduan Memulai Cepat (*Quick Start*) & Estimasi Waktu Eksekusi
+## Prerequisites
 
-Sesuai daftar periksa replikasi **Lampiran G** Panduan Proyek, seluruh notebook analisis dirancang memakai jalur relatif terhadap akar proyek (`uas/`) sehingga dapat dijalankan berurutan tanpa intervensi manual (*Restart & Run All*):
+- Python `3.12+`
+- `pdflatex` (TeX Live) — optional, only required to recompile `report/laporan.tex` and `report/poster_d3_jalur_d1.tex`
+
+## Quick Start
 
 ```bash
-# 1. Kloning repositori & masuk ke direktori proyek
+# 1. Clone the repository
 git clone git@github.com:mizzuddinfahmi/D3-IceCubeNeutrino.git
 cd D3-IceCubeNeutrino
 
-# 2. Siapkan lingkungan Python 3.12 (dependensi terkunci di requirements.txt)
-python -m venv .venv
+# 2. Create virtual environment and install pinned dependencies
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 3. Verifikasi integritas checksum berkas data mentah
+# 3. Verify raw data integrity (SHA-256)
 sha256sum -c logs/checksum_data_mentah.txt
 ```
 
-### Urutan Eksekusi Pipeline (`notebooks/00` s.d. `07`) & Perkiraan Waktu
+### Running the Full Pipeline
 
-| Urutan | Berkas Notebook | Fungsi Utama | Keluaran Utama | Estimasi Waktu |
+All notebooks use relative paths from the repository root and fixed random seeds (`SEED = 42`). Execute them sequentially via `jupyter execute`:
+
+```bash
+jupyter execute --inplace \
+  notebooks/00_test_environment.ipynb \
+  notebooks/01_akuisisi_audit_data.ipynb \
+  notebooks/02_transformasi_visualisasi.ipynb \
+  notebooks/03_estimasi_latar.ipynb \
+  notebooks/04_inferensi_statistik.ipynb \
+  notebooks/05_ketidakpastian.ipynb \
+  notebooks/06_validasi.ipynb \
+  notebooks/07_interpretasi_fisika.ipynb
+```
+
+| Step | Notebook | Purpose | Primary Outputs | Est. Runtime |
 |:---:|---|---|---|:---:|
-| 0 | `00_test_environment.ipynb` | Uji dependensi & formula jarak bola | `results/figures/test_env.png` | ~2 detik |
-| 1 | `01_akuisisi_audit_data.ipynb` | Verifikasi SHA-256, audit 348 alert ICECAT-1 (G0/G1) | `data/processed/icecat_clean.parquet`, `ringkasan_audit_icecat.json` | ~3 detik |
-| 2 | `02_transformasi_visualisasi.ipynb` | Konversi galaktik $(l,b)$ & 6 grafik distribusi wajib M1 | `results/figures/fig00` s.d. `fig04b`, `icecat_transformed.parquet` | ~4 detik |
-| 3 | `03_estimasi_latar.ipynb` | Latar $B(\delta)$ & kurasi 3.933 blazar Fermi 4FGL-DR4 | `data/processed/fermi_4fgl_curated.parquet`, `fig04c`, `fig04d` | ~3 detik (offline XML) |
-| 4 | `04_inferensi_statistik.ipynb` | *Null Test*, uji suntik sinyal, & $N_{\text{cocok}}^{\text{obs}}$ (G2) | `matches_observed.json`, `hasil_m2_crossmatch_awal.json`, `fig04e` | ~8 detik |
-| 5 | `05_ketidakpastian.ipynb` | RA Scrambling $M=10.000$, *bootstrap*, & kepekaan radius | `hasil_d1_crossmatch.json`, `fig05_histogram_scrambling.pdf`, `fig05b` | ~25 detik |
-| 6 | `06_validasi.ipynb` | Analisis `[L]` (*Signalness*, *Flux-Cuts*, PSF) & tabel validasi | `tabel_validasi.tex`, `hasil_validasi_d1.json`, `fig06` | ~45–60 detik |
-| 7 | `07_interpretasi_fisika.ipynb` | Perhitungan fisika $p\gamma$, osilasi, & jawaban pertanyaan wajib | `ringkasan_interpretasi_dan_kunci.json` | ~3 detik |
+| 0 | `00_test_environment.ipynb` | Verify package versions & spherical geometry unit tests | `results/figures/test_env.png` | ~2 s |
+| 1 | `01_akuisisi_audit_data.ipynb` | SHA-256 check & audit of 348 ICECAT-1 alerts (G0/G1) | `data/processed/icecat_clean.parquet`, `ringkasan_audit_icecat.json` | ~3 s |
+| 2 | `02_transformasi_visualisasi.ipynb` | Galactic $(l, b)$ transform & 6 required plots | `results/figures/fig00`–`fig04b`, `icecat_transformed.parquet` | ~4 s |
+| 3 | `03_estimasi_latar.ipynb` | Background profile $B(\delta)$ & 4FGL-DR4 blazar curation | `data/processed/fermi_4fgl_curated.parquet`, `fig04c`, `fig04d` | ~3 s |
+| 4 | `04_inferensi_statistik.ipynb` | Null test, signal injection test, & observed cross-match (G2) | `data/processed/matches_observed.json`, `hasil_m2_crossmatch_awal.json`, `fig04e` | ~8 s |
+| 5 | `05_ketidakpastian.ipynb` | RA scrambling ($M=10{,}000$), bootstrap, radius sensitivity, & $\sin(b)$ KS | `results/tables/hasil_d1_crossmatch.json`, `fig05`, `fig05b` | ~25 s |
+| 6 | `06_validasi.ipynb` | Advanced [L] metrics, Bab 9.1 contour test, & ApJS 2023 validation | `results/tables/tabel_validasi.tex`, `hasil_validasi_d1.json`, `fig06` | ~50 s |
+| 7 | `07_interpretasi_fisika.ipynb` | Photohadronic ($p\gamma$) physics, PMNS oscillation, & required Q&A | `results/tables/ringkasan_interpretasi_dan_kunci.json` | ~3 s |
 
-**Total waktu eksekusi berurutan penuh:** **~1,5–2 menit** pada CPU standar (dapat dieksekusi otomatis memakai `jupyter nbconvert --to notebook --execute`). Panduan replikasi lengkap untuk Kelompok D1 tersedia di [`doc/PAKET_REPLIKASI_D1.md`](doc/PAKET_REPLIKASI_D1.md).
+**Total sequential runtime:** ~1.5–2 minutes on a standard laptop CPU.
+
+### Recompiling LaTeX Deliverables
+
+```bash
+cd report
+pdflatex -interaction=nonstopmode laporan.tex
+pdflatex -interaction=nonstopmode laporan.tex
+pdflatex -interaction=nonstopmode poster_d3_jalur_d1.tex
+```
 
 ---
 
-## 📜 Kepatuhan Standar Etika & Reproduksibilitas Ilmiah
-1. **Pra-Registrasi Terkunci:** Parameter pembanding katalog dan ambang seleksi sudut dikunci tertulis di [`logs/rencana_analisis.md`](logs/rencana_analisis.md) sebelum data diuji untuk mencegah *look-elsewhere effect* dan *p-hacking*.
-2. **Kompilasi Laporan Bebas Konflik:** Dokumen laporan akademik [`report/laporan.tex`](report/laporan.tex) terbagi modular per bab, menjamin batas panjang 6–8 halaman isi sesuai ketentuan Bab 10 Panduan Resmi Departemen Fisika UNAIR.
-3. **Replikasi Silang (Gerbang G4):** Repositori dirancang siap ditukar dan direplikasi secara penuh oleh **Kelompok D1** pada minggu ke-4 proyek.
+## Data Sources & Integrity
+
+Raw data files are excluded from Git (`.gitignore`) due to size. Obtain them from the official releases and verify checksums against [`logs/checksum_data_mentah.txt`](logs/checksum_data_mentah.txt):
+
+- **IceCube ICECAT-1:** Harvard Dataverse (`doi:10.7910/DVN/SCRUCD`), `IceCube_Gold_Bronze_Tracks.csv` (2011–Oct 2023, 348 alerts).
+- **Fermi-LAT 4FGL-DR4:** HEASARC `fermilpsc` VOTable (`fermilpsc_heasarc.vot.xml`, 7,195 total sources; 3,933 blazars).
+
+---
+
+## Reports & Documentation
+
+- **Final Report (PDF):** [`report/laporan.pdf`](report/laporan.pdf) (10 pages A4: 1 cover + 8 main-body pages + 1 appendix, compliant with Lampiran F)
+- **Symposium Poster (A1 Portrait):** [`report/poster_d3_jalur_d1.pdf`](report/poster_d3_jalur_d1.pdf)
+- **Pre-Registration:** [`logs/rencana_analisis.md`](logs/rencana_analisis.md)
+- **Data-Quality Log:** [`logs/data_quality_log.md`](logs/data_quality_log.md)
+- **Replication Package (for Group D1):** [`doc/PAKET_REPLIKASI_D1.md`](doc/PAKET_REPLIKASI_D1.md) & [`report/laporan_replikasi_lampiran_e.md`](report/laporan_replikasi_lampiran_e.md)
+- **Project Masterplan & Work Log:** [`doc/MASTERPLAN.md`](doc/MASTERPLAN.md), [`logs/log_kerja.md`](logs/log_kerja.md)
+
+---
+
+## Team (Group D3)
+
+| Name | NIM | Role |
+|---|:---:|---|
+| Muhammad Izzuddin Fahmi | 182221011 | Coordinator & Integration |
+| Muhammad Azzam Rahmadani | 182221041 | Primary Data Analyst (ICECAT-1 & Astrometry) |
+| Mochammad Adriansyah Al Rizki | 182231047 | Statistical Analyst (Cross-Match & RA Scrambling) |
+| Muhammad Salman Salim Barabud | 182231057 | Physics Analyst (Fermi-LAT & Multi-Messenger) |
+| Wanda Aisyah | 182231021 | Quality Assurance & Replication |
+
+---
+
+## References
+
+1. IceCube Collaboration (R. Abbasi *et al.*), *IceCat-1: The IceCube Event Catalog of Alert Tracks*, ApJS **269**, 25 (2023), `arXiv:2304.01174`.
+2. IceCube Collaboration, *IceCat-1 Dataset Release*, Harvard Dataverse, `doi:10.7910/DVN/SCRUCD` (2023).
+3. Fermi-LAT Collaboration (S. Abdollahi *et al.* / J. Ballet *et al.*), *4FGL-DR4*, ApJS **247**, 33 (2020); `arXiv:2307.12546` (2023).
+4. IceCube, Fermi-LAT, MAGIC Collaborations *et al.*, *Multimessenger observations of a flaring blazar coincident with high-energy neutrino IceCube-170922A*, Science **361**, eaat1378 (2018).
+5. Astropy Collaboration, *The Astropy Project (v5.0)*, ApJ **935**, 167 (2022).
