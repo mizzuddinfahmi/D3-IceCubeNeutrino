@@ -22,7 +22,7 @@ Sebagai Koordinator dan Integrator Jalur D1, tanggung jawab utama Anda adalah me
 - [x] Menginisialisasi repositori Git dan memastikan remote SSH `git@github.com:mizzuddinfahmi/D3-IceCubeNeutrino.git` terhubung aktif.
 - [x] Mengesahkan dan membekukan dokumen pra-registrasi [`logs/rencana_analisis.md`](../../logs/rencana_analisis.md) khusus Jalur D1.
 - [ ] Menyelenggarakan rapat tim mingguan dan memverifikasi presensi serta catatan tugas di [`logs/log_kerja.md`](../../logs/log_kerja.md).
-- [ ] Mempersiapkan kerangka naskah laporan modular [`doc/report/laporan.tex`](../report/laporan.tex) (A4, Times New Roman 12, spasi 1.5).
+- [ ] Mempersiapkan kerangka naskah laporan modular [`report/laporan.tex`](../../report/laporan.tex) (A4, Times New Roman 12, spasi 1.5).
 
 ### 📅 MINGGU 2: Integrasi Pipeline End-to-End & Uji Coba Scrambling Awal (Gerbang G2)
 - [ ] Mengawal integrasi data bersih ICECAT-1 (`icecat_clean.parquet`) dan kurasi katalog Fermi 4FGL (`fermi_4fgl_curated.parquet`).
@@ -33,7 +33,7 @@ Sebagai Koordinator dan Integrator Jalur D1, tanggung jawab utama Anda adalah me
 - [ ] Memastikan eksekusi simulasi Monte Carlo pengacakan RA ($M \ge 1.000$ hingga $10.000$) selesai dan tercatat di `results/tables/hasil_d1_crossmatch.json`.
 - [ ] Mengawal audit ketertelusuran angka (*traceability audit*): setiap angka di naskah laporan harus bersumber langsung dari hasil numerik.
 - [ ] Menegakkan **Code Freeze (v1.0)**: menguji bahwa seluruh sel dari 7 notebook dapat dijalankan via *Restart & Run All* tanpa intervensi manual.
-- [ ] Mengintegrasikan draf naskah laporan lengkap di `doc/report/`.
+- [ ] Mengintegrasikan draf naskah laporan lengkap di `report/`.
 
 ### 📅 MINGGU 4: Replikasi Silang dengan Kelompok D1 & Mini-Simposium (Gerbang G4)
 - [ ] Menghubungi koordinator **Kelompok D1** untuk pertukaran repositori pada uji replikasi silang independen resmi.

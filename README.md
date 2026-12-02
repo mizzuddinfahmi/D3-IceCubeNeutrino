@@ -43,7 +43,7 @@ graph TD
     NB05 --> OutStat["results/tables/hasil_d1_crossmatch.json\nfig05_histogram_scrambling.pdf"]:::finalNode
     NB06 --> OutAdv["results/tables/tabel_validasi.tex\n(Validasi vs ApJS 2023)"]:::finalNode
 
-    OutFig --> Laporan["Laporan Akhir Tunggal (doc/report/laporan.pdf)\n& Poster Ilmiah A1 Mini-Simposium"]:::finalNode
+    OutFig --> Laporan["Laporan Akhir Tunggal (report/laporan.pdf)\n& Poster Ilmiah A1 Mini-Simposium"]:::finalNode
     OutStat --> Laporan
     OutAdv --> Laporan
 ```
@@ -134,5 +134,5 @@ sha256sum -c logs/checksum_data_mentah.txt
 
 ## 📜 Kepatuhan Standar Etika & Reproduksibilitas Ilmiah
 1. **Pra-Registrasi Terkunci:** Parameter pembanding katalog dan ambang seleksi sudut dikunci tertulis di [`logs/rencana_analisis.md`](logs/rencana_analisis.md) sebelum data diuji untuk mencegah *look-elsewhere effect* dan *p-hacking*.
-2. **Kompilasi Laporan Bebas Konflik:** Dokumen laporan akademik [`doc/report/laporan.tex`](doc/report/laporan.tex) terbagi modular per bab, menjamin batas panjang 6–8 halaman isi sesuai ketentuan Bab 10 Panduan Resmi Departemen Fisika UNAIR.
+2. **Kompilasi Laporan Bebas Konflik:** Dokumen laporan akademik [`report/laporan.tex`](report/laporan.tex) terbagi modular per bab, menjamin batas panjang 6–8 halaman isi sesuai ketentuan Bab 10 Panduan Resmi Departemen Fisika UNAIR.
 3. **Replikasi Silang (Gerbang G4):** Repositori dirancang siap ditukar dan direplikasi secara penuh oleh **Kelompok D1** pada minggu ke-4 proyek.

@@ -27,7 +27,7 @@
 | **25 Nov 2026** | **Minggu 2 (Sesi 1)**<br>60 menit | *(Isi hadir riil)* | • Audit 348 alert ICECAT-1 di `notebooks/01_akuisisi_audit_data.ipynb`.<br>• Ekstraksi parameter $r_{90}$, energi, signalness.<br>• Ekspor `data/processed/icecat_clean.parquet`. | **Keputusan:** Mengonfirmasi tidak ada nilai hilang (*NaN*); membedakan kategori `tier` (`gold`/`bronze`) dengan ambang `SIGNAL >= 0,5`. |
 | **28 Nov 2026** | **Minggu 2 (Sesi 2)**<br>75 menit | *(Isi hadir riil)* | • Eksekusi `notebooks/02_transformasi_visualisasi.ipynb` (4 plot wajib D1).<br>• Kurasi katalog blazar Fermi 4FGL via HEASARC di NB 03.<br>• Uji *null test* algoritma cross-match di NB 04. | **Keputusan:** Menyaring kelas blazar `bll`, `fsrq`, `bcu` pada epok ICRS J2000; menerapkan aturan *unique matched alert* untuk mencegah pembobotan ganda. Gerbang G2 LULUS. |
 | **30 Nov 2026** | **Minggu 3 (Sesi 1)**<br>90 menit | *(Isi hadir riil)* | • Eksekusi simulasi Monte Carlo RA Scrambling ($M = 10.000$) di NB 05.<br>• Konstruksi kurva distribusi null & kalkulasi $p$-value.<br>• Analisis lanjutan berbobot signalness & validasi ApJS 2023 di NB 06. | **Keputusan:** Mengonservasi deklinasi $\delta$ dan ukuran $r_{90}$ saat pengacakan Asensio Rekta; mencatat penalti *trial factor* Šidák ($K=18$) untuk variasi *flux cuts*. |
-| **[RENCANA]**<br>*(Isi tgl riil)* | **Minggu 3 (Sesi 2)**<br>*(Isi durasi)* | *(Isi hadir riil)* | • Penyusunan & audit naskah laporan (`doc/report/`).<br>• Perumusan jawaban Pertanyaan Wajib Bab 9.1 & 9.5 di NB 07.<br>• Uji *cross-machine* di laptop anggota lain & audit ketertelusuran angka. | **Keputusan:** Menegakkan **Code Freeze** setelah uji lintas mesin; paket replikasi disiapkan di `doc/PAKET_REPLIKASI_D1.md`. |
+| **[RENCANA]**<br>*(Isi tgl riil)* | **Minggu 3 (Sesi 2)**<br>*(Isi durasi)* | *(Isi hadir riil)* | • Penyusunan & audit naskah laporan (`report/`).<br>• Perumusan jawaban Pertanyaan Wajib Bab 9.1 & 9.5 di NB 07.<br>• Uji *cross-machine* di laptop anggota lain & audit ketertelusuran angka. | **Keputusan:** Menegakkan **Code Freeze** setelah uji lintas mesin; paket replikasi disiapkan di `doc/PAKET_REPLIKASI_D1.md`. |
 | **[RENCANA]**<br>*(Isi tgl riil)* | **Minggu 4 (Sesi 1)**<br>*(Isi durasi)* | *(Isi hadir riil)* | • Pertukaran repositori dengan **Kelompok D1** untuk replikasi silang independen.<br>• Eksekusi kode kelompok mitra di laptop lokal.<br>• Pengisian Formulir Laporan Replikasi resmi (Lampiran E). | **Keputusan:** Mencatat hasil perbandingan reproduksibilitas $N_{\text{cocok}}$ dan $p$-value mitra; menindaklanjuti masukan teknis replikator. |
 | **[RENCANA]**<br>*(Isi tgl riil)* | **Minggu 4 (Sesi 2)**<br>*(Isi durasi)* | *(Isi hadir riil)* | • Finalisasi laporan akhir PDF (6–8 halaman isi).<br>• Finalisasi Poster Ilmiah A1 Potret untuk mini-simposium.<br>• Gladi bersih tanya-jawab ujian lisan 15 menit per orang. | **Keputusan:** Mengesahkan laporan akhir memenuhi daftar periksa Lampiran G; seluruh berkas siap dikumpulkan (Gerbang G4). |
 
@@ -40,7 +40,7 @@
   - Menginisialisasi repositori Git dan remote SSH `git@github.com:mizzuddinfahmi/D3-IceCubeNeutrino.git`.
   - Merestrukturisasi pemisahan folder dokumen (`doc/`), kode (`notebooks/`), modul (`src/`), dan log (`logs/`).
   - Mengesahkan dan membekukan dokumen pra-registrasi di [`logs/rencana_analisis.md`](rencana_analisis.md).
-  - Menyusun kerangka induk naskah laporan akademik modular [`doc/report/laporan.tex`](../doc/report/laporan.tex).
+  - Menyusun kerangka induk naskah laporan akademik modular [`report/laporan.tex`](../report/laporan.tex).
 * **Muhammad Azzam Rahmadani (Analis Data):**
   - Melakukan akuisisi berkas mentah `IceCube_Gold_Bronze_Tracks.csv` dan mencatat hash SHA-256 pada [`logs/checksum_data_mentah.txt`](checksum_data_mentah.txt).
   - Memverifikasi 348 entri alert: ketiadaan nilai hilang (*NaN*), rentang fisis $\alpha \in [0^\circ, 360^\circ)$, $\delta \in [-90^\circ, +90^\circ]$, dan $r_{90} > 0^\circ$.
@@ -66,7 +66,7 @@
     3. `results/figures/fig03_luas_daerah_kesalahan.pdf` (luas kontur sudut $\Omega \approx \pi r_{90}^2$).
     4. `results/figures/fig04_distribusi_lintang_galaktik.pdf` (sebaran sinus lintang galaktik seragam).
     5. `results/figures/fig00_peta_langit_mollweide.pdf` (proyeksi bola langit seluruh alert).
-  - Menulis draf **Bab 2 (Data dan Prosedur Audit)** pada [`doc/report/sections/02_data.tex`](../doc/report/sections/02_data.tex).
+  - Menulis draf **Bab 2 (Data dan Prosedur Audit)** pada [`report/sections/02_data.tex`](../report/sections/02_data.tex).
 * **Muhammad Salman Salim Barabud (Analis Fisika):**
   - Mengeksekusi [`notebooks/03_estimasi_latar.ipynb`](../notebooks/03_estimasi_latar.ipynb): mengunduh katalog Fermi-LAT 4FGL-DR4 via `astroquery.vizier`.
   - Memfilter kelas blazar aktif (`bll`, `fsrq`, `bcu`), menyelaraskan epok ke ICRS/J2000, dan menyimpan ke `data/processed/fermi_4fgl_curated.parquet`.
@@ -75,14 +75,14 @@
   - Mengeksekusi [`notebooks/04_inferensi_statistik.ipynb`](../notebooks/04_inferensi_statistik.ipynb): menerapkan kondisi pencocokan $\psi_{ij} \le r_{90, i}$ dan kebijakan *unique matched alert*.
   - Menghitung nilai kecocokan teramati awal $N_{\text{cocok}}^{\text{obs}}$ dan mengekspor ke `data/processed/matches_observed.json`.
   - Melakukan uji null test pada data sintetik seragam untuk memastikan algoritma tidak menghasilkan bias deteksi palsu di daerah kutub/tepi.
-  - Menulis draf **Bab 3 (Metode Analisis)** pada [`doc/report/sections/03_metode.tex`](../doc/report/sections/03_metode.tex).
+  - Menulis draf **Bab 3 (Metode Analisis)** pada [`report/sections/03_metode.tex`](../report/sections/03_metode.tex).
 * **Wanda Aisyah (Penjamin Mutu / QA):**
   - Menjalankan *notebook* 01 dan 02 secara independen pada laptop terpisah untuk memastikan replikasi bebas galat (*cross-machine test*).
   - Memverifikasi bahwa *seed* acak generator (`random_state=42`) tercatat dan menghasilkan luaran identik.
   - Memeriksa pemenuhan persyaratan Gerbang G2.
 * **Muhammad Izzuddin Fahmi (Koordinator):**
   - Mengawal eksekusi pipeline berurutan dari data mentah sampai keluaran pertama $N_{\text{cocok}}^{\text{obs}}$ (Tonggak M2).
-  - Menulis draf **Bab 1 (Pendahuluan)** pada [`doc/report/sections/01_pendahuluan.tex`](../doc/report/sections/01_pendahuluan.tex).
+  - Menulis draf **Bab 1 (Pendahuluan)** pada [`report/sections/01_pendahuluan.tex`](../report/sections/01_pendahuluan.tex).
   - Memeriksa sinkronisasi cabang kerja Git tim via Pull Request.
 
 ---
@@ -92,17 +92,17 @@
   - Mengeksekusi penuh [`notebooks/05_ketidakpastian.ipynb`](../notebooks/05_ketidakpastian.ipynb): simulasi Monte Carlo pengacakan RA ($\alpha \sim \text{Uniform}[0^\circ, 360^\circ)$) sebanyak $M = 1.000$ iterasi independen dengan mengonservasi deklinasi ($\delta$) dan ukuran $r_{90}$.
   - Membangun distribusi frekuensi null $N_{\text{cocok}}^{\text{null}}$, menghitung rata-rata ekspektasi acak murni $\langle N_{\text{cocok}}^{\text{null}} \rangle$, deviasi standar $\sigma_{\text{null}}$, serta nilai $p$-value empiris.
   - Memproduksi grafik histogram `results/figures/fig05_histogram_scrambling.pdf` dan mengekspor hasil ke `results/tables/hasil_d1_crossmatch.json`.
-  - Menulis draf **Bab 4 (Hasil dan Pembahasan Numerik)** pada [`doc/report/sections/04_hasil.tex`](../doc/report/sections/04_hasil.tex).
+  - Menulis draf **Bab 4 (Hasil dan Pembahasan Numerik)** pada [`report/sections/04_hasil.tex`](../report/sections/04_hasil.tex).
 * **Muhammad Salman Salim Barabud (Analis Fisika):**
   - Mengeksekusi [`notebooks/07_interpretasi_fisika.ipynb`](../notebooks/07_interpretasi_fisika.ipynb): memformulasikan sintesis mekanisme fotohadronik ($p\gamma$), rantai peluruhan pion, dan batas detektor terbinning.
   - Merumuskan jawaban resmi atas Pertanyaan Wajib Bab 9.1 dan 3 Pertanyaan Wajib Sub-Jalur D1.
-  - Menulis draf **Bab 6 (Diskusi)** dan **Bab 7 (Kesimpulan)** pada [`sections/06_diskusi.tex`](../doc/report/sections/06_diskusi.tex) dan [`sections/07_kesimpulan.tex`](../doc/report/sections/07_kesimpulan.tex).
+  - Menulis draf **Bab 6 (Diskusi)** dan **Bab 7 (Kesimpulan)** pada [`sections/06_diskusi.tex`](../report/sections/06_diskusi.tex) dan [`sections/07_kesimpulan.tex`](../report/sections/07_kesimpulan.tex).
 * **Wanda Aisyah (Penjamin Mutu / QA):**
   - Mengeksekusi [`notebooks/06_validasi.ipynb`](../notebooks/06_validasi.ipynb): menguji analisis lanjutan pembobotan *signalness* ($S_{\text{weighted}} = \sum C_i \times \text{Signalness}_i$) dan variasi pemotongan kuartil fluks sinar-gamma (*flux cuts*).
   - Menghitung penalti faktor uji coba (*trial factor*) secara transparan.
   - Menyusun tabel validasi kuantitatif 6 kolom format LaTeX (`results/tables/tabel_validasi.tex`) membandingkan audit kelompok terhadap data publikasi resmi ICECAT-1 (Abbasi et al., ApJS 2023).
   - Melakukan **Traceability Audit**: memverifikasi kecocokan seluruh angka di draf laporan terhadap keluaran sel *notebook*.
-  - Menulis draf **Bab 5 (Validasi dan Penjaminan Mutu)** pada [`doc/report/sections/05_validasi.tex`](../doc/report/sections/05_validasi.tex).
+  - Menulis draf **Bab 5 (Validasi dan Penjaminan Mutu)** pada [`report/sections/05_validasi.tex`](../report/sections/05_validasi.tex).
 * **Muhammad Azzam Rahmadani (Analis Data):**
   - Melakukan pengujian *Restart & Run All* pada seluruh 7 notebook di lingkungan terisolasi untuk memastikan kelayakan reproduksi (*zero manual intervention*).
   - Melakukan audit kesesuaian angka naskah laporan terhadap file JSON di `results/tables/`.
@@ -115,7 +115,7 @@
 * **Muhammad Izzuddin Fahmi (Koordinator):**
   - Melakukan serah-terima repositori resmi dengan Koordinator **Kelompok D1** (jalur replikasi independen).
   - Mengisi dan menandatangani Formulir Laporan Replikasi resmi (Lampiran E Panduan).
-  - Mengompilasi naskah akhir `doc/report/laporan.tex` menjadi `doc/report/laporan.pdf` (ketat 6–8 halaman isi sesuai ketentuan Bab 10 Panduan).
+  - Mengompilasi naskah akhir `report/laporan.tex` menjadi `report/laporan.pdf` (ketat 6–8 halaman isi sesuai ketentuan Bab 10 Panduan).
 * **Wanda Aisyah (Penjamin Mutu / QA):**
   - Memimpin audit replikasi atas repositori milik Kelompok D1: memeriksa kelengkapan instruksi dependensi, eksekusi kode, dan keterulangan nilai kunci.
   - Memeriksa kepatuhan akhir draf laporan terhadap checklist Lampiran G Panduan.

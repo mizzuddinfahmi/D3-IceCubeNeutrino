@@ -65,6 +65,6 @@ Sumber otomatis: [`results/tables/ringkasan_interpretasi_dan_kunci.json`](../res
 ---
 
 ## 5. Draf Laporan & Poster untuk Ditelaah (`Bab 12.2 #5`)
-* **Draf Laporan Lengkap (8 halaman isi + Sampul + Lampiran):** [`doc/report/laporan.pdf`](report/laporan.pdf)
-* **Draf Poster Ilmiah A1 Potret (594 × 841 mm):** [`doc/report/poster_d3_jalur_d1.pdf`](report/poster_d3_jalur_d1.pdf)
+* **Draf Laporan Lengkap (8 halaman isi + Sampul + Lampiran):** [`report/laporan.pdf`](report/laporan.pdf)
+* **Draf Poster Ilmiah A1 Potret (594 × 841 mm):** [`report/poster_d3_jalur_d1.pdf`](report/poster_d3_jalur_d1.pdf)
 * **Templat Laporan Replikasi (untuk diisi Kelompok D1):** Panduan Proyek Lampiran E.

@@ -7,7 +7,7 @@
 
 ## 🎯 1. Gambaran Umum Peran & Tanggung Jawab Kunci
 Sebagai Penjamin Mutu (QA), Anda adalah "auditor internal" independen tim. Tanggung jawab utama Anda adalah memastikan bahwa:
-1. Setiap angka, tabel, dan grafik yang tertulis di naskah laporan ([`doc/report/laporan.pdf`](../report/laporan.pdf)) memiliki **ketertelusuran 100% (*traceability*)** ke sel kode *notebook* dan berkas data di `results/tables/`.
+1. Setiap angka, tabel, dan grafik yang tertulis di naskah laporan ([`report/laporan.pdf`](../../report/laporan.pdf)) memiliki **ketertelusuran 100% (*traceability*)** ke sel kode *notebook* dan berkas data di `results/tables/`.
 2. Seluruh *notebook* (dari `00` sampai `07`) dapat dieksekusi secara mulus dari sel pertama sampai terakhir tanpa galat (*zero intervention*) di lingkungan/laptop mana pun.
 3. Seluruh kepatuhan terhadap Panduan Proyek (Bab 10, Bab 11, Lampiran G) terpenuhi sebelum laporan dikumpulkan.
 
@@ -26,7 +26,7 @@ Sebagai Penjamin Mutu (QA), Anda adalah "auditor internal" independen tim. Tangg
 - [x] Memverifikasi bahwa uji *Null Test* pada data acak tanpa sinyal menghasilkan luaran yang stabil ($\mu = 170{,}31 \pm 7{,}10$ vs Poisson $174{,}78$).
 
 ### 📅 MINGGU 3: Audit Ketertelusuran Laporan & Pembekuan Kode (Gerbang G3)
-- [x] Melakukan **Traceability Audit**: memverifikasi bahwa seluruh angka di naskah laporan (`doc/report/sections/`) cocok persis dengan file JSON di `results/tables/`.
+- [x] Melakukan **Traceability Audit**: memverifikasi bahwa seluruh angka di naskah laporan (`report/sections/`) cocok persis dengan file JSON di `results/tables/`.
 - [x] Menyusun tabel validasi kuantitatif format LaTeX (`results/tables/tabel_validasi.tex`) membandingkan hasil tim dengan rilis resmi ICECAT-1 (Abbasi et al., ApJS 2023).
 - [x] Menegakkan **Code Freeze (v1.0)**: mengunci seluruh *notebook* (`00`–`07`) dan menyiapkan berkas paket replikasi di `doc/PAKET_REPLIKASI_D1.md`.
 

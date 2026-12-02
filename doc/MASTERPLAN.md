@@ -1,7 +1,7 @@
 # 🛠️ MASTERPLAN EKSEKUSI & TRACKER OPERASIONAL JALUR D1
 ### Proyek Analisis Data Neutrino IceCube (UAS Fisika Partikel)
 **Kelompok:** D3 | **Sub-Jalur Resmi:** D1 (Katalog Alert ICECAT-1 & Cross-Match Sumber Astrofisika)  
-**Format Laporan Akhir:** LaTeX Modular ([`doc/report/laporan.tex`](report/laporan.tex) $\to$ [`doc/report/laporan.pdf`](report/laporan.pdf)) | A4 | TNR 12 | Spasi 1.5  
+**Format Laporan Akhir:** LaTeX Modular ([`report/laporan.tex`](report/laporan.tex) $\to$ [`report/laporan.pdf`](report/laporan.pdf)) | A4 | TNR 12 | Spasi 1.5  
 
 ---
 
@@ -29,7 +29,7 @@ graph TD
     NB05 --> OutStat["results/tables/hasil_d1_crossmatch.json\nfig05_histogram_scrambling.pdf"]:::finalNode
     NB06 --> OutAdv["results/tables/tabel_validasi.tex\n(Validasi vs ApJS 2023)"]:::finalNode
 
-    OutFig --> Laporan["Laporan Akhir Tunggal (doc/report/laporan.pdf)\n& Poster Ilmiah A1 Mini-Simposium"]:::finalNode
+    OutFig --> Laporan["Laporan Akhir Tunggal (report/laporan.pdf)\n& Poster Ilmiah A1 Mini-Simposium"]:::finalNode
     OutStat --> Laporan
     OutAdv --> Laporan
 ```
@@ -96,7 +96,7 @@ flowchart LR
 ### 🔹 MINGGU 2: Kurasi Katalog, Cross-Match, & Pipeline End-to-End
 #### 🎯 Tonggak M2 (Deliverables Akhir Minggu 2):
 - [x] **M2.1:** Pipeline tingkat minimum berjalan end-to-end dari data mentah sampai menghasilkan angka kecocokan pertama $N_{\text{cocok}}^{\text{obs}} = 160 / 348$ di `data/processed/matches_observed.json` & `results/tables/hasil_m2_crossmatch_awal.json`.
-- [x] **M2.2:** Draf naskah laporan bagian **Data** (Bab 2) dan **Metode** (Bab 3) selesai (> 2 halaman) di `doc/report/sections/`.
+- [x] **M2.2:** Draf naskah laporan bagian **Data** (Bab 2) dan **Metode** (Bab 3) selesai (> 2 halaman) di `report/sections/`.
 
 #### 🛡️ Gerbang Mutu G2 (Model Dapat Dipercaya):
 - [x] Uji *Null Test*: Pada data acak tanpa sinyal (200 realisasi), nilai rata-rata $\langle N_{\text{cocok}}^{\text{null}} \rangle = 170{,}31 \pm 7{,}10$ konsisten dengan prediksi Poisson analitik ($174{,}78$); uji `compute_TS` isotropik memberi fraksi $\text{TS}=0$ sebesar $0{,}57$.
@@ -109,8 +109,8 @@ flowchart LR
 ### 🔹 MINGGU 3: Simulasi Monte Carlo Penuh, Validasi, & Pembekuan Kode
 #### 🎯 Tonggak M3 (Deliverables Akhir Minggu 3):
 - [x] **M3.1:** Seluruh notebook analisis (NB 00 s.d. NB 07) dibekukan dengan label **Code Freeze v1.0** (30 Nov 2026).
-- [x] **M3.2:** Draf laporan lengkap mencakup seluruh bagian (Bab 1 s.d. Bab 7 tepat 6–8 halaman isi, serta Pustaka dan Lampiran) terkompilasi di `doc/report/laporan.pdf`.
-- [x] **M3.3:** Draf Poster Ilmiah ukuran A1 Potret (594 × 841 mm) untuk mini-simposium selesai dikompilasi di `doc/report/poster_d3_jalur_d1.pdf`.
+- [x] **M3.2:** Draf laporan lengkap mencakup seluruh bagian (Bab 1 s.d. Bab 7 tepat 6–8 halaman isi, serta Pustaka dan Lampiran) terkompilasi di `report/laporan.pdf`.
+- [x] **M3.3:** Draf Poster Ilmiah ukuran A1 Potret (594 × 841 mm) untuk mini-simposium selesai dikompilasi di `report/poster_d3_jalur_d1.pdf`.
 - [x] **M3.4:** Paket replikasi siap diserahkan kepada **Kelompok D1** melalui `doc/PAKET_REPLIKASI_D1.md` (instruksi `requirements.txt`, 8 angka kunci & toleransi, checksum SHA-256).
 
 #### 🛡️ Gerbang Mutu G3 (Siap Direplikasi):
